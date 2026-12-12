@@ -2,13 +2,13 @@
 
 [Acceder a la intranet](https://miguelcoxcaballero.github.io/DEETSIADI/)
 
-La clase general está abierta a toda la delegación. Cada área tiene su propio tablón, tareas, calendario y plantillas. La contraseña compartida da acceso a todas las clases. El estado de una tarea es común para el equipo.
+El área general está abierta a toda la delegación. Cada área tiene su propio tablón, tareas, calendario y plantillas. La contraseña compartida da acceso a todas las áreas. El estado de una tarea es común para el equipo.
 
 ## Recuperar el trabajo de otros cursos
 
 El curso empieza en septiembre y termina en agosto. Las tareas y los eventos se agrupan por fecha de entrega o celebración. Los avisos se ordenan por fecha de creación. Las plantillas están disponibles todos los cursos.
 
-En **Archivo**, selecciona el curso y el mes o pulsa **Este mes del curso pasado**. Usa **Reutilizar** para elegir la clase, ajustar la nueva fecha y crear una copia pendiente. **Guardar plantilla** conserva las instrucciones, el material y el responsable para futuras tareas.
+En **Archivo**, selecciona el curso y el mes o pulsa **Este mes del curso pasado**. Usa **Reutilizar** para elegir el área, ajustar la nueva fecha y crear una copia pendiente. **Guardar plantilla** conserva las instrucciones, el material y el responsable para futuras tareas.
 
 ## Publicar cambios
 
