@@ -11,14 +11,14 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#131d2b;background:#d6edf9;font:16px/1.45 "Trebuchet MS",Arial,sans-serif}
-main{width:min(1450px,100%);margin:auto;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:58% 42%;align-items:center;padding:56px 6% 48px;gap:0}
+main{width:min(1450px,100%);margin:auto;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:58% 42%;align-items:center;padding:clamp(20px,7svh,70px) 6%;gap:0}
 body:before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,#5284a51a 1px,transparent 1px),linear-gradient(#5284a51a 1px,transparent 1px);background-size:35px 35px;z-index:-1}
 aside{position:relative;display:grid;justify-items:center}
-canvas{display:block;width:100%;height:auto}
+canvas{display:block;width:100%;height:auto;max-height:68svh;object-fit:contain}
 footer{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:12px}
 footer img{height:36px;width:auto}
 section{position:relative;width:min(410px,93%);justify-self:end}
-form{padding:32px 38px 28px;border:2px solid #182534;border-radius:26px;box-shadow:6px 7px 0 #192a3b;background:white}
+form{padding:32px 38px 28px;border:1px solid #b8d5e5;border-radius:22px;box-shadow:0 10px 38px #204a6d14;background:white}
 .logo{width:111px;display:block;margin:-15px 0 2px -12px}
 .pet{position:absolute;width:44%;right:2%;top:0;transform:translateY(-46%) rotate(9deg);pointer-events:none}
 h1{font:normal clamp(40px,4.2vw,64px)/1.04 Georgia,serif;letter-spacing:-.05em;margin:0 0 6px}
@@ -29,21 +29,48 @@ label{display:block;font-weight:bold;font-size:14px;margin-bottom:8px}
 input,button{font:inherit;color:inherit;border:0;background:none}
 input{width:100%;padding:14px 15px;outline:none}
 button{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:14px;font-weight:bold;padding:14px 15px}
-button[type=submit]{background:#182534;color:white;border-radius:12px;margin-top:18px;width:100%}
+button[type=submit]{background:#125994;color:white;border-radius:12px;margin-top:18px;width:100%}
 button[type=submit]:hover{background:#315779}
 button:disabled{opacity:.6;cursor:wait}
 #ver{color:#53677c}
 #ver[aria-pressed=true] line{display:none}
 #aviso{color:#ac2437;font-size:14px;margin:12px 0 0}
-@media(max-width:760px){
- main{display:flex;flex-direction:column-reverse;justify-content:center;gap:24px;padding:80px 20px 30px}
- form{padding:22px 24px 12px}
- .logo{width:92px;margin-top:-10px}
- .pet{width:39%}
- aside{width:min(100%,400px)}
- footer img{height:26px}
- h1{font-size:44px}
- p{margin-bottom:20px}
+
+@media(max-width:760px) and (orientation:portrait){
+ main{display:flex;flex-direction:column-reverse;justify-content:center;gap:2svh;padding:8svh 18px 2svh}
+ section{width:min(410px,100%)}
+ form{padding:2svh 24px 12px}
+ .logo{width:clamp(70px,11svh,95px);margin-top:-9px}
+ .pet{width:min(38%,18svh)}
+ aside{width:min(100%,435px)}
+ canvas{max-height:32svh}
+ footer{margin-top:0}
+ footer img{height:clamp(20px,3svh,28px)}
+ h1{font-size:clamp(33px,5svh,44px)}
+ p{margin-bottom:2svh}
+}
+@media(max-height:700px){
+ input,button{padding:10px 12px}
+ button[type=submit]{margin-top:12px}
+ #aviso{margin-top:7px}
+ form{padding:15px 22px 10px}
+ .logo{width:74px;margin-top:-7px}
+ h1{font-size:36px}
+ p{margin-bottom:12px}
+}
+@media(max-height:600px) and (orientation:portrait){
+ canvas{max-height:26svh}
+}
+@media(orientation:landscape) and (max-width:900px),(max-height:480px){
+ main{padding:3svh 3%;grid-template-columns:52% 48%}
+ footer{margin:0;gap:10px}
+ footer img{height:22px}
+ .logo{width:min(68px,16svh);margin:0 0 0 -7px}
+ .pet{width:min(35%,23svh);transform:none}
+ section{width:min(95%,368px)}
+ h1{font-size:29px}
+ p,label{font-size:13px;margin:3px 0 6px}
+ input,button{padding:8px 10px}
 }
 </style>
 </head>
