@@ -2,16 +2,22 @@
 
 [Acceder a la intranet](https://miguelcoxcaballero.github.io/DEETSIADI/)
 
-El tablón reúne avisos, tareas y eventos. Las tareas y los eventos aparecen en el calendario. Cada tarea tiene un estado compartido por el equipo.
+La clase general está abierta a toda la delegación. Cada área tiene su propio tablón, tareas, calendario y plantillas. La contraseña compartida da acceso a todas las clases. El estado de una tarea es común para el equipo.
+
+## Recuperar el trabajo de otros cursos
+
+El curso empieza en septiembre y termina en agosto. Las tareas y los eventos se agrupan por fecha de entrega o celebración. Los avisos se ordenan por fecha de creación. Las plantillas están disponibles todos los cursos.
+
+En **Archivo**, selecciona el curso y el mes o pulsa **Este mes del curso pasado**. Usa **Reutilizar** para elegir la clase, ajustar la nueva fecha y crear una copia pendiente. **Guardar plantilla** conserva las instrucciones, el material y el responsable para futuras tareas.
 
 ## Publicar cambios
 
-1. Entra en la intranet y pulsa **Crear**. Los cambios se guardan cifrados en el navegador.
-2. Pulsa **Compartir** y luego **Copiar cifrado**.
-3. Pulsa **Abrir GitHub** con una cuenta que pueda escribir en este repositorio. Reemplaza el contenido completo de `tablon.cifrado` y confirma el cambio en `main`.
-4. Vuelve a la intranet y pulsa **Actualizar**. Cuando el contenido publicado coincida con el borrador, la aplicación retirará la copia local.
+Los cambios se guardan como borrador cifrado en el navegador. Pulsa **Compartir** para publicar el conjunto de cambios, incluidas las tareas y plantillas que deban conservarse para años posteriores. Hay dos opciones para los editores con escritura en el repositorio.
 
-El archivo contiene el tablón completo. Coordina las publicaciones con los demás editores. Si alguien publica durante la edición, revisa su versión antes de reemplazarla. El historial de Git conserva las versiones anteriores.
+- **Publicar directamente en GitHub** utiliza un token de acceso específico para este repositorio con permiso de escritura en Contents. Se usa una vez y se descarta al terminar. La aplicación comprueba la versión publicada antes de escribir.
+- **Publicar manualmente** copia el texto cifrado, abre GitHub y reemplaza el contenido completo de `tablon.cifrado`. Confirma en `main` y pulsa **Actualizar** en la intranet.
+
+Al abrir la web o actualizar se recuperan las publicaciones compartidas. Si otra persona ha editado la misma tarea, revisa los cambios antes de descartar el borrador. El historial de Git conserva las versiones publicadas.
 
 ## Mantenimiento
 

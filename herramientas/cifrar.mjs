@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { randomBytes, createCipheriv } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { cifrar, pedirClave, ITERACIONES } from './cripto.mjs';
@@ -22,16 +22,20 @@ if (!existsSync('fuente/llave')) {
 }
 
 const archivos = {};
-for (const nombre of ['index.html', 'app.js', 'estilo.css', 'llave']) {
+const areas = readdirSync('fuente/areas').filter(name => name.endsWith('.webp')).map(name => 'areas/'+name);
+for (const nombre of ['index.html', 'app.js', 'estilo.css', 'llave', ...areas]) {
   archivos[nombre] = readFileSync('fuente/' + nombre).toString('base64');
 }
-const plantilla = leer('herramientas/acceso.html');
-const marca = plantilla.match(/<div class="simbolo".*?<\/div>/)[0];
-const pagina = leer('fuente/index.html')
-  .replace('{{MARCA}}', () => marca)
+const plantilla = leer('herramientas/acceso.html').replace('{{ESCUELA}}', () => leer('herramientas/escuela.js'));
+function incrustar(html) {
+  return html.replace(/(?:herramientas\/marca|areas)\/[a-z]+\.(png|webp)/g, (ruta, tipo) => {
+    const bytes = archivos[ruta] || readFileSync(ruta).toString('base64');
+    return 'data:image/' + tipo + ';base64,' + bytes;
+  });
+}
+const pagina = incrustar(leer('fuente/index.html')
   .replace('{{ESTILO}}', () => leer('fuente/estilo.css'))
-  .replace('{{APP}}', () => leer('fuente/app.js').replace('{{LLAVE}}', leer('fuente/llave').trim()));
-const acceso = plantilla.replace('{{DATOS}}', cifrar(pagina, clave)).replace('{{ITERACIONES}}', ITERACIONES);
+  .replace('{{APP}}', () => leer('fuente/app.js').replace('{{LLAVE}}', leer('fuente/llave').trim())));
+const acceso = incrustar(plantilla).replace('{{DATOS}}', cifrar(pagina, clave)).replace('{{ITERACIONES}}', ITERACIONES);
 writeFileSync('fuente.cifrado', cifrar(JSON.stringify(archivos), clave));
 writeFileSync('index.html', acceso);
-
