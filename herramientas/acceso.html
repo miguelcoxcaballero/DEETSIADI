@@ -73,8 +73,8 @@ button:disabled{cursor:wait}
  input,button{padding:8px 10px}
 }
 button,input{touch-action:manipulation}
-button:disabled svg{visibility:hidden}
-button:disabled::after{content:"";position:absolute;margin-left:79px;width:15px;height:15px;border:2px solid #fff6;border-top-color:white;border-radius:50%}
+button:disabled svg{display:none}
+button:disabled::after{content:"";width:15px;height:15px;border:2px solid #fff6;border-top-color:white;border-radius:50%}
 @media(prefers-reduced-motion:no-preference){
   @keyframes trazar{from{mask-position:100% 0}to{mask-position:0 0}}
   @keyframes aparecer{from{opacity:0;translate:0 10px}to{opacity:1;translate:0}}
@@ -104,6 +104,15 @@ button:disabled::after{content:"";position:absolute;margin-left:79px;width:15px;
 @media(max-height:600px) and (orientation:portrait){
   canvas{max-height:23svh}
   #aviso{font-size:12px}
+}
+input{min-width:0}
+form:has(#aviso:not(:empty)) .campo{border-color:#ac2437}
+@media(max-width:760px){
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  h1{font-family:inherit;font-weight:650;font-size:clamp(29px,4.6svh,40px);letter-spacing:-.045em}
+  .campo{background:#fcfdff}
+  #ver,button[type=submit]{min-height:44px}
+  #clave{scroll-margin-bottom:84px}
 }
 </style>
 </head>
@@ -146,6 +155,7 @@ button:disabled::after{content:"";position:absolute;margin-left:79px;width:15px;
   document.querySelector('form').onsubmit = async event => {
     event.preventDefault();
     boton.disabled = true;
+    boton.firstChild.nodeValue = 'Entrando… ';
     boton.setAttribute('aria-busy','true');
     aviso.textContent = '';
     try {
@@ -167,6 +177,7 @@ button:disabled::after{content:"";position:absolute;margin-left:79px;width:15px;
     } catch {
       aviso.textContent = crypto.subtle ? 'Contraseña incorrecta o datos dañados.' : 'Usa un navegador actualizado y una conexión HTTPS.';
       boton.disabled = false;
+      boton.firstChild.nodeValue = 'Entrar ';
       boton.removeAttribute('aria-busy');
       clave.select();
     }

@@ -4,6 +4,18 @@
 
 El área general está abierta a toda la delegación. Cada área tiene su propio tablón, tareas, calendario y plantillas. La contraseña compartida da acceso a todas las áreas. El estado de una tarea es común para el equipo.
 
+El botón **+** abre las opciones de tarea, aviso, evento y plantilla. En móvil, la barra inferior permite cambiar de sección y **Mis áreas** vuelve al inicio. Si hay más de ocho áreas se puede desplazar la lista.
+
+## Personalización
+
+En el menú lateral, pulsa **Identificarse** y utiliza un token de GitHub limitado a este repositorio con permiso de lectura y escritura en Contents. La aplicación comprueba el rol de administrador con GitHub al entrar y al publicar. El token de administración se conserva en memoria durante diez minutos como máximo. Pulsa **Cerrar sesión de admin** cuando termines.
+
+En **Ajustes** puedes cambiar el nombre, el logo y el color de la intranet tras el acceso. También puedes añadir áreas, cambiar sus nombres, colores y mascotas, reordenarlas u ocultarlas del inicio. Para recuperar un área, selecciónala y desmarca la opción de ocultar. La general siempre está disponible. Las imágenes se procesan en el navegador. La configuración cifrada admite hasta 990 000 caracteres en total.
+
+**Publicar ajustes** actualiza `ajustes.cifrado` sin modificar el tablón. Las publicaciones se vinculan al identificador de cada área y conservan su historial aunque cambie el nombre. Ocultar un área no restringe el acceso a su contenido.
+
+GitHub Pages sirve archivos estáticos. La restricción de Ajustes se aplica en la interfaz. Quien tenga escritura directa en el repositorio puede modificar sus archivos fuera de la aplicación. Limita la escritura a personas de confianza.
+
 ## Recuperar el trabajo de otros cursos
 
 El curso empieza en septiembre y termina en agosto. Las tareas y los eventos se agrupan por fecha de entrega o celebración. Los avisos se ordenan por fecha de creación. Las plantillas están disponibles todos los cursos.
