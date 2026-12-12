@@ -5,7 +5,10 @@ function escuela(canvas) {
   const c=canvas.getContext('2d');
   c.scale(2,2);
   const tinta='#27567c', luz='#f3fbff', sombra='#b2daf1', cristal='#93c4e6';
-  function punto([x,y,z]) { return [317+x*0.96+y*0.575, 542+x*0.306-y*0.419-z]; }
+  // El eje x=0 une el centro del acceso, el patio y la pasarela.
+  const frente=-13, fondoHall=94, inicioAlas=frente+fondoHall;
+  const largoAlas=590-inicioAlas;
+  function punto([x,y,z]) { return [344+x*1.035+y*0.50, 550+x*0.27-y*0.45-z]; }
   function linea(vertices, relleno, grosor=0.9, color=tinta) {
     c.beginPath();
     for(const v of vertices) c.lineTo(...punto(v));
@@ -54,7 +57,7 @@ function escuela(canvas) {
     const anchos=sur?[37,34,32,51]:[51,32,34,37];
     let inicio=x;
     for(const ancho of anchos) {
-      if(ancho!==37) huecos(inicio,0,z,1,pisos,ancho,false);
+      if(ancho!==37) huecos(inicio,inicioAlas,z,1,pisos,ancho,false);
       inicio+=ancho;
     }
   }
@@ -64,8 +67,8 @@ function escuela(canvas) {
     const fondo=31;
     const alto=55;
     const cornisa=73;
-    cuerpo(-271,-13,0,167,94,cornisa);
-    pared(-104,-13,0,0,fondo,alto,'#719dbb');
+    cuerpo(-271,frente,0,167,fondoHall,cornisa);
+    pared(-104,frente,0,0,fondo,alto,'#719dbb');
     pared(-104,18,0,ancho,0,alto,'#39698d');
     for(let i=0;i<7;i++) {
       const x=-104+ancho*i/7;
@@ -74,40 +77,40 @@ function escuela(canvas) {
     }
     for(const z of [8,25,32,42,50]) linea([[-104,18,z],[104,18,z]],null,1,sombra);
     for(let i=0;i<9;i++) plano(-104,-19+i*4,i*.8,ancho,4,luz,.75);
-    plano(-104,-13,alto,ancho,fondo,'#80a6bd');
-    cuerpo(104,-13,0,167,94,cornisa);
-    pared(-104,-13,alto,ancho,0,cornisa-alto,luz);
-    plano(-271,-13,cornisa,542,94,'#e1f4ff',1.45);
-    plano(-267,-9,cornisa,534,86,'#c7e0f0');
-    plano(-265,-7,cornisa,530,82,'#e1f4ff');
+    plano(-104,frente,alto,ancho,fondo,'#80a6bd');
+    cuerpo(104,frente,0,167,fondoHall,cornisa);
+    pared(-104,frente,alto,ancho,0,cornisa-alto,luz);
+    plano(-271,frente,cornisa,542,fondoHall,'#e1f4ff',1.45);
+    plano(-267,frente+4,cornisa,534,fondoHall-8,'#c7e0f0');
+    plano(-265,frente+6,cornisa,530,fondoHall-12,'#e1f4ff');
     for(let i=1;i<6;i++) {
       const z=cornisa*i/6;
-      for(const x of [-271,104]) linea([[x,-13,z],[x+167,-13,z]],null,.52,'#93b7cc');
-      linea([[271,-13,z],[271,81,z]],null,.52,'#93b7cc');
+      for(const x of [-271,104]) linea([[x,frente,z],[x+167,frente,z]],null,.52,'#93b7cc');
+      linea([[271,frente,z],[271,inicioAlas,z]],null,.52,'#93b7cc');
     }
-    for(const x of [-221,-190,-159]) pared(x,-13,22,3,0,20,'#386680');
+    for(const x of [-221,-190,-159]) pared(x,frente,22,3,0,20,'#386680');
     for(const y of [5,48]) {
       pared(271,y,44,0,18,14,'#547fa3');
       linea([[271,y,50],[271,y+18,50]],null,.85,luz);
     }
     for(const y of [30,39,48]) pared(271,y,13,0,7,10,'#749dbb');
-    linea([[-104,-13,0],[-104,-13,alto],[104,-13,alto],[104,-13,0]],null,2.2);
+    linea([[-104,frente,0],[-104,frente,alto],[104,frente,alto],[104,frente,0]],null,2.2);
   }
   function ala(x,sur) {
     const pisos=sur?5:4;
     const cota=pisos*35+3;
-    cuerpo(x,0,0,154,590,cota);
+    cuerpo(x,inicioAlas,0,154,largoAlas,cota);
     testero(x,0,pisos,sur);
-    huecos(x+154,0,0,20,pisos,590,true);
-    plano(x+4,4,cota,146,582,'#c7e9f8');
-    plano(x+8,8,cota,138,574,'#d9f0fc');
+    huecos(x+154,inicioAlas,0,17,pisos,largoAlas,true);
+    plano(x+4,inicioAlas+4,cota,146,largoAlas-8,'#c7e9f8');
+    plano(x+8,inicioAlas+8,cota,138,largoAlas-16,'#d9f0fc');
     if(!sur) {
       // La planta cuarta del ala norte ocupa solo el extremo delantero.
-      for(let i=0;i<9;i++) plano(x+18+i*13,200,cota,10,360,'#c6e5f6',.4);
-      cuerpo(x,0,cota,154,184,35);
+      for(let i=0;i<9;i++) plano(x+18+i*13,inicioAlas+200,cota,10,largoAlas-230,'#c6e5f6',.4);
+      cuerpo(x,inicioAlas,cota,154,184,35);
       testero(x,cota,1,sur);
-      huecos(x+154,0,cota,6,1,184,true);
-      plano(x+4,4,178,146,176,'#d9f0fc');
+      huecos(x+154,inicioAlas,cota,6,1,184,true);
+      plano(x+4,inicioAlas+4,178,146,176,'#d9f0fc');
       // Planetario junto a la fachada del Trinquet.
       cuerpo(x+26,502,cota,62,60,14);
       const [u,v]=punto([x+57,532,cota+14]);
@@ -116,7 +119,7 @@ function escuela(canvas) {
     } else {
       cuerpo(x+82,510,cota,44,48,9);
     }
-    cuerpo(x+82,28,178,44,48,9);
+    cuerpo(x+82,inicioAlas+28,178,44,48,9);
   }
   c.lineJoin='round';
   c.globalAlpha=.48;
@@ -131,7 +134,7 @@ function escuela(canvas) {
   huecos(-104,264,0,7,4,208,false,true);
   ala(104,true);
   acceso();
-  for(const [x,y,texto] of [[-210,135,'7E'],[184,246,'7B']]) {
+  for(const [x,y,texto] of [[-198,inicioAlas+125,'7E'],[183,inicioAlas+125,'7B']]) {
     const [u,v]=punto([x,y,180]);
     c.fillStyle=tinta; c.lineWidth=1.2;
     c.beginPath(); c.arc(u,v,3,0,Math.PI*2); c.fill();
