@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://api.github.com; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Intranet · DEETSIADI</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#29304c;background:#f3f5fa;font:16px/1.45 "Trebuchet MS","Segoe UI",Arial,sans-serif}
+main{display:grid;grid-template-columns:55% 45%;min-height:100vh;min-height:100svh}
+aside{background:#29304c;position:relative;overflow:hidden;clip-path:polygon(0 0,100% 0,calc(100% - 8vw) 100%,0 100%)}
+canvas{width:100%;height:100%;position:absolute}
+aside strong{position:absolute;top:11%;left:5vw;color:transparent;-webkit-text-stroke:1.6px #a9d3f577;font:bold 7.5vw Arial;letter-spacing:-.055em}
+h1{color:white;position:absolute;bottom:7%;left:5vw;font-size:clamp(34px,3.5vw,62px);letter-spacing:-.035em;margin:0}
+section{display:grid;place-items:center;padding:56px 5vw 56px 1vw}
+form{width:min(360px,100%)}
+header{display:flex;gap:14px;align-items:center;margin-bottom:42px}
+.simbolo{position:relative;width:59px;height:60px;background:#29304c;border-radius:0 50% 50% 0;overflow:hidden;flex:none}
+.simbolo:before{content:"";position:absolute;inset:23% 24% 23% 28%;border-radius:0 50% 50% 0;background:#f3f5fa}
+.simbolo:after{content:"";position:absolute;inset:0;background:#69ade2;clip-path:polygon(0 0,28% 23%,28% 77%,0 100%)}
+b{font:bold 30px/1 Arial;letter-spacing:-.04em}
+small{display:block;font-size:14px;margin-top:3px}
+h2{display:flex;align-items:center;margin:0 0 25px;gap:12px;font-size:14px;letter-spacing:.045em}
+h2 span{background:#29304c;color:white;padding:6px 26px 6px 15px;clip-path:polygon(0 0,100% 0,calc(100% - 11px) 100%,0 100%)}
+h2:after{content:"";height:2px;flex:1;background:#29304c}
+label{display:block;font-weight:bold;font-size:14px;margin-bottom:7px}
+.campo{display:flex;background:white;border-bottom:2px solid #29304c}
+.campo:focus-within{box-shadow:0 7px 0 -4px #a9d3f5}
+input,button{font:inherit;color:inherit;border:0;background:none}
+input{width:100%;padding:13px 15px;outline:none}
+button{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:14px;font-weight:bold;padding:12px 15px}
+button[type=submit]{background:#29304c;color:white;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);margin-top:22px;padding:12px 24px}
+button[type=submit]:hover{background:#10113b}
+button:disabled{opacity:.6;cursor:wait}
+#ver{color:#626c84}
+#ver[aria-pressed=true] line{display:none}
+#aviso{color:#ac2437;font-size:14px;margin:12px 0 0}
+@media(max-width:760px){
+ main{grid-template-columns:100%;grid-template-rows:clamp(180px,30svh,260px) auto}
+ aside{clip-path:polygon(0 0,100% 0,100% calc(100% - 30px),0 100%)}
+ aside strong{font-size:min(10vw,46px);top:9%;-webkit-text-stroke:1px #a9d3f5aa}
+ canvas{mask-image:linear-gradient(165deg,transparent 25%,#000 55%)}
+ h1{bottom:15%;font-size:30px}
+ section{place-items:start center;padding:42px 25px}
+ header{margin-bottom:30px}
+}
+</style>
+</head>
+<body>
+<main>
+<aside><canvas aria-hidden="true"></canvas><strong aria-hidden="true">DEETSIADI</strong><h1>Intranet</h1></aside>
+<section>
+<form>
+<header><div class="simbolo" aria-hidden="true"></div><div><b>DEETSIADI</b><small>Delegación de Estudiantes</small></div></header>
+<h2><span>Acceso a la intranet</span></h2>
+<label for="clave">Contraseña</label>
+<div class="campo"><input type="password" id="clave" autocomplete="current-password" required>
+<button type="button" id="ver" aria-label="Mostrar contraseña" aria-pressed="false">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><line x1="4" y1="4" x2="20" y2="20"/></svg>
+</button></div>
+<button type="submit">Entrar <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+<p id="aviso" role="alert"></p>
+</form>
+</section>
+</main>
+<script>
+(() => {
+  // Dibujo axonométrico de la fachada.
+  const canvas = document.querySelector('canvas');
+  function dibujar(){
+    const w = canvas.clientWidth, h = canvas.clientHeight, ratio = devicePixelRatio;
+    canvas.width = w * ratio;
+    canvas.height = h * ratio;
+    const c = canvas.getContext('2d');
+    c.scale(ratio,ratio);
+    function trazo(puntos, color, fondo){
+      c.beginPath();
+      for(const punto of puntos) c.lineTo(...punto);
+      if(fondo){c.closePath(); c.fillStyle=fondo; c.fill()}
+      c.strokeStyle=color;
+      c.stroke();
+    }
+    for(let i=0;i<w;i+=36) trazo([[i,0],[i,h]],'#a9d3f50c');
+    for(let i=0;i<h;i+=36) trazo([[0,i],[w,i]],'#a9d3f50c');
+    const movil = innerWidth <= 760;
+    const escala = Math.min(w/690,h/650)*(movil ? 1.22 : 1);
+    c.translate(w*(movil ? .72 : .49),h*(movil ? .90 : .73));
+    c.scale(escala,escala);
+    c.lineWidth=1/escala;
+    for(const lado of [-1,1]){
+      const largo = lado===1 ? 450 : 540;
+      const punto = (x,y) => [lado*x, y-x*(lado===1 ? .43 : .25)];
+      const linea=(x,y,x2,y2,tinta='#8fc1ec70')=>trazo([punto(x,y),punto(x2,y2)],tinta);
+      const panel=(x,y,ancho,alto,tinta,fondo)=>trazo([punto(x,y),punto(x+ancho,y),punto(x+ancho,y+alto),punto(x,y+alto)],tinta,fondo);
+      for(let i=-1;i<4;i++) linea(-155,i*67-222,largo,i*67-222,'#9bcef62e');
+      for(let x=0;x<largo;x+=84) linea(x,30,x,-265,'#9bcef62e');
+      for(let x=0;x<largo;x+=84) panel(x,-60,9,60,'#a9d3f59c','#354568');
+      for(let y=-222;y<-60;y+=81){
+        panel(0,y,largo,81,'#aed8ff','#293652');
+        panel(0,y+12,largo,52,'#93bde6','#26304b');
+        for(let x=0;x<largo;x+=21){
+          linea(x,y+12,x,y+64);
+          if(x%84===0) panel(x,y+12,6,52,'#80a8ce','#3b5176');
+          if(lado===1) linea(x+10,y+12,x+10,y+64,'#8fc1ec55');
+        }
+        linea(0,y+27,largo,y+27);
+        linea(0,y+69,largo,y+69);
+      }
+      linea(0,0,largo,0);
+      linea(0,-229,largo,-229,'#bde3ff');
+    }
+  }
+  dibujar();
+  window.addEventListener('resize',dibujar);
+  const clave = document.querySelector('#clave');
+  const ver = document.querySelector('#ver');
+  const boton = document.querySelector('[type=submit]');
+  const aviso = document.querySelector('#aviso');
+  ver.onclick = () => {
+    const mostrar = clave.type === 'password';
+    clave.type = mostrar ? 'text' : 'password';
+    ver.setAttribute('aria-pressed', mostrar);
+    ver.setAttribute('aria-label', mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña');
+  };
+  document.querySelector('form').onsubmit = async event => {
+    event.preventDefault();
+    boton.disabled = true;
+    aviso.textContent = '';
+    try {
+      const datos = Uint8Array.from(atob('{{DATOS}}'), c => c.charCodeAt(0));
+      const base = await crypto.subtle.importKey('raw',new TextEncoder().encode(clave.value),'PBKDF2',false,['deriveKey']);
+      const llave = await crypto.subtle.deriveKey({
+        name:'PBKDF2',salt:datos.slice(0,16),iterations:{{ITERACIONES}},hash:'SHA-256'
+      },base,{name:'AES-GCM',length:256},false,['decrypt']);
+      const pagina = await crypto.subtle.decrypt({name:'AES-GCM',iv:datos.slice(16,28)},llave,datos.slice(28));
+      clave.value = '';
+      document.open();
+      document.write(new TextDecoder().decode(pagina));
+      document.close();
+    } catch {
+      aviso.textContent = crypto.subtle ? 'Contraseña incorrecta o datos dañados.' : 'Usa un navegador actualizado y una conexión HTTPS.';
+      boton.disabled = false;
+      clave.select();
+    }
+  };
+})();
+</script>
+</body>
+</html>

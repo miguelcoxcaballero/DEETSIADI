@@ -1,0 +1,37 @@
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { randomBytes, createCipheriv } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { cifrar, pedirClave, ITERACIONES } from './cripto.mjs';
+
+process.chdir(fileURLToPath(new URL('../', import.meta.url)));
+const clave = await pedirClave();
+const leer = nombre => readFileSync(nombre, 'utf8');
+
+// La llave del tablón viaja dentro de la web cifrada y se conserva entre versiones.
+if (!existsSync('fuente/llave')) {
+  if (existsSync('tablon.cifrado') || existsSync('fuente.cifrado')) {
+    throw new Error('Recupera primero la fuente con descifrar.mjs.');
+  }
+  const llave = randomBytes(32);
+  const iv = randomBytes(12);
+  const aes = createCipheriv('aes-256-gcm', llave, iv);
+  const inicio = JSON.stringify({items: []});
+  const datos = Buffer.concat([iv, aes.update(inicio), aes.final(), aes.getAuthTag()]);
+  writeFileSync('fuente/llave', llave.toString('base64'), {mode: 0o600});
+  writeFileSync('tablon.cifrado', datos.toString('base64'));
+}
+
+const archivos = {};
+for (const nombre of ['index.html', 'app.js', 'estilo.css', 'llave']) {
+  archivos[nombre] = readFileSync('fuente/' + nombre).toString('base64');
+}
+const plantilla = leer('herramientas/acceso.html');
+const marca = plantilla.match(/<div class="simbolo".*?<\/div>/)[0];
+const pagina = leer('fuente/index.html')
+  .replace('{{MARCA}}', () => marca)
+  .replace('{{ESTILO}}', () => leer('fuente/estilo.css'))
+  .replace('{{APP}}', () => leer('fuente/app.js').replace('{{LLAVE}}', leer('fuente/llave').trim()));
+const acceso = plantilla.replace('{{DATOS}}', cifrar(pagina, clave)).replace('{{ITERACIONES}}', ITERACIONES);
+writeFileSync('fuente.cifrado', cifrar(JSON.stringify(archivos), clave));
+writeFileSync('index.html', acceso);
+
