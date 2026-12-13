@@ -6,7 +6,7 @@ Introduce la contraseña de la delegación y pulsa **Continuar con Google**. Eli
 
 **Acceso del propietario** permite administrar la intranet con la cuenta propietaria de la carpeta principal. Se comprueba su titularidad en Drive al entrar y al renovar la sesión. Esta vía no está disponible para otros editores.
 
-La aplicación utiliza el cliente de Google Cloud compartido con AEAE. Puede aparecer ese nombre en la ventana de consentimiento. Las carpetas y los tablones de las dos intranets son independientes. Si Google restringe el cliente a una organización o a usuarios de prueba, el administrador del proyecto debe habilitar las cuentas correspondientes o usar un cliente propio para DEETSIADI.
+La aplicación utiliza su propio cliente OAuth del proyecto de Google Cloud `intranet-deetsiadi` (pantalla de consentimiento «Intranet DEETSIADI», audiencia External). Mientras la app esté en modo Testing, solo pueden entrar las cuentas añadidas como usuarios de prueba en Google Auth Platform → Audience.
 
 ## Uso
 
