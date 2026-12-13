@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://api.github.com; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; connect-src 'self' https://www.googleapis.com https://accounts.google.com; img-src data: blob: https://accounts.google.com; frame-src blob: https://accounts.google.com https://drive.google.com https://docs.google.com; base-uri 'none'; form-action 'none'">
 <title>Intranet · DEETSIADI</title>
 <link rel="icon" href="herramientas/marca/deetsiadi.png">
 <style>
@@ -128,12 +128,12 @@ form:has(#aviso:not(:empty)) .campo{border-color:#ac2437}
 <img class="logo" src="herramientas/marca/deetsiadi.png" alt="DEETSIADI">
 <h1>Intranet</h1>
 <p>Delegación de Estudiantes</p>
-<label for="clave">Contraseña</label>
+<label for="clave">Contraseña de la delegación</label>
 <div class="campo"><input type="password" id="clave" autocomplete="current-password" required>
 <button type="button" id="ver" aria-label="Mostrar contraseña" aria-pressed="false">
 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><line x1="4" y1="4" x2="20" y2="20"/></svg>
 </button></div>
-<button type="submit">Entrar <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+<button type="submit">Continuar <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
 <p id="aviso" role="alert"></p>
 </form>
 </section>
@@ -177,7 +177,7 @@ form:has(#aviso:not(:empty)) .campo{border-color:#ac2437}
     } catch {
       aviso.textContent = crypto.subtle ? 'Contraseña incorrecta o datos dañados.' : 'Usa un navegador actualizado y una conexión HTTPS.';
       boton.disabled = false;
-      boton.firstChild.nodeValue = 'Entrar ';
+      boton.firstChild.nodeValue = 'Continuar ';
       boton.removeAttribute('aria-busy');
       clave.select();
     }
