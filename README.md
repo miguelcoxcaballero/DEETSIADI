@@ -15,6 +15,16 @@ La aplicación utiliza su propio cliente OAuth del proyecto de Google Cloud `int
 - **Actualizar** vuelve a consultar Drive. Las publicaciones se guardan en versiones cifradas del tablón. Si alguien ha cambiado la versión que abriste, actualiza y vuelve a aplicar el cambio. Conviene evitar guardar a la vez. Ante dos guardados simultáneos se muestra la versión más reciente y se conservan ambos archivos.
 - **Bloquear** borra la sesión de la web. Tu sesión de Google en el navegador sigue abierta.
 
+## Carpetas en Drive
+
+La carpeta principal es [Intranet](https://drive.google.com/drive/folders/1fgG-NNH_9xSStPPVSGofJ7zIMfiasCwx), de la cuenta de la delegación. Dentro se organiza así:
+
+- `Publicaciones/` y `Ajustes/`: versiones cifradas del tablón y de los ajustes. Se crean solas la primera vez que la cuenta propietaria entra con **Acceso del propietario**.
+- Una carpeta por curso con el formato `2026-2027`. Dentro, una subcarpeta por coordinación con el mismo nombre que el área (`Académicas`, `Deportes`…). La del curso actual se crea sola cuando entra la cuenta propietaria. Las de otros cursos se crean desde **Archivos** con **Crear carpeta**.
+- En **Archivos**, el selector de curso cambia de año. El área general abre la carpeta del curso completo.
+
+Las coordinaciones se buscan por nombre. Si cambias el nombre de un área en Ajustes, cambia también el de sus carpetas en Drive.
+
 ## Propiedad y permisos
 
 La carpeta principal de Mi unidad es privada hasta que su propietario la comparta. En **Ajustes → Acceso del equipo en Drive** se encuentran los enlaces para gestionar el acceso. Comparte la carpeta principal como lector con cuentas concretas de `@upv.es`. El filtro de la web no modifica los permisos directos en Drive. Esto permite leer todas las áreas y sus archivos. Concede edición en **Publicaciones** a quienes deban modificar el tablón y en cada carpeta de área a quienes deban gestionar los documentos correspondientes. La edición en Drive otorga a esas cuentas los permisos propios de un editor de la carpeta. Mantén **Ajustes** bajo control del propietario.
