@@ -1,12 +1,20 @@
 # DEETSIADI
 
-[Entrar en la intranet](https://miguelcoxcaballero.github.io/DEETSIADI/)
+[Entrar en la intranet](https://intranet.deetsiadi.com/)
 
 Introduce la contraseña de la delegación y pulsa **Continuar con Google**. Elige una cuenta de Google con correo verificado y acceso a la carpeta de la delegación en Drive. Una cuenta que solo existe en Microsoft 365 no puede utilizar este acceso.
 
 **Acceso del propietario** permite administrar la intranet con la cuenta propietaria de la carpeta principal. Se comprueba su titularidad en Drive al entrar y al renovar la sesión. Esta vía no está disponible para otros editores.
 
 La aplicación utiliza su propio cliente OAuth del proyecto de Google Cloud `intranet-deetsiadi` (pantalla de consentimiento «Intranet DEETSIADI», audiencia External). Mientras la app esté en modo Testing, solo pueden entrar las cuentas añadidas como usuarios de prueba en Google Auth Platform → Audience.
+
+## Subgrupos
+
+La intranet abre con **General** si todavía no hay ajustes guardados. Las áreas ya configuradas se conservan. Puedes consultar el espacio sin que antes haya entrado el propietario.
+
+Con permiso para crear archivos en la carpeta principal, pulsa **+ → Subgrupo nuevo**. Entra en su tarjeta y pulsa el lápiz para cambiar el nombre, color e icono. Cada subgrupo es un área común a las carpetas del selector. En **Archivos** puedes crear la subcarpeta si aún no existe. Las carpetas nuevas del selector incluyen todas las áreas visibles.
+
+El propietario puede cambiar el logo desde **Ajustes** y ordenar u ocultar los subgrupos en **Gestionar subgrupos**. Se admiten imágenes PNG, JPEG y WebP de hasta 12 MB. Las imágenes se cargan después del acceso a Google.
 
 ## Uso
 
@@ -19,17 +27,17 @@ La aplicación utiliza su propio cliente OAuth del proyecto de Google Cloud `int
 
 La carpeta principal es [Intranet](https://drive.google.com/drive/folders/1fgG-NNH_9xSStPPVSGofJ7zIMfiasCwx), de la cuenta de la delegación. Dentro se organiza así:
 
-- `Publicaciones/` y `Ajustes/`: versiones cifradas del tablón y de los ajustes. Se crean solas la primera vez que la cuenta propietaria entra con **Acceso del propietario**.
+- `Publicaciones/` y `Ajustes/`: versiones cifradas del tablón y de los ajustes. Se crean al guardar por primera vez con los permisos correspondientes. Los subgrupos se guardan por separado en versiones cifradas `subgrupos-*.cifrado` en la carpeta principal.
 - Elige **Añadir carpeta** y escribe el nombre que quieras. Se crea una subcarpeta por área visible. Los nombres **Publicaciones** y **Ajustes** están reservados. Las carpetas del tipo `2026-2027` mantienen el filtro por curso. Las demás identifican sus publicaciones por el ID de la carpeta. Necesitas permiso para crear carpetas en la raíz de la intranet y autorizar la escritura en Drive. Los cursos con publicaciones sin carpeta se muestran por separado.
 - En **Archivos**, el selector de curso cambia de año. El área general abre la carpeta del curso completo.
 
-Las coordinaciones se buscan por nombre. Si cambias el nombre de un área en Ajustes, cambia también el de sus carpetas en Drive.
+Las subcarpetas creadas por la nueva versión se identifican por el ID del área. Las anteriores se buscan por nombre. Para estas últimas, conserva el mismo nombre en Drive y en la intranet.
 
 ## Propiedad y permisos
 
 La carpeta principal de Mi unidad es privada hasta que su propietario la comparta. En **Ajustes → Acceso del equipo en Drive** se encuentran los enlaces para gestionar el acceso. Comparte la carpeta principal como lector con cuentas de Google concretas. Esto permite leer todas las áreas y sus archivos. Concede edición en **Publicaciones** a quienes deban modificar el tablón y en cada carpeta de área a quienes deban gestionar los documentos correspondientes. La edición en Drive otorga a esas cuentas los permisos propios de un editor de la carpeta. Mantén **Ajustes** bajo control del propietario.
 
-Con la cuenta propietaria y permiso de escritura, **Ajustes** permite cambiar el nombre, las imágenes y los colores, añadir áreas, ocultarlas o reordenarlas y vincular sus carpetas. Una nueva área crea una carpeta al guardar si hay permisos. Cambiar el nombre de un área no mueve ni renombra archivos. Las áreas ocultas siguen siendo accesibles en Drive con los permisos correspondientes.
+Con la cuenta propietaria y permiso de escritura, **Ajustes** permite cambiar el nombre, las imágenes y los colores, añadir áreas, ocultarlas o reordenarlas y vincular sus carpetas. Cambiar el nombre de un área no mueve ni renombra archivos. Las áreas ocultas siguen siendo accesibles en Drive con los permisos correspondientes.
 
 ## Datos y código
 

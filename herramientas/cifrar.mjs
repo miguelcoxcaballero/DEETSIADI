@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { randomBytes, createCipheriv } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { cifrar, pedirClave, ITERACIONES } from './cripto.mjs';
@@ -22,8 +22,7 @@ if (!existsSync('fuente/llave')) {
 }
 
 const archivos = {};
-const areas = readdirSync('fuente/areas').filter(name => name.endsWith('.webp')).map(name => 'areas/'+name);
-for (const nombre of ['index.html', 'app.js', 'estilo.css', 'llave', ...areas]) {
+for (const nombre of ['index.html', 'app.js', 'estilo.css', 'llave']) {
   archivos[nombre] = readFileSync('fuente/' + nombre).toString('base64');
 }
 const plantilla = leer('herramientas/acceso.html').replace('{{ESCUELA}}', () => leer('herramientas/escuela.js'));

@@ -7,7 +7,6 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; connect-src 'self' https://www.googleapis.com https://accounts.google.com; img-src data: blob: https://accounts.google.com; frame-src blob: https://accounts.google.com https://drive.google.com https://docs.google.com; base-uri 'none'; form-action 'none'">
 <title>Intranet · DEETSIADI</title>
-<link rel="icon" href="herramientas/marca/deetsiadi.png">
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#131d2b;background:#d6edf9;font:16px/1.45 "Trebuchet MS",Arial,sans-serif}
@@ -19,8 +18,6 @@ footer{display:flex;align-items:center;justify-content:center;gap:22px;margin-to
 footer img{height:36px;width:auto}
 section{position:relative;width:min(410px,93%);justify-self:end}
 form{padding:32px 38px 28px;border:1px solid #b8d5e5;border-radius:22px;box-shadow:0 10px 38px #204a6d14;background:white}
-.logo{width:111px;display:block;margin:-15px 0 2px -12px}
-.pet{position:absolute;width:44%;right:2%;top:0;transform:translateY(-46%) rotate(9deg);pointer-events:none}
 h1{font:normal clamp(40px,4.2vw,64px)/1.04 Georgia,serif;letter-spacing:-.05em;margin:0 0 6px}
 p{margin:0 0 28px;color:#425669}
 label{display:block;font-weight:bold;font-size:14px;margin-bottom:8px}
@@ -40,8 +37,6 @@ button:disabled{cursor:wait}
  main{display:flex;flex-direction:column-reverse;justify-content:center;gap:2svh;padding:8svh 18px 2svh}
  section{width:min(410px,100%)}
  form{padding:2svh 24px 12px}
- .logo{width:clamp(70px,11svh,95px);margin-top:-9px}
- .pet{width:min(38%,18svh)}
  aside{width:min(100%,435px)}
  canvas{max-height:32svh}
  footer{margin-top:0}
@@ -54,7 +49,6 @@ button:disabled{cursor:wait}
  button[type=submit]{margin-top:12px}
  #aviso{margin-top:7px}
  form{padding:15px 22px 10px}
- .logo{width:74px;margin-top:-7px}
  h1{font-size:36px}
  p{margin-bottom:12px}
 }
@@ -65,8 +59,6 @@ button:disabled{cursor:wait}
  main{padding:3svh 3%;grid-template-columns:52% 48%}
  footer{margin:0;gap:10px}
  footer img{height:22px}
- .logo{width:min(68px,16svh);margin:0 0 0 -7px}
- .pet{width:min(35%,23svh);transform:none}
  section{width:min(95%,368px)}
  h1{font-size:29px}
  p,label{font-size:13px;margin:3px 0 6px}
@@ -89,7 +81,6 @@ button:disabled::after{content:"";width:15px;height:15px;border:2px solid #fff6;
   canvas{mask-image:linear-gradient(112deg,black 42%,#0006 48%,#0002 51%);mask-size:320% 100%;animation:trazar 1.05s cubic-bezier(.36,0,.2,1) backwards}
   form,footer{animation:aparecer .48s cubic-bezier(.16,1,.3,1) backwards}
   footer{animation-delay:.38s}
-  .pet{animation:aterrizar .74s .15s cubic-bezier(.22,.75,.32,1) backwards}
   .campo,button,button svg{transition:box-shadow .22s,border-color .22s,transform .24s cubic-bezier(.22,.8,.2,1)}
   button[type=submit]:hover svg{transform:translateX(4px)}
   button:active{transform:scale(.977)}
@@ -123,9 +114,7 @@ form:has(#aviso:not(:empty)) .campo{border-color:#ac2437}
 <footer><img src="herramientas/marca/upv.png" alt="Universitat Politècnica de València"><img src="herramientas/marca/etsiadi.png" alt="ETSI Aeroespacial y Diseño Industrial"></footer>
 </aside>
 <section>
-<img class="pet" src="herramientas/marca/general.webp" alt="">
 <form>
-<img class="logo" src="herramientas/marca/deetsiadi.png" alt="DEETSIADI">
 <h1>Intranet</h1>
 <p>Delegación de Estudiantes</p>
 <label for="clave">Contraseña de la delegación</label>
