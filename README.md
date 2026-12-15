@@ -18,7 +18,7 @@ Usa los tres puntos de la tarjeta para editar el nombre, color e icono o elimina
 
 Eliminar un grupo lo retira para todo el equipo. El menú lateral permite restaurarlo desde **Áreas eliminadas**. Se conservan los documentos y las publicaciones. Puedes eliminar incluso el último grupo.
 
-Cada área comparte una carpeta para todos los cursos. El selector de curso filtra el historial y las publicaciones.
+Cada área comparte una carpeta para todos los cursos.
 
 ## Apariencia
 
@@ -37,7 +37,7 @@ La propiedad, tu propia cuenta, los grupos, dominios y permisos que Drive identi
 ## Uso
 
 - Dentro de cada área, **Archivos** permite navegar por sus carpetas, filtrar documentos y consultar vistas previas. En Drive se puede editar el original con los permisos de la cuenta. Las subidas desde la web crean archivos nuevos de hasta 25 MiB. Para archivos mayores, abre la carpeta en Drive.
-- Dentro del área, **+** permite crear tareas, avisos, eventos y plantillas. El calendario muestra las entregas. **Historial** filtra por curso y mes. El curso empieza en septiembre. Usa **Reutilizar** para preparar la tarea del año siguiente.
+- Dentro del área, **+** permite crear tareas, avisos y eventos. El calendario muestra las entregas. Usa **Reutilizar** para preparar la tarea del año siguiente.
 - Con la pestaña visible, la intranet comprueba Drive cada 15 segundos y al recuperar el foco. Solo actualiza el contenido si detecta cambios. Los formularios abiertos se conservan hasta que los cierres. Se vuelve a comprobar la versión del archivo antes de modificarlo.
 - El candado junto a tu cuenta en la barra lateral borra la sesión de la web. Tu sesión de Google en el navegador sigue abierta.
 
@@ -46,7 +46,7 @@ La propiedad, tu propia cuenta, los grupos, dominios y permisos que Drive identi
 [Intranet](https://drive.google.com/drive/folders/1fgG-NNH_9xSStPPVSGofJ7zIMfiasCwx) contiene una carpeta por área.
 
 - **Publicaciones** contiene los avisos.
-- **Tareas** contiene las tareas y plantillas.
+- **Tareas** contiene las tareas.
 - **Calendario** contiene los eventos. Las fechas de entrega se leen directamente de las tareas.
 
 Cada elemento creado en la intranet es un archivo de texto legible. La aplicación reconoce los suyos por metadatos de Drive. Los demás documentos siguen disponibles en **Archivos**. Conserva los nombres de las tres subcarpetas y el formato de los textos. Los ajustes y el catálogo de iconos siguen en Ajustes y Archivos internos.
