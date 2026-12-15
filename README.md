@@ -22,6 +22,8 @@ Cada subgrupo es común a las carpetas del selector. En **Archivos** puedes crea
 
 ## Apariencia
 
+En **Mis áreas**, pulsa **Ajustes** junto a **Actualizar**. Si entras como editor verás tu cuenta y el motivo por el que no puedes cambiar la apariencia. **Cambiar de cuenta** bloquea la sesión y permite elegir la cuenta propietaria después de introducir la contraseña.
+
 El propietario puede cambiar el nombre, subtítulo, color, logo, fondo y posición del formulario desde **Ajustes → Apariencia**. El fondo admite JPG, PNG, WebP, GIF, MP4 o WebM de hasta 16 MiB. Puedes restaurar el edificio original.
 
 La apariencia se guarda cifrada en Drive. En cada navegador se usa el diseño inicial hasta la primera conexión a Google con acceso a la carpeta. La web guarda una copia local de la apariencia para mostrarla antes de iniciar sesión en visitas posteriores. Se conserva al bloquear la intranet y es visible para quien use ese perfil del navegador. Evita usar material confidencial como fondo o logo. Si el navegador bloquea o borra la caché, volverá a aparecer el diseño inicial.
