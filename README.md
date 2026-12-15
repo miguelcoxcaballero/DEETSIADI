@@ -28,6 +28,12 @@ Los editores pueden cambiar el nombre, subtítulo, color, logo, fondo y posició
 
 La apariencia se guarda cifrada en Drive. En cada navegador se usa el diseño inicial hasta la primera conexión a Google con acceso a la carpeta. La web guarda una copia local de la apariencia para mostrarla antes de iniciar sesión en visitas posteriores. Se conserva al bloquear la intranet y es visible para quien use ese perfil del navegador. Evita usar material confidencial como fondo o logo. Si el navegador bloquea o borra la caché, volverá a aparecer el diseño inicial.
 
+## Miembros
+
+Abre **Miembros** debajo de **Ajustes** en la barra lateral. La lista muestra los permisos que Drive comunica para la carpeta principal. Para invitar a una persona escribe su correo de Google y elige **Lector** o **Editor**. Tras confirmar, Google envía una invitación. El selector junto a cada persona cambia su nivel. **Quitar** revoca el permiso directo tras confirmación y conserva sus archivos.
+
+La propiedad, tu propia cuenta, los grupos, dominios y permisos que Drive identifica como heredados se consultan sin modificarlos. Una persona puede conservar otros accesos por grupo, por herencia o por permisos sobre documentos concretos. Los cambios requieren que Drive permita compartir y autorice la aplicación para la carpeta. Si Google restringe una operación, usa **Abrir en Drive**.
+
 ## Uso
 
 - Dentro de cada área, **Archivos** permite navegar por sus carpetas, filtrar documentos y consultar vistas previas. En Drive se puede editar el original con los permisos de la cuenta. Las subidas desde la web crean archivos nuevos de hasta 25 MiB. Para archivos mayores, abre la carpeta en Drive.
@@ -47,7 +53,7 @@ Las subcarpetas creadas por la nueva versión se identifican por el ID del área
 
 ## Propiedad y permisos
 
-La carpeta principal de Mi unidad es privada hasta que su propietario la comparta. En **Ajustes → Acceso del equipo en Drive** se encuentran los enlaces para gestionar el acceso. Comparte la carpeta principal como lector con cuentas de Google concretas. Esto permite leer todas las áreas y sus archivos. Concede edición en **Publicaciones** a quienes deban modificar el tablón y en cada carpeta de área a quienes deban gestionar los documentos correspondientes. La edición en Drive otorga a esas cuentas los permisos propios de un editor de la carpeta. Concede escritura en **Ajustes** solo a quienes deban personalizar el acceso. La intranet lee la última versión cifrada de esa carpeta, también cuando la guarda un editor.
+La carpeta principal de Mi unidad es privada hasta que su propietario la comparta. La gestión de acceso se encuentra en **Miembros**. Comparte la carpeta principal como lector con cuentas de Google concretas. Esto permite leer todas las áreas y sus archivos. Concede edición en **Publicaciones** a quienes deban modificar el tablón y en cada carpeta de área a quienes deban gestionar los documentos correspondientes. La edición en Drive otorga a esas cuentas los permisos propios de un editor de la carpeta. Concede escritura en **Ajustes** solo a quienes deban personalizar el acceso. La intranet lee la última versión cifrada de esa carpeta, también cuando la guarda un editor.
 
 Con la cuenta propietaria y permiso de escritura, **Ajustes** permite cambiar el nombre, las imágenes y los colores, añadir áreas, ocultarlas o reordenarlas y vincular sus carpetas. Cambiar el nombre de un área no mueve ni renombra archivos. Las áreas ocultas siguen siendo accesibles en Drive con los permisos correspondientes.
 
