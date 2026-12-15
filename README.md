@@ -22,7 +22,7 @@ Cada subgrupo es común a las carpetas del selector. En **Archivos** puedes crea
 
 ## Apariencia
 
-En **Mis áreas**, pulsa **Ajustes** junto a **Actualizar**. Se necesita permiso de edición en la carpeta principal y en **Ajustes**. Si aún no existe, la intranet la crea al guardar.
+En la barra lateral, pulsa **Ajustes** encima de tu cuenta. Se necesita permiso de edición en la carpeta principal y en **Ajustes**. Si aún no existe, la intranet la crea al guardar.
 
 Los editores pueden cambiar el nombre, subtítulo, color, logo, fondo y posición del formulario desde **Ajustes → Apariencia**. El fondo admite JPG, PNG, WebP, GIF, MP4 o WebM de hasta 16 MiB. Al quitar el fondo se recupera el acceso neutro con el formulario centrado. Los logos, fondos e iconos personalizados se cargan desde Drive.
 
@@ -32,8 +32,8 @@ La apariencia se guarda cifrada en Drive. En cada navegador se usa el diseño in
 
 - Dentro de cada área, **Archivos** permite navegar por sus carpetas, filtrar documentos y consultar vistas previas. En Drive se puede editar el original con los permisos de la cuenta. Las subidas desde la web crean archivos nuevos de hasta 25 MiB. Para archivos mayores, abre la carpeta en Drive.
 - Dentro del área, **+** permite crear tareas, avisos, eventos y plantillas. El calendario muestra las entregas. **Historial** filtra por curso y mes. El curso empieza en septiembre. Usa **Reutilizar** para preparar la tarea del año siguiente.
-- **Actualizar** vuelve a consultar Drive. Las publicaciones se guardan en versiones cifradas del tablón. Si alguien ha cambiado la versión que abriste, actualiza y vuelve a aplicar el cambio. Conviene evitar guardar a la vez. Ante dos guardados simultáneos se muestra la versión más reciente y se conservan ambos archivos.
-- **Bloquear** borra la sesión de la web. Tu sesión de Google en el navegador sigue abierta.
+- Con la pestaña visible, la intranet comprueba Drive cada 15 segundos y al recuperar el foco. Solo actualiza el contenido si detecta cambios. Los formularios abiertos se conservan hasta que los cierres. Las publicaciones se guardan en versiones cifradas del tablón. Si alguien ha cambiado la versión que abriste, copia tu texto, cierra el formulario y vuelve a aplicar el cambio tras la sincronización. Conviene evitar guardar a la vez. Ante dos guardados simultáneos se muestra la versión más reciente y se conservan ambos archivos.
+- El candado junto a tu cuenta en la barra lateral borra la sesión de la web. Tu sesión de Google en el navegador sigue abierta.
 
 ## Carpetas en Drive
 
