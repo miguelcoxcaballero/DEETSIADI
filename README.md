@@ -18,7 +18,7 @@ Usa los tres puntos de la tarjeta para editar el nombre, color e icono o elimina
 
 Eliminar un grupo lo retira para todo el equipo. El menú lateral permite restaurarlo desde **Áreas eliminadas**. Se conservan los documentos y las publicaciones. Puedes eliminar incluso el último grupo.
 
-La intranet abre el curso correspondiente a la fecha, con inicio en septiembre. Si aún no existe, usa el último disponible. Las carpetas de curso admiten nombres como `2026/2027` o `2026-2027`.
+El desplegable a la derecha de **Áreas** permite elegir entre las carpetas de curso de Drive. Al entrar se selecciona el curso actual, con inicio en septiembre, o el disponible más cercano. Las carpetas de curso admiten nombres como `2026/2027` o `2026-2027`.
 
 ## Apariencia
 
