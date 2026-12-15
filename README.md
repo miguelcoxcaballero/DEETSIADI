@@ -12,13 +12,13 @@ La aplicación utiliza su propio cliente OAuth del proyecto de Google Cloud `int
 
 Una intranet nueva empieza sin grupos. Todos se gestionan por igual, incluso el primero. Puedes consultar el espacio sin que antes haya entrado el propietario.
 
-En **Áreas**, pulsa **+** y **Nueva área**. Al guardar el nombre, color e icono se crea la carpeta del área directamente dentro de Intranet, con sus tres subcarpetas. Se necesita permiso para crear en la raíz y guardar el catálogo.
+En **Áreas**, pulsa **+** y **Nueva área**. Al guardar el nombre, color e icono se crea la carpeta del área dentro de la carpeta del curso, con sus tres subcarpetas. Se necesita permiso para crear en la raíz y guardar el catálogo.
 
 Usa los tres puntos de la tarjeta para editar el nombre, color e icono o eliminar el grupo. Dentro del área puedes pulsar **Configuración** y después **Editar nombre, color e icono**. Los nombres deben ser únicos, incluso entre los grupos eliminados.
 
 Eliminar un grupo lo retira para todo el equipo. El menú lateral permite restaurarlo desde **Áreas eliminadas**. Se conservan los documentos y las publicaciones. Puedes eliminar incluso el último grupo.
 
-Cada área comparte una carpeta para todos los cursos.
+La intranet abre el curso correspondiente a la fecha, con inicio en septiembre. Si aún no existe, usa el último disponible. Las carpetas de curso admiten nombres como `2026/2027` o `2026-2027`.
 
 ## Apariencia
 
@@ -43,7 +43,7 @@ La propiedad, tu propia cuenta, los grupos, dominios y permisos que Drive identi
 
 ## Carpetas en Drive
 
-[Intranet](https://drive.google.com/drive/folders/1fgG-NNH_9xSStPPVSGofJ7zIMfiasCwx) contiene una carpeta por área.
+[Intranet](https://drive.google.com/drive/folders/1fgG-NNH_9xSStPPVSGofJ7zIMfiasCwx) contiene la carpeta del curso con una subcarpeta por área. Por ejemplo, `Intranet → 2026/2027 → Comu → Tareas`.
 
 - **Publicaciones** contiene los avisos.
 - **Tareas** contiene las tareas.
