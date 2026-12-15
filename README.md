@@ -12,13 +12,13 @@ La aplicación utiliza su propio cliente OAuth del proyecto de Google Cloud `int
 
 Una intranet nueva empieza sin grupos. Todos se gestionan por igual, incluso el primero. Puedes consultar el espacio sin que antes haya entrado el propietario.
 
-En **Áreas**, pulsa **+** y **Nueva área**. Escribe el nombre, elige el color y sube el icono. Al guardar se crea la carpeta en el curso seleccionado o se reutiliza la del mismo nombre si está libre. Si aún no hay cursos, se crea una carpeta común llamada **Áreas**. Los editores de la carpeta principal pueden gestionar las áreas. Los lectores ven el mismo catálogo, con sus colores e iconos, desde cualquier cuenta con acceso a los datos compartidos.
+En **Áreas**, pulsa **+** y **Nueva área**. Al guardar el nombre, color e icono se crea la carpeta del área directamente dentro de Intranet, con sus tres subcarpetas. Se necesita permiso para crear en la raíz y guardar el catálogo.
 
 Usa los tres puntos de la tarjeta para editar el nombre, color e icono o eliminar el grupo. Dentro del área puedes pulsar **Personalizar** (el lápiz en móvil). Los nombres deben ser únicos, incluso entre los grupos eliminados.
 
 Eliminar un grupo lo retira para todo el equipo. El menú lateral permite restaurarlo desde **Áreas eliminadas**. Se conservan los documentos y las publicaciones. Puedes eliminar incluso el último grupo.
 
-Cada área es común a las carpetas del selector. En **Archivos** puedes crear la subcarpeta si aún no existe. Las carpetas nuevas del selector incluyen todas las áreas visibles.
+Cada área comparte una carpeta para todos los cursos. El selector de curso filtra el historial y las publicaciones.
 
 ## Apariencia
 
@@ -38,29 +38,29 @@ La propiedad, tu propia cuenta, los grupos, dominios y permisos que Drive identi
 
 - Dentro de cada área, **Archivos** permite navegar por sus carpetas, filtrar documentos y consultar vistas previas. En Drive se puede editar el original con los permisos de la cuenta. Las subidas desde la web crean archivos nuevos de hasta 25 MiB. Para archivos mayores, abre la carpeta en Drive.
 - Dentro del área, **+** permite crear tareas, avisos, eventos y plantillas. El calendario muestra las entregas. **Historial** filtra por curso y mes. El curso empieza en septiembre. Usa **Reutilizar** para preparar la tarea del año siguiente.
-- Con la pestaña visible, la intranet comprueba Drive cada 15 segundos y al recuperar el foco. Solo actualiza el contenido si detecta cambios. Los formularios abiertos se conservan hasta que los cierres. Las publicaciones se guardan en versiones cifradas del tablón. Si alguien ha cambiado la versión que abriste, copia tu texto, cierra el formulario y vuelve a aplicar el cambio tras la sincronización. Conviene evitar guardar a la vez. Ante dos guardados simultáneos se muestra la versión más reciente y se conservan ambos archivos.
+- Con la pestaña visible, la intranet comprueba Drive cada 15 segundos y al recuperar el foco. Solo actualiza el contenido si detecta cambios. Los formularios abiertos se conservan hasta que los cierres. Se vuelve a comprobar la versión del archivo antes de modificarlo.
 - El candado junto a tu cuenta en la barra lateral borra la sesión de la web. Tu sesión de Google en el navegador sigue abierta.
 
 ## Carpetas en Drive
 
-La carpeta principal es [Intranet](https://drive.google.com/drive/folders/1fgG-NNH_9xSStPPVSGofJ7zIMfiasCwx), de la cuenta de la delegación. Dentro se organiza así:
+[Intranet](https://drive.google.com/drive/folders/1fgG-NNH_9xSStPPVSGofJ7zIMfiasCwx) contiene una carpeta por área.
 
-- `Publicaciones/` y `Ajustes/`: versiones cifradas del tablón y de los ajustes. Se crean al guardar por primera vez con los permisos correspondientes. La intranet guarda los datos de subgrupos en `Archivos internos/`, el tablón en `Publicaciones/Archivos internos/` y la configuración y los fondos en `Ajustes/Archivos internos/`. Al iniciar sesión intenta trasladar las versiones antiguas reconocidas con los permisos de la cuenta. Conserva sus identificadores y sigue leyendo los archivos pendientes de traslado.
-- Elige **Añadir carpeta** y escribe el nombre que quieras. Se crea una subcarpeta por área visible. Los nombres **Publicaciones**, **Archivos internos** y **Ajustes** están reservados. Las carpetas del tipo `2026-2027` mantienen el filtro por curso. Las demás identifican sus publicaciones por el ID de la carpeta. Necesitas permiso para crear carpetas en la raíz de la intranet y autorizar la escritura en Drive. Los cursos con publicaciones sin carpeta se muestran por separado.
-- En **Archivos**, el selector de curso cambia de año. Cada grupo usa su propia subcarpeta. Los documentos que estaban en la raíz del curso siguen disponibles en **Documentos**.
+- **Publicaciones** contiene los avisos.
+- **Tareas** contiene las tareas y plantillas.
+- **Calendario** contiene los eventos. Las fechas de entrega se leen directamente de las tareas.
 
-Las subcarpetas creadas por la nueva versión se identifican por el ID del área. Las anteriores se buscan por nombre. Para estas últimas, conserva el mismo nombre en Drive y en la intranet.
+Cada elemento creado en la intranet es un archivo de texto legible. La aplicación reconoce los suyos por metadatos de Drive. Los demás documentos siguen disponibles en **Archivos**. Conserva los nombres de las tres subcarpetas y el formato de los textos. Los ajustes y el catálogo de iconos siguen en Ajustes y Archivos internos.
 
 ## Propiedad y permisos
 
-La carpeta principal de Mi unidad es privada hasta que su propietario la comparta. La gestión de acceso se encuentra en **Miembros**. Comparte la carpeta principal como lector con cuentas de Google concretas. Esto permite leer todas las áreas y sus archivos. Concede edición en **Publicaciones** a quienes deban modificar el tablón y en cada carpeta de área a quienes deban gestionar los documentos correspondientes. La edición en Drive otorga a esas cuentas los permisos propios de un editor de la carpeta. Concede escritura en **Ajustes** solo a quienes deban personalizar el acceso. La intranet lee la última versión cifrada de esa carpeta, también cuando la guarda un editor.
+El acceso se hereda. Para limitar la edición a una sección, concede lectura en Intranet y edición sobre esa subcarpeta en Drive. El permiso de creación depende de la carpeta. Editar y enviar a la papelera dependen de los permisos efectivos del archivo y de la autorización concedida a la aplicación. Ocultar un área no revoca accesos.
 
-Con la cuenta propietaria y permiso de escritura, **Ajustes** permite cambiar el nombre, las imágenes y los colores, añadir áreas, ocultarlas o reordenarlas y vincular sus carpetas. Al editar una tarjeta, la intranet intenta actualizar el nombre de su carpeta en el curso seleccionado si la creó la aplicación y conserva el nombre anterior. Los documentos permanecen en su sitio. Las áreas ocultas siguen siendo accesibles en Drive con los permisos correspondientes.
+Las áreas antiguas se buscan por su nombre hasta que se guarda la vinculación por identificador. Los cambios de nombre desde la tarjeta conservan los documentos.
 
 ## Datos y código
 
 GitHub Pages sirve la pantalla de acceso y la aplicación cifrada. La contraseña compartida descifra el código con PBKDF2-SHA256 y AES-256-GCM. La autorización sobre los datos la decide Google Drive. Google verifica el correo mediante `openid email`. También puede pedir lectura de todo Drive mediante `drive.readonly` y escritura en archivos de la aplicación mediante `drive.file`. La interfaz trabaja con la carpeta de la intranet y comprueba la ubicación de las subcarpetas. El token de acceso solo se utiliza en memoria.
 
-Los ajustes y el tablón se cifran con AES-GCM antes de guardarse en Drive. Los documentos normales mantienen el formato y la protección de Google Drive para poder abrirlos y editarlos. Evita modificar los archivos de datos con extensión .cifrado. Las copias anteriores de GitHub se conservan como referencia y ya no se actualizan. Si queda un borrador local en el navegador anterior, el propietario puede incorporar publicaciones que todavía no existan desde Ajustes.
+Los archivos de configuración y las versiones históricas cifradas conservan su formato. Las nuevas publicaciones se guardan en texto plano, protegidas por los permisos de Drive.
 
 Para mantener el código, ejecuta `node herramientas/descifrar.mjs` en una copia limpia, edita `fuente/` y ejecuta `node herramientas/cifrar.mjs`. Conserva la llave de los datos. Publica `index.html` y `fuente.cifrado` junto a los cambios en las herramientas. No subas la carpeta descifrada ni credenciales al repositorio.
