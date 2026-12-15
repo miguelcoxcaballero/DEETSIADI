@@ -24,7 +24,7 @@ Cada subgrupo es común a las carpetas del selector. En **Archivos** puedes crea
 
 En **Mis áreas**, pulsa **Ajustes** junto a **Actualizar**. Se necesita permiso de edición en la carpeta principal y en **Ajustes**. Si aún no existe, la intranet la crea al guardar.
 
-Los editores pueden cambiar el nombre, subtítulo, color, logo, fondo y posición del formulario desde **Ajustes → Apariencia**. El fondo admite JPG, PNG, WebP, GIF, MP4 o WebM de hasta 16 MiB. Puedes restaurar el edificio original.
+Los editores pueden cambiar el nombre, subtítulo, color, logo, fondo y posición del formulario desde **Ajustes → Apariencia**. El fondo admite JPG, PNG, WebP, GIF, MP4 o WebM de hasta 16 MiB. Al quitar el fondo se recupera el acceso neutro con el formulario centrado. Los logos, fondos e iconos personalizados se cargan desde Drive.
 
 La apariencia se guarda cifrada en Drive. En cada navegador se usa el diseño inicial hasta la primera conexión a Google con acceso a la carpeta. La web guarda una copia local de la apariencia para mostrarla antes de iniciar sesión en visitas posteriores. Se conserva al bloquear la intranet y es visible para quien use ese perfil del navegador. Evita usar material confidencial como fondo o logo. Si el navegador bloquea o borra la caché, volverá a aparecer el diseño inicial.
 
