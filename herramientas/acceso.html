@@ -2,12 +2,12 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; connect-src 'self' https://www.googleapis.com https://accounts.google.com; media-src blob:; img-src data: blob: https://accounts.google.com; frame-src blob: https://accounts.google.com https://drive.google.com https://docs.google.com; base-uri 'none'; form-action 'none'">
 <title>Intranet · DEETSIADI</title>
-<style>
+<style id="passwordStyle">
 *{box-sizing:border-box}
 body{margin:0;color:#131d2b;background:#d6edf9;font:16px/1.45 "Trebuchet MS",Arial,sans-serif}
 main{width:min(1450px,100%);margin:auto;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:1fr;align-items:center;padding:clamp(20px,7svh,70px) 6%;gap:0}
@@ -123,12 +123,15 @@ form:has(#aviso:not(:empty)) .campo{border-color:#ac2437}
   let previous;
   try{
     const raw=sessionStorage.getItem(storageKey);
-    sessionStorage.removeItem(storageKey);
     if(raw&&performance.getEntriesByType('navigation')[0]?.type==='reload'){
       const data=JSON.parse(raw);
       if(data.until>Date.now()&&data.expires>Date.now()&&data.token&&data.id&&data.key)previous=data;
     }
   }catch{}
+  if(!previous)forgetHandoff();
+  function forgetHandoff(){
+    try{sessionStorage.removeItem(storageKey)}catch{}
+  }
   document.querySelector('form').onsubmit=event=>{event.preventDefault();unlock()};
   async function unlock(session){
     if(session)document.querySelector('form').style.visibility='hidden';
@@ -154,12 +157,23 @@ form:has(#aviso:not(:empty)) .campo{border-color:#ac2437}
           {duration:165,easing:'ease-in',fill:'forwards'});
         await salida.finished.catch(()=>{});
       }
+      const next=new DOMParser().parseFromString(new TextDecoder().decode(pagina),'text/html');
+      const gateStyle=next.getElementById('gateStyle');
+      const appStyle=next.getElementById('appStyle');
+      const source=next.querySelector('script[type="module"]');
+      if(!gateStyle||!appStyle||!source||!next.getElementById('inside'))throw Error('Página incompleta.');
+
+      const script=document.createElement('script');
+      script.type='module';
+      script.textContent=source.textContent;
+      source.remove();
       clearLogin();
-      document.open();
+      document.getElementById('passwordStyle').replaceWith(gateStyle,appStyle);
+      document.body.replaceChildren(...next.body.childNodes);
       window.deleResume={key,session};
-      document.write(new TextDecoder().decode(pagina));
-      document.close();
+      document.body.append(script);
     } catch {
+      forgetHandoff();
       document.querySelector('form').style.visibility='';
       aviso.textContent = session?'Vuelve a entrar para abrir la versión actual.':crypto.subtle ? 'Contraseña incorrecta o datos dañados.' : 'Usa un navegador actualizado y una conexión HTTPS.';
       boton.disabled = false;
