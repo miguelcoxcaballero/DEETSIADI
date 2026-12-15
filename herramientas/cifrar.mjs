@@ -25,14 +25,15 @@ const archivos = {};
 for (const nombre of ['index.html', 'app.js', 'estilo.css', 'llave']) {
   archivos[nombre] = readFileSync('fuente/' + nombre).toString('base64');
 }
-const plantilla = leer('herramientas/acceso.html').replace('{{ESCUELA}}', () => leer('herramientas/escuela.js'));
+const tema=html=>html.replace('{{TEMA}}',()=>leer('herramientas/apariencia.js')).replace('{{TEMA_CSS}}',()=>leer('herramientas/apariencia.css'));
+const plantilla = tema(leer('herramientas/acceso.html')).replace('{{ESCUELA}}', () => leer('herramientas/escuela.js'));
 function incrustar(html) {
   return html.replace(/(?:herramientas\/marca|areas)\/[a-z]+\.(png|webp)/g, (ruta, tipo) => {
     const bytes = archivos[ruta] || readFileSync(ruta).toString('base64');
     return 'data:image/' + tipo + ';base64,' + bytes;
   });
 }
-const pagina = incrustar(leer('fuente/index.html')
+const pagina = incrustar(tema(leer('fuente/index.html'))
   .replace('{{ESTILO}}', () => leer('fuente/estilo.css'))
   .replace('{{APP}}', () => leer('fuente/app.js').replace('{{LLAVE}}', leer('fuente/llave').trim())));
 const acceso = incrustar(plantilla).replace('{{DATOS}}', cifrar(pagina, clave)).replace('{{ITERACIONES}}', ITERACIONES);

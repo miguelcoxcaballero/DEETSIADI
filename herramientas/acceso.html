@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; connect-src 'self' https://www.googleapis.com https://accounts.google.com; img-src data: blob: https://accounts.google.com; frame-src blob: https://accounts.google.com https://drive.google.com https://docs.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; connect-src 'self' https://www.googleapis.com https://accounts.google.com; media-src blob:; img-src data: blob: https://accounts.google.com; frame-src blob: https://accounts.google.com https://drive.google.com https://docs.google.com; base-uri 'none'; form-action 'none'">
 <title>Intranet · DEETSIADI</title>
 <style>
 *{box-sizing:border-box}
@@ -105,7 +105,7 @@ form:has(#aviso:not(:empty)) .campo{border-color:#ac2437}
   #ver,button[type=submit]{min-height:44px}
   #clave{scroll-margin-bottom:84px}
 }
-</style>
+{{TEMA_CSS}}</style>
 </head>
 <body>
 <main>
@@ -130,6 +130,8 @@ form:has(#aviso:not(:empty)) .campo{border-color:#ac2437}
 <script>
 (() => {
   {{ESCUELA}}
+  {{TEMA}}
+  const clearLogin=showLogin();
   escuela(document.querySelector('canvas'));
   const clave = document.querySelector('#clave');
   const ver = document.querySelector('#ver');
@@ -160,6 +162,7 @@ form:has(#aviso:not(:empty)) .campo{border-color:#ac2437}
           {duration:165,easing:'ease-in',fill:'forwards'});
         await salida.finished.catch(()=>{});
       }
+      clearLogin();
       document.open();
       document.write(new TextDecoder().decode(pagina));
       document.close();

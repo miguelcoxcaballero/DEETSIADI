@@ -12,14 +12,24 @@ La aplicación utiliza su propio cliente OAuth del proyecto de Google Cloud `int
 
 La intranet abre con **General** si todavía no hay ajustes guardados. Las áreas ya configuradas se conservan. Puedes consultar el espacio sin que antes haya entrado el propietario.
 
-Con permiso para crear archivos en la carpeta principal, pulsa **+ → Subgrupo nuevo**. Entra en su tarjeta y pulsa el lápiz para cambiar el nombre, color e icono. Cada subgrupo es un área común a las carpetas del selector. En **Archivos** puedes crear la subcarpeta si aún no existe. Las carpetas nuevas del selector incluyen todas las áreas visibles.
+En **Mis áreas**, el botón **+** solo ofrece **Subgrupo nuevo**. Quien pueda crear archivos en la carpeta principal puede gestionar los subgrupos. El propietario también puede gestionar las áreas originales.
 
-El propietario puede cambiar el logo desde **Ajustes** y ordenar u ocultar los subgrupos en **Gestionar subgrupos**. Se admiten imágenes PNG, JPEG y WebP de hasta 12 MB. Las imágenes se cargan después del acceso a Google.
+Usa los tres puntos de la tarjeta para editar el nombre, color e icono o eliminar el grupo. Dentro del área puedes pulsar **Personalizar** (el lápiz en móvil). Los nombres deben ser únicos, incluso entre los grupos eliminados.
+
+Eliminar un grupo lo retira para todo el equipo. El menú lateral permite restaurarlo desde **Grupos eliminados**. Se conservan los documentos y las publicaciones. **General** permanece siempre disponible.
+
+Cada subgrupo es común a las carpetas del selector. En **Archivos** puedes crear la subcarpeta si aún no existe. Las carpetas nuevas del selector incluyen todas las áreas visibles.
+
+## Apariencia
+
+El propietario puede cambiar el nombre, subtítulo, color, logo, fondo y posición del formulario desde **Ajustes → Apariencia**. El fondo admite JPG, PNG, WebP, GIF, MP4 o WebM de hasta 16 MiB. Puedes restaurar el edificio original.
+
+La apariencia se guarda cifrada en Drive. En cada navegador se usa el diseño inicial hasta la primera conexión a Google con acceso a la carpeta. La web guarda una copia local de la apariencia para mostrarla antes de iniciar sesión en visitas posteriores. Se conserva al bloquear la intranet y es visible para quien use ese perfil del navegador. Evita usar material confidencial como fondo o logo. Si el navegador bloquea o borra la caché, volverá a aparecer el diseño inicial.
 
 ## Uso
 
 - Dentro de cada área, **Archivos** permite navegar por sus carpetas, filtrar documentos y consultar vistas previas. En Drive se puede editar el original con los permisos de la cuenta. Las subidas desde la web crean archivos nuevos de hasta 25 MiB. Para archivos mayores, abre la carpeta en Drive.
-- **+** permite crear tareas, avisos, eventos y plantillas. El calendario muestra las entregas. **Historial** filtra por curso y mes. El curso empieza en septiembre. Usa **Reutilizar** para preparar la tarea del año siguiente.
+- Dentro del área, **+** permite crear tareas, avisos, eventos y plantillas. El calendario muestra las entregas. **Historial** filtra por curso y mes. El curso empieza en septiembre. Usa **Reutilizar** para preparar la tarea del año siguiente.
 - **Actualizar** vuelve a consultar Drive. Las publicaciones se guardan en versiones cifradas del tablón. Si alguien ha cambiado la versión que abriste, actualiza y vuelve a aplicar el cambio. Conviene evitar guardar a la vez. Ante dos guardados simultáneos se muestra la versión más reciente y se conservan ambos archivos.
 - **Bloquear** borra la sesión de la web. Tu sesión de Google en el navegador sigue abierta.
 
