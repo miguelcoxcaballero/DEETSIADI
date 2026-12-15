@@ -8,17 +8,17 @@ Introduce la contraseña de la delegación y pulsa **Continuar con Google**. Eli
 
 La aplicación utiliza su propio cliente OAuth del proyecto de Google Cloud `intranet-deetsiadi` (pantalla de consentimiento «Intranet DEETSIADI», audiencia External). Mientras la app esté en modo Testing, solo pueden entrar las cuentas añadidas como usuarios de prueba en Google Auth Platform → Audience.
 
-## Subgrupos
+## Áreas compartidas
 
 Una intranet nueva empieza sin grupos. Todos se gestionan por igual, incluso el primero. Puedes consultar el espacio sin que antes haya entrado el propietario.
 
-En **Mis áreas**, el botón **+** solo ofrece **Subgrupo nuevo**. Quien pueda crear archivos en la carpeta principal puede gestionar los subgrupos.
+En **Áreas**, pulsa **+** y **Nueva área**. Escribe el nombre, elige el color y sube el icono. Al guardar se crea la carpeta en el curso seleccionado o se reutiliza la del mismo nombre si está libre. Si aún no hay cursos, se crea una carpeta común llamada **Áreas**. Los editores de la carpeta principal pueden gestionar las áreas. Los lectores ven el mismo catálogo, con sus colores e iconos, desde cualquier cuenta con acceso a los datos compartidos.
 
 Usa los tres puntos de la tarjeta para editar el nombre, color e icono o eliminar el grupo. Dentro del área puedes pulsar **Personalizar** (el lápiz en móvil). Los nombres deben ser únicos, incluso entre los grupos eliminados.
 
-Eliminar un grupo lo retira para todo el equipo. El menú lateral permite restaurarlo desde **Grupos eliminados**. Se conservan los documentos y las publicaciones. Puedes eliminar incluso el último grupo.
+Eliminar un grupo lo retira para todo el equipo. El menú lateral permite restaurarlo desde **Áreas eliminadas**. Se conservan los documentos y las publicaciones. Puedes eliminar incluso el último grupo.
 
-Cada subgrupo es común a las carpetas del selector. En **Archivos** puedes crear la subcarpeta si aún no existe. Las carpetas nuevas del selector incluyen todas las áreas visibles.
+Cada área es común a las carpetas del selector. En **Archivos** puedes crear la subcarpeta si aún no existe. Las carpetas nuevas del selector incluyen todas las áreas visibles.
 
 ## Apariencia
 
@@ -55,7 +55,7 @@ Las subcarpetas creadas por la nueva versión se identifican por el ID del área
 
 La carpeta principal de Mi unidad es privada hasta que su propietario la comparta. La gestión de acceso se encuentra en **Miembros**. Comparte la carpeta principal como lector con cuentas de Google concretas. Esto permite leer todas las áreas y sus archivos. Concede edición en **Publicaciones** a quienes deban modificar el tablón y en cada carpeta de área a quienes deban gestionar los documentos correspondientes. La edición en Drive otorga a esas cuentas los permisos propios de un editor de la carpeta. Concede escritura en **Ajustes** solo a quienes deban personalizar el acceso. La intranet lee la última versión cifrada de esa carpeta, también cuando la guarda un editor.
 
-Con la cuenta propietaria y permiso de escritura, **Ajustes** permite cambiar el nombre, las imágenes y los colores, añadir áreas, ocultarlas o reordenarlas y vincular sus carpetas. Cambiar el nombre de un área no mueve ni renombra archivos. Las áreas ocultas siguen siendo accesibles en Drive con los permisos correspondientes.
+Con la cuenta propietaria y permiso de escritura, **Ajustes** permite cambiar el nombre, las imágenes y los colores, añadir áreas, ocultarlas o reordenarlas y vincular sus carpetas. Al editar una tarjeta, la intranet intenta actualizar el nombre de su carpeta en el curso seleccionado si la creó la aplicación y conserva el nombre anterior. Los documentos permanecen en su sitio. Las áreas ocultas siguen siendo accesibles en Drive con los permisos correspondientes.
 
 ## Datos y código
 
