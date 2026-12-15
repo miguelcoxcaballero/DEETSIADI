@@ -14,7 +14,7 @@ Una intranet nueva empieza sin grupos. Todos se gestionan por igual, incluso el 
 
 En **Áreas**, pulsa **+** y **Nueva área**. Al guardar el nombre, color e icono se crea la carpeta del área directamente dentro de Intranet, con sus tres subcarpetas. Se necesita permiso para crear en la raíz y guardar el catálogo.
 
-Usa los tres puntos de la tarjeta para editar el nombre, color e icono o eliminar el grupo. Dentro del área puedes pulsar **Personalizar** (el lápiz en móvil). Los nombres deben ser únicos, incluso entre los grupos eliminados.
+Usa los tres puntos de la tarjeta para editar el nombre, color e icono o eliminar el grupo. Dentro del área puedes pulsar **Configuración** y después **Editar nombre, color e icono**. Los nombres deben ser únicos, incluso entre los grupos eliminados.
 
 Eliminar un grupo lo retira para todo el equipo. El menú lateral permite restaurarlo desde **Áreas eliminadas**. Se conservan los documentos y las publicaciones. Puedes eliminar incluso el último grupo.
 
@@ -50,6 +50,12 @@ La propiedad, tu propia cuenta, los grupos, dominios y permisos que Drive identi
 - **Calendario** contiene los eventos. Las fechas de entrega se leen directamente de las tareas.
 
 Cada elemento creado en la intranet es un archivo de texto legible. La aplicación reconoce los suyos por metadatos de Drive. Los demás documentos siguen disponibles en **Archivos**. Conserva los nombres de las tres subcarpetas y el formato de los textos. Los ajustes y el catálogo de iconos siguen en Ajustes y Archivos internos.
+
+## Participantes
+
+En **Configuración** de cada área, las casillas indican qué personas con acceso aparecen en **Participantes**. Al principio aparecen todas las cuentas individuales que Drive permite consultar. La selección se guarda con el área y no cambia permisos.
+
+El selector de rol y el botón **Quitar** operan sobre la carpeta del área. Una persona con lectura heredada puede recibir edición adicional. Los permisos heredados se gestionan en el origen. Una invitación al área por sí sola no concede acceso a la raíz de la intranet.
 
 ## Propiedad y permisos
 
