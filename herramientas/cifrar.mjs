@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { randomBytes, createCipheriv } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { cifrar, pedirClave, ITERACIONES } from './cripto.mjs';
+import { cifrar, descifrar, pedirClave, ITERACIONES } from './cripto.mjs';
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const clave = await pedirClave();
@@ -30,6 +30,21 @@ const plantilla = tema(leer('herramientas/acceso.html'));
 const pagina = tema(leer('fuente/index.html'))
   .replace('{{ESTILO}}', () => leer('fuente/estilo.css'))
   .replace('{{APP}}', () => leer('fuente/app.js').replace('{{LLAVE}}', leer('fuente/llave').trim()));
-const acceso = plantilla.replace('{{DATOS}}', cifrar(pagina, clave)).replace('{{ITERACIONES}}', ITERACIONES);
+// La pestaña conserva brevemente la clave derivada, nunca la contraseña.
+// Reutilizamos la sal de esta instalación solo si la clave sigue siendo válida.
+// Cada publicación usa un IV nuevo y el archivo de fuentes tiene su propia sal.
+function salDeAcceso() {
+  if (!existsSync('index.html')) return;
+  const anterior = leer('index.html').match(/const datos = Uint8Array\.from\(atob\('([A-Za-z0-9+/=]+)'\)/)?.[1];
+  if (!anterior) return;
+  try {
+    descifrar(anterior, clave);
+    return Buffer.from(anterior, 'base64').subarray(0, 16);
+  } catch {
+    // Al cambiar la contraseña se inicia una nueva sesión.
+    return;
+  }
+}
+const acceso = plantilla.replace('{{DATOS}}', cifrar(pagina, clave, salDeAcceso())).replace('{{ITERACIONES}}', ITERACIONES);
 writeFileSync('fuente.cifrado', cifrar(JSON.stringify(archivos), clave));
 writeFileSync('index.html', acceso);

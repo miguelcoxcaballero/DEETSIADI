@@ -5,8 +5,8 @@ import { createInterface } from 'node:readline';
 
 export const ITERACIONES = 600000;
 
-export function cifrar(datos, clave) {
-  const sal = randomBytes(16);
+export function cifrar(datos, clave, sal = randomBytes(16)) {
+  if (sal.length !== 16) throw new Error("Sal de cifrado inválida.");
   const iv = randomBytes(12);
   const llave = pbkdf2Sync(clave, sal, ITERACIONES, 32, 'sha256');
   const c = createCipheriv('aes-256-gcm', llave, iv);
