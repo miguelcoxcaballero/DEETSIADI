@@ -119,37 +119,56 @@ form:has(#aviso:not(:empty)) .campo{border-color:#ac2437}
     ver.setAttribute('aria-pressed', mostrar);
     ver.setAttribute('aria-label', mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña');
   };
-  document.querySelector('form').onsubmit = async event => {
-    event.preventDefault();
+  const storageKey='dele:recarga:1';
+  let previous;
+  try{
+    const raw=sessionStorage.getItem(storageKey);
+    sessionStorage.removeItem(storageKey);
+    if(raw&&performance.getEntriesByType('navigation')[0]?.type==='reload'){
+      const data=JSON.parse(raw);
+      if(data.until>Date.now()&&data.expires>Date.now()&&data.token&&data.id&&data.key)previous=data;
+    }
+  }catch{}
+  document.querySelector('form').onsubmit=event=>{event.preventDefault();unlock()};
+  async function unlock(session){
+    if(session)document.querySelector('form').style.visibility='hidden';
     boton.disabled = true;
     boton.firstChild.nodeValue = 'Entrando… ';
     boton.setAttribute('aria-busy','true');
     aviso.textContent = '';
     try {
       const datos = Uint8Array.from(atob('{{DATOS}}'), c => c.charCodeAt(0));
-      const base = await crypto.subtle.importKey('raw',new TextEncoder().encode(clave.value),'PBKDF2',false,['deriveKey']);
-      const llave = await crypto.subtle.deriveKey({
-        name:'PBKDF2',salt:datos.slice(0,16),iterations:{{ITERACIONES}},hash:'SHA-256'
-      },base,{name:'AES-GCM',length:256},false,['decrypt']);
+      let key=session?.key;
+      if(!key){
+        const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(clave.value),'PBKDF2',false,['deriveBits']);
+        const raw=await crypto.subtle.deriveBits({
+          name:'PBKDF2',salt:datos.slice(0,16),iterations:{{ITERACIONES}},hash:'SHA-256'
+        },base,256);
+        key=btoa(String.fromCharCode(...new Uint8Array(raw)));
+      }
+      const llave=await crypto.subtle.importKey('raw',Uint8Array.from(atob(key),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
       const pagina = await crypto.subtle.decrypt({name:'AES-GCM',iv:datos.slice(16,28)},llave,datos.slice(28));
       clave.value = '';
-      if(matchMedia('(prefers-reduced-motion: no-preference)').matches && document.body.animate) {
+      if(!session&&matchMedia('(prefers-reduced-motion: no-preference)').matches && document.body.animate) {
         const salida=document.querySelector('main').animate([{opacity:1},{opacity:0,transform:'translateY(-7px)'}],
           {duration:165,easing:'ease-in',fill:'forwards'});
         await salida.finished.catch(()=>{});
       }
       clearLogin();
       document.open();
+      window.deleResume={key,session};
       document.write(new TextDecoder().decode(pagina));
       document.close();
     } catch {
-      aviso.textContent = crypto.subtle ? 'Contraseña incorrecta o datos dañados.' : 'Usa un navegador actualizado y una conexión HTTPS.';
+      document.querySelector('form').style.visibility='';
+      aviso.textContent = session?'Vuelve a entrar para abrir la versión actual.':crypto.subtle ? 'Contraseña incorrecta o datos dañados.' : 'Usa un navegador actualizado y una conexión HTTPS.';
       boton.disabled = false;
       boton.firstChild.nodeValue = 'Continuar ';
       boton.removeAttribute('aria-busy');
       clave.select();
     }
-  };
+  }
+  if(previous)unlock(previous);
 })();
 </script>
 </body>
