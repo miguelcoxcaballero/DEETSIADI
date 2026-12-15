@@ -10,13 +10,13 @@ La aplicación utiliza su propio cliente OAuth del proyecto de Google Cloud `int
 
 ## Subgrupos
 
-La intranet abre con **General** si todavía no hay ajustes guardados. Las áreas ya configuradas se conservan. Puedes consultar el espacio sin que antes haya entrado el propietario.
+Una intranet nueva empieza sin grupos. Todos se gestionan por igual, incluso el primero. Puedes consultar el espacio sin que antes haya entrado el propietario.
 
-En **Mis áreas**, el botón **+** solo ofrece **Subgrupo nuevo**. Quien pueda crear archivos en la carpeta principal puede gestionar los subgrupos. El propietario también puede gestionar las áreas originales.
+En **Mis áreas**, el botón **+** solo ofrece **Subgrupo nuevo**. Quien pueda crear archivos en la carpeta principal puede gestionar los subgrupos.
 
 Usa los tres puntos de la tarjeta para editar el nombre, color e icono o eliminar el grupo. Dentro del área puedes pulsar **Personalizar** (el lápiz en móvil). Los nombres deben ser únicos, incluso entre los grupos eliminados.
 
-Eliminar un grupo lo retira para todo el equipo. El menú lateral permite restaurarlo desde **Grupos eliminados**. Se conservan los documentos y las publicaciones. **General** permanece siempre disponible.
+Eliminar un grupo lo retira para todo el equipo. El menú lateral permite restaurarlo desde **Grupos eliminados**. Se conservan los documentos y las publicaciones. Puedes eliminar incluso el último grupo.
 
 Cada subgrupo es común a las carpetas del selector. En **Archivos** puedes crear la subcarpeta si aún no existe. Las carpetas nuevas del selector incluyen todas las áreas visibles.
 
@@ -39,7 +39,7 @@ La carpeta principal es [Intranet](https://drive.google.com/drive/folders/1fgG-N
 
 - `Publicaciones/` y `Ajustes/`: versiones cifradas del tablón y de los ajustes. Se crean al guardar por primera vez con los permisos correspondientes. Los subgrupos se guardan por separado en versiones cifradas `subgrupos-*.cifrado` en la carpeta principal.
 - Elige **Añadir carpeta** y escribe el nombre que quieras. Se crea una subcarpeta por área visible. Los nombres **Publicaciones** y **Ajustes** están reservados. Las carpetas del tipo `2026-2027` mantienen el filtro por curso. Las demás identifican sus publicaciones por el ID de la carpeta. Necesitas permiso para crear carpetas en la raíz de la intranet y autorizar la escritura en Drive. Los cursos con publicaciones sin carpeta se muestran por separado.
-- En **Archivos**, el selector de curso cambia de año. El área general abre la carpeta del curso completo.
+- En **Archivos**, el selector de curso cambia de año. Cada grupo usa su propia subcarpeta. Los documentos que estaban en la raíz del curso siguen disponibles en **Documentos**.
 
 Las subcarpetas creadas por la nueva versión se identifican por el ID del área. Las anteriores se buscan por nombre. Para estas últimas, conserva el mismo nombre en Drive y en la intranet.
 
