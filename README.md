@@ -20,7 +20,7 @@ La aplicación utiliza su propio cliente OAuth del proyecto de Google Cloud `int
 La carpeta principal es [Intranet](https://drive.google.com/drive/folders/1fgG-NNH_9xSStPPVSGofJ7zIMfiasCwx), de la cuenta de la delegación. Dentro se organiza así:
 
 - `Publicaciones/` y `Ajustes/`: versiones cifradas del tablón y de los ajustes. Se crean solas la primera vez que la cuenta propietaria entra con **Acceso del propietario**.
-- Una carpeta por curso con el formato `2026-2027`. Dentro, una subcarpeta por coordinación con el mismo nombre que el área (`Académicas`, `Deportes`…). La del curso actual se crea sola cuando entra la cuenta propietaria. Las de otros cursos se crean desde **Archivos** con **Crear carpeta**.
+- Una carpeta por curso con el formato `2026-2027`. Dentro, una subcarpeta por coordinación con el mismo nombre que el área (`Académicas`, `Deportes`…). En el selector de curso, elige **Añadir curso** e introduce el año de inicio. Necesitas permiso para crear carpetas en la raíz de la intranet y autorizar la escritura en Drive. Los cursos con publicaciones sin carpeta se muestran por separado.
 - En **Archivos**, el selector de curso cambia de año. El área general abre la carpeta del curso completo.
 
 Las coordinaciones se buscan por nombre. Si cambias el nombre de un área en Ajustes, cambia también el de sus carpetas en Drive.
