@@ -2,7 +2,7 @@
 
 [Entrar en la intranet](https://miguelcoxcaballero.github.io/DEETSIADI/)
 
-Introduce la contraseña de la delegación y pulsa **Continuar con Google**. Elige una cuenta de Google cuyo correo principal verificado termine en `@upv.es`. También necesitas permiso para acceder a la carpeta de la delegación. Una cuenta que solo existe en Microsoft 365 no puede utilizar este acceso.
+Introduce la contraseña de la delegación y pulsa **Continuar con Google**. Elige una cuenta de Google con correo verificado y acceso a la carpeta de la delegación en Drive. Una cuenta que solo existe en Microsoft 365 no puede utilizar este acceso.
 
 **Acceso del propietario** permite administrar la intranet con la cuenta propietaria de la carpeta principal. Se comprueba su titularidad en Drive al entrar y al renovar la sesión. Esta vía no está disponible para otros editores.
 
@@ -27,7 +27,7 @@ Las coordinaciones se buscan por nombre. Si cambias el nombre de un área en Aju
 
 ## Propiedad y permisos
 
-La carpeta principal de Mi unidad es privada hasta que su propietario la comparta. En **Ajustes → Acceso del equipo en Drive** se encuentran los enlaces para gestionar el acceso. Comparte la carpeta principal como lector con cuentas concretas de `@upv.es`. El filtro de la web no modifica los permisos directos en Drive. Esto permite leer todas las áreas y sus archivos. Concede edición en **Publicaciones** a quienes deban modificar el tablón y en cada carpeta de área a quienes deban gestionar los documentos correspondientes. La edición en Drive otorga a esas cuentas los permisos propios de un editor de la carpeta. Mantén **Ajustes** bajo control del propietario.
+La carpeta principal de Mi unidad es privada hasta que su propietario la comparta. En **Ajustes → Acceso del equipo en Drive** se encuentran los enlaces para gestionar el acceso. Comparte la carpeta principal como lector con cuentas de Google concretas. Esto permite leer todas las áreas y sus archivos. Concede edición en **Publicaciones** a quienes deban modificar el tablón y en cada carpeta de área a quienes deban gestionar los documentos correspondientes. La edición en Drive otorga a esas cuentas los permisos propios de un editor de la carpeta. Mantén **Ajustes** bajo control del propietario.
 
 Con la cuenta propietaria y permiso de escritura, **Ajustes** permite cambiar el nombre, las imágenes y los colores, añadir áreas, ocultarlas o reordenarlas y vincular sus carpetas. Una nueva área crea una carpeta al guardar si hay permisos. Cambiar el nombre de un área no mueve ni renombra archivos. Las áreas ocultas siguen siendo accesibles en Drive con los permisos correspondientes.
 
