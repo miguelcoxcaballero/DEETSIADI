@@ -27,3 +27,8 @@ main.illustrated[data-align=center] #loginBackground img{max-height:34svh}
 @media(orientation:landscape) and (max-width:900px),(max-height:480px){
   main.illustrated{padding-block:3svh}
 }
+
+#resuming{display:none}
+html[data-resuming] body{background:white}
+html[data-resuming] body::before,html[data-resuming] body>main{display:none}
+html[data-resuming] #resuming{display:grid;place-items:center;min-height:100svh;color:#53677c}
