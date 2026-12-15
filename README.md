@@ -32,7 +32,7 @@ La apariencia se guarda cifrada en Drive. En cada navegador se usa el diseño in
 
 Abre **Miembros** debajo de **Ajustes** en la barra lateral. La lista muestra los permisos que Drive comunica para la carpeta principal. Para invitar a una persona escribe su correo de Google y elige **Lector** o **Editor**. Tras confirmar, Google envía una invitación. El selector junto a cada persona cambia su nivel. **Quitar** revoca el permiso directo tras confirmación y conserva sus archivos.
 
-La propiedad, tu propia cuenta, los grupos, dominios y permisos que Drive identifica como heredados se consultan sin modificarlos. Una persona puede conservar otros accesos por grupo, por herencia o por permisos sobre documentos concretos. Los cambios requieren que Drive permita compartir y autorice la aplicación para la carpeta. Si Google restringe una operación, usa **Abrir en Drive**.
+La propiedad, tu propia cuenta, los grupos, dominios y permisos que Drive identifica como heredados se consultan sin modificarlos. Una persona puede conservar otros accesos por grupo, por herencia o por permisos sobre documentos concretos. Los cambios requieren que Drive permita compartir y autorice la aplicación para la carpeta. Si a la aplicación le falta autorización para la carpeta, **Autorizar y reintentar** pide el permiso completo `drive` de forma opcional. Se comprueba el correo y se vuelven a consultar los permisos antes de repetir la operación confirmada. La intranet descarta el token adicional después del intento. El consentimiento puede seguir registrado en Google. Para evitar este permiso o si tu organización lo bloquea, usa **Abrir en Drive**.
 
 ## Uso
 
