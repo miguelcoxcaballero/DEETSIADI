@@ -258,3 +258,8 @@ Petición del usuario del 26 de diciembre, hecha: un zip adjunto a un aviso, a u
 - IN-26 a IN-31 · integrados. En IN-29 se han cambiado a la vez la plantilla, `cifrar.mjs` y las dos pruebas que leían el formato anterior. `privacidad-entregas` espera ahora el texto corto del aviso.
 - PA-33 y PA-34 · integrados y publicados en Paellas `9db9a8b`, con 198 pruebas.
 - IN-32 a IN-34 y PA-35 · integrados. En IN-32, cerrar un archivo o un zip no cancela la descarga que ya se había pedido; solo la detiene la pérdida de acceso. El área que responde al pulsar un archivo ocupa ahora todo su recuadro, en la intranet y en Paellas.
+
+- IN-36 y PA-36 a PA-39 · integrados tal cual, con sus pruebas.
+- IN-35 · hecho en `visores/`. Las diapositivas se dibujan una vez y al girar solo cambia la escala. El sitio se anota al desplazarse, porque cuando llega el aviso de giro la ventana ya tiene otra altura. Dos casos en `girar-documento.test.mjs`.
+- Dos pruebas de Paellas y una de la intranet dependían de la máquina: sin idioma UTF-8 Chromium pierde las tildes del nombre de las descargas, y «hoy» se calculaba en la hora del ordenador en vez de en la de España.
+- deetsiadi.com está en rediseño, a la espera de que el usuario elija propuesta. No abrir cambios de interfaz ahí.

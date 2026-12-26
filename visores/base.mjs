@@ -31,6 +31,25 @@ export function servir(dibujar) {
   });
   parent.postMessage({ visor: 'listo' }, '*');
 }
+// Cambia el tamaño de las páginas sin perder la que se está leyendo ni la parte por la que se iba.
+// El sitio se anota al desplazarse: cuando llega el aviso de giro, la ventana ya mide otra cosa.
+export function sinSaltar(paginas) {
+  let sitio, ancho = innerWidth;
+  const anotar = () => {
+    if (innerWidth !== ancho) return;
+    const punto = innerHeight / 3, vista = paginas.find(p => p.getBoundingClientRect().bottom > punto) || paginas.at(-1), c = vista?.getBoundingClientRect();
+    sitio = scrollY > 0 && c?.height ? { vista, parte: (punto - c.top) / c.height } : null;
+  };
+  addEventListener('scroll', anotar, { passive: true });
+  return cambiar => {
+    anotar();
+    cambiar();
+    ancho = innerWidth;
+    if (!sitio) return;
+    const c = sitio.vista.getBoundingClientRect();
+    scrollTo(scrollX, scrollY + c.top + sitio.parte * c.height - innerHeight / 3);
+  };
+}
 // Ajusta el ancho de una página fija al de la pantalla y añade los botones de zoom.
 export function conZoom(aplicar) {
   let escala = 1;

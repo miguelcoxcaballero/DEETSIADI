@@ -1,6 +1,6 @@
 import { init } from 'pptx-preview';
 import JSZip from 'jszip';
-import { servir, crear, estilo, asegurarEnlaces } from './base.mjs';
+import { servir, crear, estilo, sinSaltar, asegurarEnlaces } from './base.mjs';
 const A = 'http://schemas.openxmlformats.org/drawingml/2006/main', P = 'http://schemas.openxmlformats.org/presentationml/2006/main';
 const hijo = (n, ...ruta) => ruta.reduce((x, t) => x && [...x.children].find(c => c.localName === t), n);
 // Lo propio manda sobre lo heredado; de cada familia (viñeta, relleno, tipo de letra) solo queda uno.
@@ -56,14 +56,14 @@ servir(async (datos, _, raiz) => {
   estilo('main{padding:12px;overflow:hidden}main .pptx-preview-wrapper{background:none!important;margin:0 auto!important;height:auto!important;overflow:visible!important}main .pptx-preview-slide-wrapper{box-shadow:0 1px 3px #0003;margin:0 auto 12px!important}');
   const main = crear('main');
   raiz.append(main);
-  const dibujar = async () => {
-    const ancho = Math.min(1100, innerWidth - 24), nuevo = crear('div');
-    main.replaceChildren(nuevo);
-    await init(nuevo, { width: ancho, height: Math.round(ancho * 9 / 16), mode: 'list' }).preview(listo.slice(0));
-    if (!nuevo.querySelector('.pptx-preview-slide-wrapper')) throw Error('La presentación no tiene diapositivas.');
-    asegurarEnlaces(nuevo);
-  };
-  await dibujar();
-  let ancho = innerWidth, espera;
-  addEventListener('resize', () => { if (innerWidth === ancho) return; ancho = innerWidth; clearTimeout(espera); espera = setTimeout(() => dibujar().catch(() => {}), 200); });
+  // Se dibuja una sola vez a tamaño completo; al girar el móvil solo cambia la escala.
+  await init(main, { width: 1100, height: 619, mode: 'list' }).preview(listo);
+  const vista = main.querySelector('.pptx-preview-wrapper'), hojas = [...main.querySelectorAll('.pptx-preview-slide-wrapper')];
+  if (!hojas.length) throw Error('La presentación no tiene diapositivas.');
+  asegurarEnlaces(main);
+  const ajustar = () => { vista.style.zoom = Math.min(1, (innerWidth - 24) / 1100); };
+  ajustar();
+  const quieto = sinSaltar(hojas);
+  let ancho = innerWidth;
+  addEventListener('resize', () => { if (innerWidth === ancho) return; ancho = innerWidth; quieto(ajustar); });
 });

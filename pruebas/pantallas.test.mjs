@@ -110,7 +110,8 @@ test('con muchas áreas y textos largos todo se lee', { skip: !hayFuente }, asyn
     });
     [...d.archivos.values()].find(f => f.name.startsWith('subgrupos-')).contenido =
       d.cifrar({ kind: 'groups', groups: areas.map(a => ({ id: a.id, name: a.name, color: '#c8e6c9', photo: '', hidden: false, directories: { [curso]: a.folder } })) });
-    const x = new Date(), hoy = [x.getFullYear(), String(x.getMonth() + 1).padStart(2, '0'), String(x.getDate()).padStart(2, '0')].join('-');
+    // El navegador de las pruebas está en hora de España, sea cual sea la del ordenador.
+    const hoy = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Madrid' }).format(new Date());
     for (let i = 0; i < 40; i++) d.crear(J, 't' + i + '.txt', ids[(i % 2 ? 'comu' : 'x0') + 'Tareas'], { mimeType: 'text/plain', appProperties: { deleItem: '1' },
       contenido: Buffer.from(['Tarea: Redactar el informe completo de actividades del primer cuatrimestre ' + i, 'Creación: ' + hoy, 'Fecha: ' + hoy, 'Hora: 18:30', 'Estado: Pendiente', 'Responsable: ', 'Enlace: ', '', 'Texto.'].join('\n')) });
   };
