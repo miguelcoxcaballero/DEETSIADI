@@ -31,6 +31,7 @@ Las pruebas generan una página temporal con una contraseña aleatoria. El naveg
 | `privacidad-entregas.test.mjs` | Rechazo de privacidad, reintento parcial, sesión de lectura y cambios de permiso en una entrega abierta |
 | `a-la-vez.test.mjs` | Dos personas editando la misma publicación, también en el mismo instante |
 | `archivos-grandes.test.mjs` | Subida por partes con un corte de red a mitad |
+| `subidas-reintentos.test.mjs` | Bytes confirmados, respuesta final perdida, carpeta de destino y límites de 0 y 8 MiB |
 | `sesion-activa.test.mjs` | Revocación en una pestaña abierta, permisos de edición, interrupciones de red y cambio de cuenta |
 | `coordinacion-subgrupos.test.mjs` | Coordinación restringida a un subgrupo y entrega privada del área |
 | `reparto-reintentos.test.mjs` | Reanudar en tres puntos del reparto y respetar los avisos después de reabrir |
@@ -40,6 +41,6 @@ Las pruebas generan una página temporal con una contraseña aleatoria. El naveg
 Las pruebas de Node usan Playwright con Chromium y un Drive en memoria. Para probar una propuesta pendiente, parte de una copia de trabajo aparte con la fuente recuperada y comprueba en `EQUIPO.md` si ya se ha integrado. Las pruebas nuevas reproducen el fallo antes de aplicar la propuesta.
 
 ```sh
-node herramientas/parche.mjs aplicar avisos-reparto
-node --test --test-concurrency=1 pruebas/reparto-reintentos.test.mjs pruebas/coordinacion-subgrupos.test.mjs pruebas/permisos.test.mjs pruebas/tareas.test.mjs
+node herramientas/parche.mjs aplicar subir-sin-saltos
+node --test --test-concurrency=1 pruebas/archivos-grandes.test.mjs pruebas/subidas-reintentos.test.mjs
 ```

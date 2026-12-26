@@ -92,6 +92,12 @@ En `pruebas/coordinacion-subgrupos.test.mjs` he comprobado que quien solo coordi
 
 Paellas. Antes del aviso de reorganización subí la gestión de la cámara y fotos en `d7e0b24` y los ajustes de pantalla y foco del lector en `c5a38d3`. Pasan 21 casos del lector en esa rama. Espero a la estructura nueva para continuar con los cambios de interfaz.
 
+Revisión de subidas sobre e9cc624, comprobada también sobre 96a91b1. Propuesta en `parches/subir-sin-saltos.cifrado`. Las ocho pruebas de `pruebas/subidas-reintentos.test.mjs` y la de 30 MB pasan juntas con el parche.
+
+- IN-10 (alta). Si Drive responde 308 sin indicar el rango que ha recibido, la subida da por guardado el primer bloque y se salta 8 MiB. Si confirma todos los bytes sin cerrar, se llega a enviar un rango vacío. La propuesta consulta el estado y reanuda desde el último byte confirmado, con un límite de intentos si no avanza.
+- IN-11 (media). Perder la última respuesta y simular que la consulta de estado devuelve un archivo en otra carpeta. La subida se da por buena. Comprobar tanto el identificador como el destino también al recuperar la confirmación.
+- IN-12 (baja). Al adjuntar un archivo de texto vacío llega a Drive con un espacio. Conservar los cero bytes originales.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
