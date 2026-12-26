@@ -216,7 +216,7 @@ test('dentro de un subgrupo, sus secciones y su material no se pueden borrar', {
   assert.equal(await p.locator('#trail').innerText().then(x => x.split('\n').filter(Boolean).at(-1)), 'Tareas', 'al recargar sigue la misma carpeta');
   m.drive.archivos.get(m.drive.subTareas).trashed = true;
   await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
-  await aviso(p, 'ya no está disponible');
+  await aviso(p, 'está en la papelera');
   await p.waitForFunction(() => document.querySelector('#trail h2').textContent === 'Vídeo');
   sinErrores(p);
 });

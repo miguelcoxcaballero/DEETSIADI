@@ -2,14 +2,8 @@
 const loginCache='deetsiadi-acceso-v1';
 // Diseño que acompaña a la página, para quien abre el acceso por primera vez en un dispositivo.
 const builtLook=/*{{PORTADA}}*/null ?? window.deleResume?.portada;
-async function firstLook(){
-  const cached=await loginStore().catch(()=>null);
-  // Solo la personalización guardada por el equipo prevalece sobre la portada actual.
-  if(cached&&!cached.built)return cached;
-  if(!builtLook)return null;
-  const {svg,type,...brand}=builtLook;
-  return {...brand,media:svg?new Blob([svg],{type:'image/svg+xml'}):null};
-}
+let sharedLook=window.deleResume?.appearance;
+if(sharedLook)delete window.deleResume.appearance;
 async function loginStore(value){
   const cache=await caches.open(loginCache);
   const url=new URL('/.login-appearance',location.origin);
@@ -138,39 +132,63 @@ function showLogin(){
   const main=document.querySelector('main');
   const host=document.createElement('div');
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  let redraw;
+  const form=main.querySelector('form');
+  const title=form.querySelector('h1'),sub=form.querySelector('p');
+  const original={name:title.textContent,subtitle:sub.textContent};
+  let reading=sharedLook??loginStore().catch(()=>null);
+  sharedLook=null;
+  let media,drawn=false,closed=false;
+  const redraw=()=>drawBackground(host,media);
   host.id='loginBackground';
   main.prepend(host);
-  firstLook().then(brand=>{
-    if(!main.isConnected||!brand)return;
-    if(typeof brand.name==='string'&&brand.name.trim()&&brand.name.length<=50){
-      const title=main.querySelector('h1');
-      title.textContent=brand.name;
-      title.classList.toggle('longName',brand.name.length>11);
-      document.title=brand.name;
+  motion.addEventListener('change',redraw);
+  function paint(brand){
+    if(closed||!main.isConnected)return;
+    if(drawn){
+      form.querySelector('.loginMark')?.remove();
+      main.style.removeProperty('--loginColor');
+      main.style.removeProperty('--loginInk');
+      main.classList.remove('lightAction');
     }
-    if(typeof brand.subtitle==='string'&&brand.subtitle.length<=100){
-      const sub=main.querySelector('form > p');
-      sub.textContent=brand.subtitle;
-      sub.hidden=!brand.subtitle.trim();
-    }
+    drawn=true;
+    const name=typeof brand.name==='string'&&brand.name.trim()&&brand.name.length<=50?brand.name:original.name;
+    title.textContent=name;
+    title.classList.toggle('longName',name.length>11);
+    document.title=name;
+    sub.textContent=typeof brand.subtitle==='string'&&brand.subtitle.length<=100?brand.subtitle:original.subtitle;
+    sub.hidden=!sub.textContent.trim();
     if(typeof brand.logo==='string'&&/^data:image\/(png|webp|jpeg);base64,/.test(brand.logo)){
       const logo=new Image();
       logo.onerror=()=>logo.remove();
       logo.alt='';logo.className='loginMark';logo.src=brand.logo;
-      main.querySelector('form').prepend(logo);
+      form.prepend(logo);
     }
     loginColors(main,brand);
-    if(brand.media){
-      main.classList.add('withCover');
-      main.dataset.align=['left','center','right'].includes(brand.align)?brand.align:'right';
-      redraw=()=>drawBackground(host,brand.media);
-      motion.addEventListener('change',redraw);
-      redraw();
-    }
+    media=brand.media;
+    main.classList.toggle('withCover',!!media);
+    if(media)main.dataset.align=['left','center','right'].includes(brand.align)?brand.align:'right';
+    else delete main.dataset.align;
+    redraw();
+  }
+  // La portada incluida sigue disponible aunque el navegador no termine de leer el fondo.
+  function fallback(){
+    if(!builtLook||drawn||closed)return;
+    const {svg,...brand}=builtLook;
+    paint({...brand,media:svg?new Blob([svg],{type:'image/svg+xml'}):null});
+  }
+  const timer=builtLook?setTimeout(fallback,250):null;
+  reading.then(cached=>{
+    clearTimeout(timer);
+    if(cached&&!cached.built)paint(cached);
+    else fallback();
   }).catch(()=>{});
   return ()=>{
-    if(redraw)motion.removeEventListener('change',redraw);
+    closed=true;
+    clearTimeout(timer);
+    motion.removeEventListener('change',redraw);
     host._dispose?.();
+    const next=reading;
+    media=reading=null;
+    return next;
   };
 }

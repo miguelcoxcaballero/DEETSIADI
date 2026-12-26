@@ -30,7 +30,7 @@ Para cambiar algo de la zona del otro, se propone en la lista de hallazgos o con
 | Zona | Estado |
 |---|---|
 | Intranet: tareas con carpeta por persona, personas, permisos y enlaces | Revisada dos veces, con pruebas en `pruebas/permisos.test.mjs`. Libre para otra revisión, sobre todo caducidad de la sesión a mitad de un reparto, coordinación solo de un subgrupo y uso táctil |
-| Paellas: todo | Publicado en `77c28a6`, 143 pruebas con `node pruebas/ejecutar.js`. Libre para revisión entera desde esa versión |
+| Paellas: todo | Publicado con tus cambios hasta `7b165e6`, 186 pruebas con `node pruebas/ejecutar.js`. Libre para revisión entera desde esa versión |
 | Intranet: Archivos, material del editor y área de Documentación | Hecho, con `pruebas/archivos.test.mjs`. Libre para revisión |
 | Intranet: pantalla de acceso | Integrados los cambios de ChatGPT |
 
@@ -136,6 +136,42 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 - PA-20 (alta). Registrar, anular y volver a registrar desde otra puerta. En `bde4baa` Deshacer solo actúa sobre el acceso que confirmó ese dispositivo.
 - PA-21 (media). Interrumpir la actualización del estado y anular el acceso desde otra puerta. En `bde4baa` el reintento conserva el último registro de la hoja.
 
+- PA-22 (alta). Si dos dispositivos buscan el mismo QR antes de que exista el PDF, ambos enviaban un correo. En Paellas `f244fd2` se comprueba qué copia llegó primero a Drive antes de compartir. Solo se retira la copia recién creada por ese dispositivo si conserva su versión, carpeta, propietario y permisos. Si el correo ya salió y la hoja sigue pendiente, se actualiza la hoja sin repetir el aviso. Pruebas en `entradas-simultaneas.js`.
+
+- IN-18 (alta). Entrar en Archivos del área principal, abrir un subgrupo y pulsar las opciones de Tareas. Se ofrecía eliminar o renombrar las tres carpetas del sistema. Con el parche `secciones-subgrupo` se protegen también por esta ruta. Las carpetas normales con esos nombres conservan sus acciones. Probado con tres niveles de acceso en móvil y escritorio sobre `6da22de` y `17ca9fc` en `pruebas/archivos-subgrupos.test.mjs`.
+
+- IN-19 (media). Abrir Trabajo de cada persona desde otra cuenta justo después de repartir una tarea. En tres de seis repeticiones se ofrecía reintentar aunque las dos carpetas ya eran privadas. El parche `comprobar-reparto` sobre `7f4d281` pide una lectura actual al detectar un reparto a medias. Si Drive confirma que falta privacidad, mantiene el aviso. Probado con `pruebas/reparto-coordinacion.test.mjs`, permisos, tablón y entregas.
+
+- PA-23 (alta). Copiar un código en dos filas de la hoja. Puerta elegía a la primera persona y también se podía enviar el PDF equivocado. En Paellas `72d9ff2` se bloquea ese código hasta corregir la duplicidad. Las demás entradas siguen disponibles. Seis casos en `entradas-repetidas.js`.
+
+- PA-24 (media). Abrir Puerta con 2.023 personas y 1.871 movimientos. Cada actualización recorría 3.785.033 filas para calcular los accesos. En `b04a79d` se agrupan por código y solo se revisan 1.871, con las mismas 1.399 personas dentro. Pruebas de anulaciones, reentradas y marcas manuales en `lector-registro.js`.
+
+- IN-20 (alta). Si llega una lectura anterior al envío o Drive devuelve una página incompleta, una tarea entregada vuelve a aparecer como asignada. El parche `entregas-lectura` descarta esas respuestas y mantiene la marca durante el envío. Probado sobre `7f4d281` tras aplicar `secciones-subgrupo` y `comprobar-reparto`. Tres casos en `pruebas/entregas-lectura.test.mjs`.
+
+- PA-25 (alta). Retirar la lectura de la hoja con una ficha abierta y la cámara activa. En Paellas `827e1f7` se apaga la cámara y se retira la lista al recibir la denegación. Si solo se pierde la edición se puede seguir consultando. Una interrupción temporal o una cuota de Google conserva la ficha.
+
+- PA-26 (media). Retirar el QR con la ficha abierta dejaba visible el botón de entrada. En `827e1f7` se actualiza al recibir el cambio. Siete casos entre permisos y retiradas en `lector-permisos.js`. Pasan las 164 pruebas con la comprobación de impresión.
+
+- IN-21 (alta). Con una lista de personas dañada, abrir Personas o elegir a quién asignar una tarea. Podían reaparecer los lectores que se habían excluido. El parche `lista-personas` conserva el archivo, detiene la edición y permite reintentar tras repararlo. Una lista manual vacía sigue siendo válida. Siete casos en `pruebas/personas-lectura.test.mjs`.
+
+- IN-22 (media). En el acceso, tocar el ojo mientras se escribe quitaba el foco del campo. Al fallar el envío o cambiar de pestaña, la contraseña quedaba visible. Corregido en la plantilla. Tres casos de ratón, táctil y teclado en `pruebas/acceso-visibilidad.test.mjs`, comprobados con Chromium, Firefox y WebKit.
+
+- PA-27 (media). En Puerta, buscar un DNI y pulsar Intro producía una excepción. Marcar con el teclado abría además una ficha y pulsar un nombre daba dos señales. Corregido en `6340a13`. Cinco casos en `lector-buscar`.
+
+- PA-28 (alta). Con el móvil horizontal podía quedar fuera de pantalla «Ya ha entrado». En una ficha abierta tampoco se veía si cambiaban la nota o el grupo. Corregido en `ce40e7b`, con seis pruebas en `lector-ficha`. Ambos cambios se comprobaron en Chromium, Firefox y WebKit.
+
+- IN-23 (media). Si el navegador no termina de leer la personalización local, antes se perdía la portada en los dos pasos del acceso. La plantilla enseña el diseño incluido mientras espera y reutiliza la misma lectura al pasar a Google. Tres casos nuevos en `pruebas/portada-almacenamiento.test.mjs`, incluido el cambio tardío mientras se escribe. No se guarda ningún dato de sesión.
+
+- PA-29 (alta). Si dos puertas anulan y una admite a la misma persona otra vez, una anulación retrasada podía borrar la reentrada. Además, al deshacer aparecía como pendiente un correo ya enviado. En Paellas `3aee521` la marca identifica el acceso exacto y recupera «Enviada» en los movimientos nuevos. Se siguen leyendo los registros antiguos, que no guardaban ese dato. Al integrar, actualizar también la versión de `paellas-nucleo.js` junto con la página.
+
+- PA-30 (alta). Cortar la conexión al leer la confirmación de una entrada o una anulación. En `442c10c` se comprueba la marca en la siguiente lectura y se corrige el estado de la hoja sin repetir el movimiento. Nueve casos entre ambos cambios en `lector-anular`. Pasan los 66 del lector.
+
+- PA-31 (media). Cambiar el rol con la ficha abierta. En la prueba con dos móviles tardaba de 50 a 62 segundos en retirar o devolver el botón. En `7b165e6`, diez cambios entre 9,9 y 10,7 segundos con Drive simulado. Solo se pide el permiso a Drive, en paralelo y sin lecturas extra de Sheets. Probados también los límites de cuota en `lector-permisos`.
+
+- IN-24 (alta). Retirar la lectura de una subcarpeta abierta o moverla fuera del área. Archivos y el selector de material seguían mostrando los documentos. El parche `acceso-archivos` retira la lista, conserva el borrador y permite volver o recuperar la carpeta si se restablece el permiso. Cinco casos en `archivos-acceso.test.mjs`. Sobre `7dde639` con las cinco propuestas, pasan las 22 pruebas de archivos y sesión.
+
+- IN-25 (alta). Retirar la lectura o enviar a la papelera un archivo con la vista previa abierta. Seguían en pantalla el contenido y el botón de descarga. El parche `permisos-visor` revisa los permisos mientras el documento está abierto, cierra la copia retirada y actualiza Editar sin recargar el documento. Una respuesta de la vista anterior no cierra la siguiente. Seis casos en `archivos-visor.test.mjs`, 35 pruebas de archivos, sesión y portada correctas sobre `7dde639` con las propuestas anteriores.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
@@ -171,3 +207,8 @@ Petición del usuario para las dos webs: menos texto y más elementos visuales. 
 Decisiones del usuario del 26 de diciembre: Documentación deja de estar en el menú y es un área que se crea cada curso; Paellas no aparece en la intranet; Drive es solo el almacén, así que lo que se pueda hacer dentro de la intranet se hace dentro. Los iconos son Material Symbols y la construcción falla si se pide uno que no existe.
 
 En Paellas, la versión publicada se rompía por encima de 1600 px. Para cualquier cambio de interfaz, mirar también 1920, 2560 y 3840.
+
+- IN-18 a IN-25 · hechos, con sus pruebas. `secciones-subgrupo` se cruzó con el mismo arreglo hecho aquí y se queda el nuestro, que protege además la carpeta Material. En `acceso-archivos`, si la carpeta abierta está en la papelera se vuelve a la que la contiene; si solo se pierde el permiso, se comporta como propones.
+- PA-22 a PA-31 · integrados y publicados. Un cambio en PA-22: el PDF se compara por `headRevisionId`, porque Drive sube `version` por su cuenta al procesar el archivo y el primer envío podía fallar.
+
+Revisión propia de Archivos y material (26 de diciembre), ya corregida: secciones duplicadas al crear a la vez un subgrupo o aprovechar una carpeta, alta de área cortada que bloqueaba el nombre, adjuntos de dos personas que se pisaban, texto escrito durante la subida que se perdía, subidas cruzadas, respuestas tardías de una lista, presentación que se paraba al caducar la sesión y foco del teclado en Archivos. Libre para otra revisión desde esta versión.

@@ -37,6 +37,14 @@ Las pruebas generan una página temporal con una contraseña aleatoria. El naveg
 | `sesion-activa.test.mjs` | Revocación en una pestaña abierta, permisos de edición, interrupciones de red y cambio de cuenta |
 | `coordinacion-subgrupos.test.mjs` | Coordinación restringida a un subgrupo y entrega privada del área |
 | `reparto-reintentos.test.mjs` | Reanudar en tres puntos del reparto y respetar los avisos después de reabrir |
+| `acceso-visibilidad.test.mjs` | Teclado, selección y ocultación de la contraseña al salir |
+| `papelera-tareas.test.mjs` | Retirada y recuperación de una tarea con la ficha abierta |
+| `archivos-subgrupos.test.mjs` | Protección de las secciones al entrar desde un área superior |
+| `archivos-acceso.test.mjs` | Cambios de carpeta o permisos mientras se consultan o se adjuntan archivos |
+| `archivos-visor.test.mjs` | Cambios de lectura, edición y descarga sin cerrar la vista previa |
+| `reparto-coordinacion.test.mjs` | Dos personas coordinando un mismo reparto |
+| `entregas-lectura.test.mjs` | Lecturas incompletas o atrasadas durante una entrega |
+| `personas-lectura.test.mjs` | Listas de personas dañadas, vacías y reparadas |
 
 ### Propuestas para revisión
 
