@@ -1,5 +1,5 @@
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { randomBytes, createCipheriv } from 'node:crypto';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import { randomBytes, createCipheriv, createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { cifrar, descifrar, pedirClave, ITERACIONES } from './cripto.mjs';
 
@@ -23,10 +23,12 @@ if (!existsSync('fuente/llave')) {
 
 const archivos = {};
 // Los módulos opcionales se añaden a la aplicación en este orden.
-const modulos = ['clase.js'], estilos = ['estilo.css', 'clase.css'];
-for (const nombre of ['index.html', 'app.js', 'estilo.css', 'llave', 'clase.js', 'clase.css', 'instancia.json', 'portada.json', 'portada.svg']) {
+const modulos = ['clase.js', 'zip.js'], estilos = ['estilo.css', 'clase.css', 'zip.css'];
+for (const nombre of ['index.html', 'app.js', 'estilo.css', 'llave', 'clase.js', 'clase.css', 'zip.js', 'zip.css', 'instancia.json', 'portada.json', 'portada.svg']) {
   if (existsSync('fuente/' + nombre)) archivos[nombre] = readFileSync('fuente/' + nombre).toString('base64');
 }
+// Los lectores de documentos se cargan aparte; su huella impide usar uno que no sea el de esta versión.
+const visores = Object.fromEntries((existsSync('visor') ? readdirSync('visor') : []).filter(n => n.endsWith('.js')).map(n => [n.slice(0, -3), 'sha256-' + createHash('sha256').update(readFileSync('visor/' + n)).digest('base64')]));
 const unir = nombres => nombres.filter(n => existsSync('fuente/' + n)).map(n => leer('fuente/' + n)).join('\n');
 // Solo el nombre visible de la organización sale del código cifrado.
 const instancia = existsSync('fuente/instancia.json') ? JSON.parse(leer('fuente/instancia.json')) : {};
@@ -40,7 +42,7 @@ const tema=html=>html.replace('{{TEMA}}',()=>leer('herramientas/apariencia.js'))
 const plantilla = tema(leer('herramientas/acceso.html')).replace('/*{{PORTADA}}*/null',()=>enPagina(portada));
 const pagina = tema(leer('fuente/index.html'))
   .replace('{{ESTILO}}', () => unir(estilos))
-  .replace('{{APP}}', () => leer('fuente/app.js').replace('/*{{MODULOS}}*/', () => unir(modulos))
+  .replace('{{APP}}', () => leer('fuente/app.js').replace('/*{{MODULOS}}*/', () => unir(modulos)).replace('/*{{VISORES}}*/{}', () => JSON.stringify(visores))
     .replace('{{INSTANCIA}}', () => JSON.stringify(instancia)).replace('{{LLAVE}}', leer('fuente/llave').trim()));
 // Un icono que no existe se nota aquí y no en la pantalla de nadie.
 const iconos = new Set([...(/const icons = \{([\s\S]*?)\n\};/.exec(pagina)?.[1] || '').matchAll(/^  (\w+):/gm)].map(m => m[1]));

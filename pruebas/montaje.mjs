@@ -21,6 +21,7 @@ export async function montar({ instancia = {}, portada, preparar } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'intranet-'));
   cpSync(join(raiz, 'herramientas'), join(dir, 'herramientas'), { recursive: true });
   cpSync(join(raiz, 'fuente'), join(dir, 'fuente'), { recursive: true });
+  cpSync(join(raiz, 'visor'), join(dir, 'visor'), { recursive: true });
   // La portada de la organización no entra en las pruebas, salvo la que se indique.
   for (const n of ['portada.json', 'portada.svg']) rmSync(join(dir, 'fuente', n), { force: true });
   if (portada) { writeFileSync(join(dir, 'fuente/portada.json'), JSON.stringify(portada.datos)); writeFileSync(join(dir, 'fuente/portada.svg'), portada.svg); }
@@ -31,7 +32,10 @@ export async function montar({ instancia = {}, portada, preparar } = {}) {
   execFileSync(process.execPath, ['herramientas/cifrar.mjs'], { cwd: dir, env: { ...process.env, DEETSIADI_CLAVE: 'prueba' } });
   const html = readFileSync(join(dir, 'index.html'));
   rmSync(dir, { recursive: true, force: true });
-  const servidor = createServer((q, r) => { r.setHeader('content-type', 'text/html; charset=utf-8'); r.end(q.url === '/favicon.ico' ? '' : html); });
+  const servidor = createServer((q, r) => {
+    const lector = /^\/visor\/(\w+\.js)(\?|$)/.exec(q.url)?.[1];
+    if (lector) { r.setHeader('content-type', 'text/javascript; charset=utf-8'); return r.end(readFileSync(join(raiz, 'visor', lector))); }
+    r.setHeader('content-type', 'text/html; charset=utf-8'); r.end(q.url === '/favicon.ico' ? '' : html); });
   await new Promise(ok => servidor.listen(0, ok));
   const web = 'http://localhost:' + servidor.address().port + '/';
   const drive = new Drive(GENTE);

@@ -1,0 +1,18 @@
+{
+  "name": "visores",
+  "private": true,
+  "type": "module",
+  "description": "Lectores de documentos que la intranet carga solo cuando hacen falta.",
+  "scripts": { "construir": "node construir.mjs" },
+  "dependencies": {
+    "@e965/xlsx": "0.20.3",
+    "cfb": "1.2.2",
+    "docx-preview": "0.4.1",
+    "jszip": "3.10.2",
+    "libheif-js": "1.23.7",
+    "pdfjs-dist": "4.10.38",
+    "pptx-preview": "1.0.7",
+    "utif2": "4.1.0"
+  },
+  "devDependencies": { "esbuild": "^0.28.0" }
+}

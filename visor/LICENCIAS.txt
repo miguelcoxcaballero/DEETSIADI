@@ -1,0 +1,14 @@
+Estos archivos se generan con visores/construir.mjs a partir de estas bibliotecas, sin modificar salvo lo que indica ese archivo:
+
+pdf.js             pdfjs-dist 4.10.38      Apache-2.0           https://github.com/mozilla/pdf.js
+texto.js           docx-preview 0.4.1      Apache-2.0           https://github.com/VolodymyrBaydalka/docxjs
+                   jszip 3.10.2            MIT                  https://github.com/Stuk/jszip
+                   cfb 1.2.2               Apache-2.0           https://git.sheetjs.com/sheetjs/js-cfb
+hoja.js            @e965/xlsx 0.20.3       Apache-2.0           https://git.sheetjs.com/sheetjs/sheetjs
+diapositivas.js    pptx-preview 1.0.7      ISC                  https://www.npmjs.com/package/pptx-preview
+                   echarts, zrender        Apache-2.0, BSD-3    https://github.com/apache/echarts
+                   jszip 3.10.2            MIT
+imagen.js          libheif-js 1.23.7       LGPL-3.0             https://github.com/catdad-experiments/libheif-js
+                   utif2 4.1.0             MIT                  https://github.com/photopea/UTIF.js
+
+Para usar otra versión de cualquiera de ellas: cambia visores/package.json y ejecuta npm install && npm run construir en visores/.

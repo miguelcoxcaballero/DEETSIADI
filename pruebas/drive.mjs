@@ -245,7 +245,13 @@ export class Drive {
         if (porPartes === 'corte') return await r.abort('connectionreset');
         if (porPartes) return await r.fulfill({ ...porPartes, headers: { ...cors, 'access-control-expose-headers': 'Location, Range', ...porPartes.headers } });
         const x = this.atender({ method: q.method(), url: q.url(), token: q.headers().authorization?.slice(7), body: q.postDataBuffer(), tipo: q.headers()['content-type'] });
-        if (x?.media) return await r.fulfill({ status: 200, headers: cors, body: x.media });
+        if (x?.media) {
+          const trozo = /^bytes=(\d+)-(\d+)$/.exec(q.headers().range || '');
+          if (!trozo || this.sinTrozos) return await r.fulfill({ status: 200, headers: cors, body: x.media });
+          const datos = Buffer.from(x.media), parte = datos.subarray(Number(trozo[1]), Number(trozo[2]) + 1);
+          (this.trozos ||= []).push(parte.length);
+          return await r.fulfill({ status: 206, headers: cors, body: parte });
+        }
         return await r.fulfill(x === null ? { status: 204, headers: cors } : { status: 200, headers: cors, contentType: 'application/json', body: JSON.stringify(x) });
       } catch (e) {
         if (!e.status) { if (!/closed|handled/.test(e.message)) console.error(e); return; }

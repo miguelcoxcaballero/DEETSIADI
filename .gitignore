@@ -1,3 +1,4 @@
 /fuente/
 .env*
 .DS_Store
+/visores/node_modules/

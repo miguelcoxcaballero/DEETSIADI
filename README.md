@@ -86,7 +86,7 @@ GitHub Pages sirve la pantalla de acceso y la aplicación cifrada. La contraseñ
 
 Los archivos de configuración y las versiones históricas cifradas conservan su formato. Las nuevas publicaciones se guardan en texto plano, protegidas por los permisos de Drive.
 
-Para mantener el código, ejecuta `node herramientas/descifrar.mjs` en una copia limpia, edita `fuente/` y ejecuta `node herramientas/cifrar.mjs`. Conserva la llave de los datos. Publica `index.html` y `fuente.cifrado` junto a los cambios en las herramientas. No subas la carpeta descifrada ni credenciales al repositorio.
+Para mantener el código, ejecuta `node herramientas/descifrar.mjs` en una copia limpia, edita `fuente/` y ejecuta `node herramientas/cifrar.mjs`. Conserva la llave de los datos. Publica `index.html` y `fuente.cifrado` junto a los cambios en las herramientas. Los lectores de documentos de `visor/` se generan con `npm install && npm run construir` en `visores/`; después hay que volver a cifrar, porque la página comprueba su huella. No subas la carpeta descifrada ni credenciales al repositorio.
 
 ### Otra organización
 
