@@ -65,3 +65,7 @@ Intranet, revisión de 26a4224.
 
 - IN-01 (baja). Tras una contraseña incorrecta, el aviso seguía visible al corregirla. Corregido en la plantilla de acceso. La prueba `python pruebas/acceso.py` usa datos ficticios y comprueba cuatro tamaños de pantalla.
 - IN-02 (media). Con el color personalizado `#808080`, el texto blanco de los botones tiene un contraste de 3,95:1. En el acceso ya se comprueba la relación 4,5:1 y se conserva el fondo. Para los controles del interior, propongo que Claude aplique el mismo umbral a la elección del color de texto y revise también el contraste de los enlaces sobre blanco.
+
+Intranet, revisión de 662f259. Los cambios de acceso están adaptados al diseño de Classroom en 72cdc5f. Los archivos generados coinciden con los de Claude.
+
+- IN-03 (alta). Abrir un área, pulsar Tareas y recargar desde el navegador. Chromium vuelve a pedir la contraseña. El historial interno marca por error una salida del documento. Propuesta en `parches/recarga-tras-navegar.cifrado`. Probado con `node herramientas/parche.mjs aplicar recarga-tras-navegar` y `python -B pruebas/acceso_recarga.py` en una copia limpia. La prueba falla antes del parche y pasa después, también tras actualizar la página o revocar permisos.
