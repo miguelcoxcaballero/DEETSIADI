@@ -176,6 +176,21 @@ describe('accesos', { concurrency: 3 }, () => {
     sinErrores(otra);
   });
 
+  caso('si la sesión caduca a mitad de un reparto, sigue solo al volver a entrar', async m => {
+    const c = await abrir(m, C, 'comu', 'Tareas');
+    m.drive.retraso = 200;
+    await nuevaTarea(c, { titulo: 'Corte', gente: [A, L, X] });
+    await c.waitForSelector('#task .notice-bar');
+    await espera(1000);
+    m.drive.fichas.clear();
+    m.drive.retraso = 0;
+    await c.click('dialog[open]:has-text("Sesión caducada") .primary');
+    await aviso(c, 'Tarea asignada', 25000);
+    assert.equal(personales(m.drive, 'Corte').tareas.length, 1);
+    assert.deepEqual(personales(m.drive, 'Corte').carpetas.map(f => f.appProperties.lista), ['1', '1', '1']);
+    sinErrores(c);
+  });
+
   caso('la tarea no dice que las carpetas son privadas si Drive no las ha cerrado', async m => {
     const c = await abrir(m, C, 'comu', 'Tareas');
     m.drive.fallos.push({ cuando: r => r.method === 'PATCH' && r.body?.includes('inheritedPermissionsDisabled'), status: 500, veces: 99 });
