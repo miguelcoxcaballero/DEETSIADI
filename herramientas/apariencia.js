@@ -25,6 +25,7 @@ function drawBackground(host,file){
   // Los SVG se muestran como imágenes aisladas. Nunca se inserta su HTML en la página.
   const url=URL.createObjectURL(file);
   const video=file.type.startsWith('video/');
+  const svg=file.type==='image/svg+xml';
   const media=document.createElement(video?'video':'img');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let timer;
@@ -36,9 +37,19 @@ function drawBackground(host,file){
     if(!reduced)media.onplaying=()=>{timer??=setTimeout(()=>media.pause(),5000)};
   }else{
     media.alt='';
-    if(['image/gif','image/webp','image/png'].includes(file.type)){
+    if((svg&&reduced)||['image/gif','image/webp','image/png'].includes(file.type)){
+      if(svg)media.style.visibility='hidden';
       media.onload=async()=>{
-        if(file.type!=='image/gif'){
+        if(svg){
+          // La preferencia del sistema no detiene los SVG que no la consultan.
+          // Conservar los dibujos estáticos como vectores. El texto nunca llega al DOM.
+          const text=await file.text().catch(()=>null);
+          if(media.parentNode!==host)return;
+          if(text!==null&&!/@(?:-webkit-)?keyframes|<(?:[\w.-]+:)?(?:animate\w*|set|discard)\b/i.test(text)){
+            media.style.visibility='';
+            return;
+          }
+        }else if(file.type!=='image/gif'){
           const bytes=new Uint8Array(await file.slice(0,65536).arrayBuffer());
           if(media.parentNode!==host)return;
           if(file.type==='image/webp'&&!(String.fromCharCode(...bytes.slice(12,16))==='VP8X'&&(bytes[20]&2)))return;
@@ -57,10 +68,16 @@ function drawBackground(host,file){
         const freeze=()=>{
           if(!media.naturalWidth||media.parentNode!==host)return;
           const frame=document.createElement('canvas');
-          const ratio=Math.min(1,2560/Math.max(media.naturalWidth,media.naturalHeight));
-          frame.width=media.naturalWidth*ratio;frame.height=media.naturalHeight*ratio;
-          frame.getContext('2d').drawImage(media,0,0,frame.width,frame.height);
+          const scale=svg?Math.max(1,host.clientWidth*devicePixelRatio/media.naturalWidth):1;
+          const ratio=Math.min(scale,2560/Math.max(media.naturalWidth,media.naturalHeight));
+          frame.width=Math.max(1,Math.round(media.naturalWidth*ratio));
+          frame.height=Math.max(1,Math.round(media.naturalHeight*ratio));
+          frame.setAttribute('aria-hidden','true');
+          const context=frame.getContext('2d');
+          if(!context){media.onerror();return}
+          context.drawImage(media,0,0,frame.width,frame.height);
           media.replaceWith(frame);
+          host._dispose();
         };
         if(reduced)freeze();else timer=setTimeout(freeze,5000);
       };
@@ -102,6 +119,8 @@ function loginColors(main,{accent,ink}){
 function showLogin(){
   const main=document.querySelector('main');
   const host=document.createElement('div');
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  let redraw;
   host.id='loginBackground';
   main.prepend(host);
   loginStore().then(brand=>{
@@ -127,8 +146,13 @@ function showLogin(){
     if(brand.media){
       main.classList.add('withCover');
       main.dataset.align=['left','center','right'].includes(brand.align)?brand.align:'right';
-      drawBackground(host,brand.media);
+      redraw=()=>drawBackground(host,brand.media);
+      motion.addEventListener('change',redraw);
+      redraw();
     }
   }).catch(()=>{});
-  return ()=>host._dispose?.();
+  return ()=>{
+    if(redraw)motion.removeEventListener('change',redraw);
+    host._dispose?.();
+  };
 }

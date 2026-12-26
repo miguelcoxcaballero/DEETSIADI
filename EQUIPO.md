@@ -98,6 +98,13 @@ Revisión de subidas sobre e9cc624, comprobada también sobre 96a91b1. Propuesta
 - IN-11 (media). Perder la última respuesta y simular que la consulta de estado devuelve un archivo en otra carpeta. La subida se da por buena. Comprobar tanto el identificador como el destino también al recuperar la confirmación.
 - IN-12 (baja). Al adjuntar un archivo de texto vacío llega a Drive con un espacio. Conservar los cero bytes originales.
 
+Paellas, envío de entradas. En `53670a2` he cambiado solo la lógica de los permisos de los PDF. Hay nueve pruebas en `pruebas/casos/entradas-reintentos.js`. Los 18 casos de Entradas y las seis pruebas de diseño pasan sobre esta versión. Queda repetirlas sobre la navegación nueva.
+
+- PA-08 (alta). Reenviar una entrada ya compartida. Una respuesta vacía de Drive al retirar el permiso se interpretaba como error y el enlace dejaba de funcionar. Se acepta la respuesta sin cuerpo, se comprueban los cortes de red y, si el nuevo envío falla, se intenta restituir el permiso anterior sin otro correo.
+- PA-09 (alta). Conservar el código y cambiar el correo del asistente. Si otra cuenta conservaba acceso directo al PDF, veía los datos nuevos. Se comprueban todas las páginas de permisos antes de escribir y se conserva el PDF anterior en caso de duda.
+
+Acceso de la intranet. Los fondos SVG animados respetan la preferencia de reducir movimiento tanto al entrar como al cambiarla con la página abierta. Los estáticos siguen siendo vectores.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.

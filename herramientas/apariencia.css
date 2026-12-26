@@ -27,7 +27,8 @@ main.illustrated:has(h1.longName){--panel:clamp(280px,54%,410px)}
 main.illustrated[data-align=left]{grid-template-columns:var(--panel) minmax(0,1fr)}
 main.illustrated[data-align=left] #loginBackground{grid-column:2}
 main.illustrated #loginBackground{position:relative;grid-row:1;align-self:center;max-height:100%;width:100%}
-main.illustrated #loginBackground img{display:block;object-fit:contain;max-height:76svh;height:auto}
+main.illustrated #loginBackground :is(img,canvas){display:block;object-fit:contain;max-height:76svh;height:auto}
+#loginPreview.illustrated #previewBackground canvas{object-fit:contain}
 /* En un móvil apaisado el par se centra en horizontal en vez de encoger el dibujo a una tira. */
 @media(min-height:481px) and (min-width:520px){
   main.illustrated[data-align=center]{
@@ -38,7 +39,7 @@ main.illustrated #loginBackground img{display:block;object-fit:contain;max-heigh
     gap:clamp(8px,2svh,16px);
   }
   main.illustrated[data-align=center] #loginBackground,
-  main.illustrated[data-align=center] #loginBackground img{height:100%}
+  main.illustrated[data-align=center] #loginBackground :is(img,canvas){height:100%}
 }
 @media(max-width:760px) and (orientation:portrait),(max-width:519px){
   main.illustrated[data-align]{
@@ -49,7 +50,7 @@ main.illustrated #loginBackground img{display:block;object-fit:contain;max-heigh
     gap:clamp(8px,2svh,16px);
   }
   main.illustrated[data-align] #loginBackground{grid-row:2;grid-column:1;height:100%}
-  main.illustrated[data-align] #loginBackground img{height:100%}
+  main.illustrated[data-align] #loginBackground :is(img,canvas){height:100%}
 }
 /* Mantener todos los controles a la vista con nombres de varias líneas. */
 @media(max-height:400px){

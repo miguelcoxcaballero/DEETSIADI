@@ -25,7 +25,7 @@ Las pruebas generan una página temporal con una contraseña aleatoria. El naveg
 | `acceso_descarga.py` | Envío durante una descarga parcial y doble pulsación en un servidor temporal en 127.0.0.1 |
 | `recarga.test.mjs` | Compatibilidad entre publicaciones y cambio de contraseña |
 | `acceso_pantallas.py` | Dos pasos, tres posiciones, ocho tamaños y nombres cortos y largos con logotipo |
-| `acceso_apariencia.py` | Fondos ilegibles, logotipo dañado, apariencia incompleta y contraste con ocho colores de marca |
+| `acceso_apariencia.py` | Fondos ilegibles, logotipo dañado, contraste con ocho colores y SVG al cambiar la preferencia de movimiento |
 | `acceso_permisos.py` | Identidad, consentimiento y alcance de los controles por carpeta |
 | `acceso_recarga.py` | Actualización, doble recarga, fallo de Google, bloqueo, caducidad y cambios de cuenta, permisos o contraseña |
 | `privacidad-entregas.test.mjs` | Rechazo de privacidad, reintento parcial, sesión de lectura y cambios de permiso en una entrega abierta |
