@@ -29,6 +29,8 @@ Las pruebas generan una página temporal con una contraseña aleatoria. El naveg
 | `acceso_permisos.py` | Identidad, consentimiento y alcance de los controles por carpeta |
 | `acceso_recarga.py` | Actualización, doble recarga, fallo de Google, bloqueo, caducidad y cambios de cuenta, permisos o contraseña |
 | `privacidad-entregas.test.mjs` | Rechazo de privacidad, reintento parcial, sesión de lectura y cambios de permiso en una entrega abierta |
+| `a-la-vez.test.mjs` | Dos personas editando la misma publicación, también en el mismo instante |
+| `archivos-grandes.test.mjs` | Subida por partes con un corte de red a mitad |
 | `sesion-activa.test.mjs` | Revocación en una pestaña abierta, permisos de edición, interrupciones de red y cambio de cuenta |
 
 ### Propuestas para revisión

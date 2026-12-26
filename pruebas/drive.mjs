@@ -190,6 +190,32 @@ export class Drive {
     }
     throw error(404, 'notFound', ruta);
   }
+  /** Subida reanudable: se abre una sesión y el archivo llega en trozos. `cortes` simula caídas de red a mitad. */
+  subidaPorPartes(q) {
+    const u = new URL(q.url()), sesiones = this.sesiones ||= new Map();
+    if (q.method() === 'POST' && u.searchParams.get('uploadType') === 'resumable') {
+      const token = q.headers().authorization?.slice(7), id = randomUUID();
+      const meta = JSON.parse(q.postData()), email = this.fichas.get(token)?.email;
+      this.exigir(meta.parents?.[0], email, 3, this.fichas.get(token).scopes);
+      sesiones.set(id, { token, meta, total: Number(q.headers()['x-upload-content-length']), datos: Buffer.alloc(0) });
+      return { status: 200, body: '', headers: { location: 'https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&upload_id=' + id } };
+    }
+    if (q.method() !== 'PUT') return null;
+    const s = sesiones.get(u.searchParams.get('upload_id'));
+    if (!s) return { status: 404, body: '{}' };
+    const rango = /^bytes (?:(\d+)-(\d+)|\*)\/(\d+)$/.exec(q.headers()['content-range']);
+    if (!rango || Number(rango[3]) !== s.total) return { status: 400, body: '{}' };
+    if (rango[1] !== undefined) {
+      const trozo = q.postDataBuffer() || Buffer.alloc(0);
+      if (Number(rango[1]) !== s.datos.length || trozo.length !== rango[2] - rango[1] + 1) return { status: 400, body: '{}' };
+      this.partes = (this.partes || 0) + 1;
+      if (this.cortes?.includes(this.partes)) { s.datos = Buffer.concat([s.datos, trozo.subarray(0, 256 * 1024)]); return 'corte'; }
+      s.datos = Buffer.concat([s.datos, trozo]);
+    }
+    if (s.datos.length < s.total) return { status: 308, body: '', headers: s.datos.length ? { range: 'bytes=0-' + (s.datos.length - 1) } : {} };
+    if (!s.id) s.id = this.crear(this.fichas.get(s.token).email, s.meta.name, s.meta.parents[0], { mimeType: s.meta.mimeType, contenido: s.datos, app: new Set([this.fichas.get(s.token).email]) });
+    return { status: 200, contentType: 'application/json', body: JSON.stringify({ id: s.id, name: s.meta.name, parents: s.meta.parents }) };
+  }
   async conectar(contexto, cuenta) {
     // cuenta() devuelve {email, scopes?} para la siguiente ventana de Google.
     await contexto.exposeFunction('__fichaDePrueba', scope => {
@@ -209,6 +235,9 @@ export class Drive {
       const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
       try {
         if (q.method() === 'OPTIONS') return await r.fulfill({ status: 204, headers: cors });
+        const porPartes = this.subidaPorPartes(q);
+        if (porPartes === 'corte') return await r.abort('connectionreset');
+        if (porPartes) return await r.fulfill({ ...porPartes, headers: { ...cors, 'access-control-expose-headers': 'Location, Range', ...porPartes.headers } });
         const x = this.atender({ method: q.method(), url: q.url(), token: q.headers().authorization?.slice(7), body: q.postDataBuffer(), tipo: q.headers()['content-type'] });
         if (x?.media) return await r.fulfill({ status: 200, headers: cors, body: x.media });
         return await r.fulfill(x === null ? { status: 204, headers: cors } : { status: 200, headers: cors, contentType: 'application/json', body: JSON.stringify(x) });
