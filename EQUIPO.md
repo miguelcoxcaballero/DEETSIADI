@@ -112,6 +112,9 @@ Acceso sobre 353b665. En `pruebas/portada-almacenamiento.test.mjs`, tres casos f
 
 Paellas `a2db811`. La descarga de 23 entradas pasa de 19,86 MB a 215 KB. Coinciden las 45 imágenes de control antes y después de comprimir. Con Poppler, `PAELLAS_PROBAR_IMPRESION=1 node pruebas/ejecutar.js entradas-pdf` comprueba cada QR en la página completa a 320 píxeles de ancho.
 
+- IN-15 (media). Con la portada nueva y movimiento reducido se veía el edificio casi transparente y faltaban las marcas. El primer fotograma de la animación empieza vacío. Ahora se prepara una copia SVG estática que sigue aislada en una imagen. En la portada real, el resultado coincide con el de la animación terminada en los dos pasos del móvil.
+- PA-10 (media). En el PDF de las entradas, probar un título de 58 caracteres, subtítulo y tres logos. El texto se superponía y parte se perdía sobre el fondo blanco. Corregido en `3cbd3c5` con 25 combinaciones y QR más grande. Pasan los 69 casos de Paellas antes de la reorganización de la interfaz.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.

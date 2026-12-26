@@ -62,9 +62,11 @@ def check_motion(page, password):
         '<circle cx="170" cy="245" r="95"><animate attributeName="cx" values="170;470;170" '
         'dur="2.75s" repeatCount="indefinite"/></circle>',
         '<style>@keyframes salto{to{transform:translateX(300px)}}'
-        'circle{animation:salto 1.65s linear infinite alternate}</style><circle cx="170" cy="245" r="95"/>'
+        'circle{animation:salto 1.65s linear infinite alternate}</style><circle cx="170" cy="245" r="95"/>',
+        '<style>@keyframes entrada{from{opacity:0}to{opacity:1}}'
+        'circle{opacity:0;animation:entrada 2s .5s forwards}</style><circle cx="170" cy="245" r="95"/>'
     ]
-    for shape, (width, height) in zip(shapes, [(1066, 650), (375, 812)]):
+    for shape, (width, height) in zip(shapes, [(1066, 650), (375, 812), (812, 375)]):
         drawing = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 490">' + shape + '</svg>'
         page.set_viewport_size(dict(width=width, height=height))
         page.evaluate(STORE, dict(brand=dict(align='right'), type='image/svg+xml', content=drawing))
@@ -74,17 +76,30 @@ def check_motion(page, password):
                 page.fill('#clave', password)
                 page.press('#clave', 'Enter')
                 expect(page.locator('#googleLogin')).to_be_enabled()
-            frame = page.locator('#loginBackground canvas')
+            frame = page.locator('#loginBackground img')
             expect(frame).to_be_visible()
-            assert frame.evaluate("c => c.getContext('2d').getImageData(c.width*.26, c.height*.5, 1, 1).data[3]") == 255
+            assert frame.evaluate("""async img => {
+                await img.decode();
+                const c = document.createElement('canvas');
+                const ctx = c.getContext('2d');
+                ctx.drawImage(img, 0, 0, c.width, c.height);
+                return ctx.getImageData(c.width*.26, c.height*.5, 1, 1).data[3];
+            }""") == 255
             assert frame.evaluate("c => getComputedStyle(c).objectFit") == 'contain'
-            assert page.evaluate('mediaURLs.size') == 0
+            snapshot = frame.screenshot()
+            page.wait_for_timeout(300)
+            assert snapshot == frame.screenshot()
+            url = frame.get_attribute('src')
             page.emulate_media(reduced_motion='no-preference')
-            expect(page.locator('#loginBackground img')).to_be_visible()
-            assert page.evaluate('mediaURLs.size') == 1
-            page.emulate_media(reduced_motion='reduce')
+            expect(frame).not_to_have_attribute('src', url)
             expect(frame).to_be_visible()
-            assert page.evaluate('mediaURLs.size') == 0
+            assert page.evaluate('mediaURLs.size') == 1
+            url = frame.get_attribute('src')
+            page.emulate_media(reduced_motion='reduce')
+            expect(frame).not_to_have_attribute('src', url)
+            expect(frame).to_be_visible()
+            assert page.evaluate('mediaURLs.size') == 1
+            assert snapshot == frame.screenshot()
     print('SVG con movimiento reducido y cambio de preferencia en ambos pasos OK')
 
 
