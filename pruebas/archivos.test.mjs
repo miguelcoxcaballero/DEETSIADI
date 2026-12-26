@@ -186,6 +186,8 @@ test('un documento de Drive enlazado se abre dentro de la intranet', { skip: !ha
   await p.click('#entry [type=submit]');
   await p.click('.notice:has-text("Presupuesto") [data-material]');
   await p.waitForSelector('dialog[open] h2:has-text("Presupuesto.pdf")');
+  const [bajada] = await Promise.all([p.waitForEvent('download'), p.click('#saveFile')]);
+  assert.equal(bajada.suggestedFilename(), 'Presupuesto.pdf');
   assert.equal(p.context().pages().length, 1);
   sinErrores(p);
 });
