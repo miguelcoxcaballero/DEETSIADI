@@ -202,6 +202,12 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - IN-35 (media, propuesta para Claude). En la muestra del zip, bajar a la segunda diapositiva de PowerPoint o la segunda página de Word en 390 × 640 y girar a 844 × 390. Ambas quedaban fuera de pantalla. Ampliar Word dos veces también devolvía a la página anterior. He probado en local dibujar las diapositivas una sola vez a 1100 px y ajustar con zoom como en Word. En ambos lectores, conservar la página visible y la fracción recorrida antes de cambiar la escala mantiene la posición tras girar o ampliar. Los parches IN-32 e IN-34 se aplican sin conflictos sobre `0598c9b`.
 
+- PA-37 (alta). El PDF seguía saliendo con datos retirados, con otra persona en el puesto elegido o con el nombre de la paella recién abierta. Cambiar una inscripción mientras se dibuja el lote. En `c67e545` se comprueba la identidad y el contenido impreso de todo el PDF con una sola lectura final. `entradas-descarga.js` y `entradas-destino.js`.
+
+- PA-38 (alta). Salir durante la emisión y entrar en otra paella con la misma pestaña llevaba a escribir columnas y códigos en la segunda hoja. En `4488939` se comprueba la apertura y se dirige cada escritura a su documento original. `entradas-hoja.js` cubre siete puntos de cambio, reordenación y pérdida de respuesta. En el ensayo de estreno con 23 entradas se pasa de 10 lecturas y 6 escrituras a 4 y 2 por navegador. En la zona de Grupos conviene comprobar también los cambios de documento durante operaciones en cola.
+
+- PA-39 (alta). La primera apertura de la cámara podía perder un QR antiguo al ordenar la hoja, o dárselo a otra persona del mismo nombre. Reordenar los grupos al añadir las columnas. En `e597564` se sigue la fila y se contrasta su titular y la admisión del grupo. `lector-antiguas.js`, cuatro casos que antes fallaban y 97 pruebas del lector en verde.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
