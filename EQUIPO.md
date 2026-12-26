@@ -49,6 +49,12 @@ Paellas, revisión de 015bf59 con Drive simulado. Las pruebas están en [chatgpt
 - PA-03 (media). Abrir el diseñador con una descarga lenta y cambiar el título antes de que termine. La respuesta antigua sustituye el texto nuevo en el editor y en el almacenamiento local. Ignorar la respuesta si ya hay cambios pendientes.
 - PA-04 (alta). Abrir el diseñador en A y cambiar a B mientras se descarga el diseño de A. La respuesta de A acaba en el almacenamiento local de B. Asociar cada lectura y escritura a la hoja que la inició y descartar respuestas de vistas anteriores.
 
+Lector de Paellas, misma revisión. Ejecutar `python -B pruebas/entradas-lector.py` en Paellas con Playwright y Chromium. Se usan pistas de vídeo de un lienzo local y hojas ficticias.
+
+- PA-05 (alta). Cerrar el lector o abrir el selector de hoja mientras se solicita permiso de cámara. Al resolver el permiso, la pista sigue activa fuera del lector. Si se cierra durante el arranque del vídeo, se reactiva el temporizador. Invalidar la apertura pendiente en ambos cierres, detener las pistas tardías y comprobar la vigencia antes de iniciar el escáner.
+- PA-06 (alta). Cerrar A y abrir B antes de recibir respuesta de la cámara de A. Conceder el permiso anterior sustituye la pista de B. Denegarlo detiene B. Descartar los resultados y errores de aperturas anteriores, liberando solo sus propias pistas.
+- PA-07 (media). Cerrar con una lectura QR pendiente y devolver el código después. El lector tramita la lectura aunque se haya cerrado. Comprobar la sesión de cámara tras la detección y de nuevo al terminar la búsqueda, antes de mostrar resultados o abrir la revisión.
+
 Intranet, revisión de 26a4224.
 
 - IN-01 (baja). Tras una contraseña incorrecta, el aviso seguía visible al corregirla. Corregido en la plantilla de acceso. La prueba `python pruebas/acceso.py` usa datos ficticios y comprueba cuatro tamaños de pantalla.
