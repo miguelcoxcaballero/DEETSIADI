@@ -1,0 +1,92 @@
+// La ilustración debe seguir en pantalla entre la contraseña y Google.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { montar, hayFuente } from './montaje.mjs';
+
+const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="72" height="48"><style>@keyframes ver{from{opacity:0}}rect{animation:ver 1s}</style><rect width="72" height="48"/></svg>';
+const portada = { datos: { name: 'Mi equipo', align: 'right' }, svg };
+const esperarImagen = p => p.waitForFunction(() => document.querySelector('#loginBackground img')?.naturalWidth > 0);
+
+async function iniciar(t, modo) {
+  const m = await montar({ portada });
+  t.after(() => m.cerrar());
+  const c = await m.navegador.newContext({ viewport: { width: 375, height: 812 }, hasTouch: true, reducedMotion: modo });
+  await m.drive.conectar(c, () => ({ email: 'ana@example.com' }));
+  const p = await c.newPage();
+  const errores = [];
+  p.on('pageerror', e => errores.push(e.message));
+  await p.addInitScript(() => {
+    window.portadas = { creadas: 0, retiradas: 0 };
+    const urls = new Set();
+    const crear = URL.createObjectURL.bind(URL), quitar = URL.revokeObjectURL.bind(URL);
+    URL.createObjectURL = blob => {
+      const url = crear(blob);
+      if (blob.type === 'image/svg+xml') { urls.add(url); portadas.creadas++; }
+      return url;
+    };
+    URL.revokeObjectURL = url => {
+      if (urls.delete(url)) portadas.retiradas++;
+      quitar(url);
+    };
+  });
+  const abrir = async () => {
+    await p.goto(m.web);
+    await esperarImagen(p);
+    await p.evaluate(() => {
+      window.imagenInicial = document.querySelector('#loginBackground img');
+      // Aunque sea el mismo elemento, si se desconecta se para la reproducción del vídeo.
+      const fondo = imagenInicial.parentElement;
+      window.cortes = 0;
+      const comprobar = new MutationObserver(cambios => {
+        for (const cambio of cambios) {
+          if ([...cambio.removedNodes].some(n => n === imagenInicial || n === fondo || n.contains(fondo))) cortes++;
+        }
+      });
+      comprobar.observe(document.body, { childList: true, subtree: true });
+    });
+    await p.fill('#clave', 'prueba');
+    await p.press('#clave', 'Enter');
+    await p.waitForSelector('#googleLogin:not([disabled])');
+    await esperarImagen(p);
+    assert.equal(await p.evaluate(() => cortes), 0);
+    assert.equal(await p.locator('#clave').count(), 0);
+    assert.equal(await p.locator('#googleLogin').count(), 1);
+  };
+  return { p, abrir, errores };
+}
+
+for (const modo of ['no-preference', 'reduce']) {
+  test('el dibujo no se carga dos veces y se libera al entrar (' + modo + ')', { skip: !hayFuente }, async t => {
+    const { p, abrir, errores } = await iniciar(t, modo);
+    await abrir();
+    assert.equal(await p.evaluate(() => imagenInicial === document.querySelector('#loginBackground img')), true);
+    assert.deepEqual(await p.evaluate(() => portadas), { creadas: 1, retiradas: 0 });
+    await p.click('#googleLogin');
+    await p.waitForSelector('.tile:not(.skeleton *)');
+    assert.deepEqual(await p.evaluate(() => portadas), { creadas: 1, retiradas: 1 });
+    assert.equal(await p.locator('#loginBackground').count(), 0);
+    assert.deepEqual(errores, []);
+  });
+}
+
+test('la portada personalizada sigue atendiendo a la reducción de movimiento tras el cambio', { skip: !hayFuente }, async t => {
+  const { p, abrir, errores } = await iniciar(t, 'no-preference');
+  await p.addInitScript(texto => {
+    Cache.prototype.match = async () => {
+      const datos = new FormData();
+      datos.append('brand', JSON.stringify({ name: 'Otra portada', align: 'left' }));
+      datos.append('media', new Blob([texto], { type: 'image/svg+xml' }), 'fondo.svg');
+      return new Response(datos);
+    };
+  }, svg);
+  await abrir();
+  assert.equal(await p.textContent('form h1'), 'Otra portada');
+  assert.equal(await p.getAttribute('main', 'data-align'), 'left');
+  assert.equal(await p.evaluate(() => imagenInicial === document.querySelector('#loginBackground img')), true);
+  await p.emulateMedia({ reducedMotion: 'reduce' });
+  await p.waitForFunction(() => portadas.creadas === 2);
+  await esperarImagen(p);
+  assert.deepEqual(await p.evaluate(() => portadas), { creadas: 2, retiradas: 1 });
+  assert.equal(await p.locator('#loginBackground img').count(), 1);
+  assert.deepEqual(errores, []);
+});

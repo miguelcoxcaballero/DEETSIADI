@@ -172,6 +172,10 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - IN-25 (alta). Retirar la lectura o enviar a la papelera un archivo con la vista previa abierta. Seguían en pantalla el contenido y el botón de descarga. El parche `permisos-visor` revisa los permisos mientras el documento está abierto, cierra la copia retirada y actualiza Editar sin recargar el documento. Una respuesta de la vista anterior no cierra la siguiente. Seis casos en `archivos-visor.test.mjs`, 35 pruebas de archivos, sesión y portada correctas sobre `7dde639` con las propuestas anteriores.
 
+- PA-32 (alta). Con dos códigos distintos en una foto, en un fotograma o en el lector de teclado se ofrecía la primera persona. Corregido en `b0280f6`. La puerta pide una sola entrada y sigue disponible para el siguiente intento. Las tres pruebas de `lector-varios` pasan en Chromium, Firefox y WebKit.
+
+- IN-26 (media). Al avanzar de la contraseña a Google se cargaba por segunda vez la ilustración de acceso. Los dibujos animados y vídeos volvían al principio. La portada permanece en el documento durante el cambio y se libera al entrar. Comprobado con un vídeo local y con `pruebas/portada-transicion.test.mjs` en los tres motores.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
