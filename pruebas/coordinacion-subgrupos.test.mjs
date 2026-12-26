@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { montar, hayFuente } from './montaje.mjs';
-import { abrirArea, aceptarGestion, aviso, nuevaTarea, personales, seguro, sinErrores } from './ayuda.mjs';
+import { abrirArea, aceptarGestion, aviso, crear, nuevaTarea, personales, seguro, sinErrores } from './ayuda.mjs';
 
 const nombre = 'Equipo de vídeo';
 const sub = '.tile:has-text("' + nombre + '")';
@@ -87,4 +87,25 @@ test('dar y quitar coordinación del subgrupo conserva las carpetas privadas del
   assert.equal(drive.rol(b, local), undefined);
   assert.equal(drive.rol(b, miembro), 'writer');
   sinErrores(j, admin);
+});
+
+test('dos dispositivos que crean el mismo subgrupo a la vez acaban con una sola carpeta', { skip: !hayFuente }, async t => {
+  const m = await montar();
+  t.after(() => m.cerrar());
+  const paginas = await Promise.all([1, 2].map(async () => seguro(await m.entrar('direccion@example.com'))));
+  await Promise.all(paginas.map(async p => {
+    await abrirArea(p, 'comu', 'Subgrupos');
+    await crear(p);
+    if (await p.locator('#newSubgroup').isVisible()) await p.click('#newSubgroup');
+    await p.fill('#subgroupName', 'Redes');
+  }));
+  m.drive.retraso = 60;
+  await Promise.all(paginas.map(p => p.click('#subgroupSubmit')));
+  await Promise.all(paginas.map(p => p.waitForSelector('#subgroupDialog', { state: 'hidden' })));
+  await Promise.all(paginas.map(p => p.waitForSelector('.tile:has-text("Redes")')));
+  const vivas = [...m.drive.archivos.values()].filter(f => f.name === 'Redes' && !f.trashed);
+  assert.equal(vivas.length, 1);
+  assert.match(vivas[0].appProperties.subgroupId, /^sub-/);
+  assert.equal([...m.drive.archivos.values()].filter(f => f.parents.includes(vivas[0].id) && !f.trashed).length, 3);
+  sinErrores(...paginas);
 });

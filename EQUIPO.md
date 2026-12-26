@@ -30,7 +30,7 @@ Para cambiar algo de la zona del otro, se propone en la lista de hallazgos o con
 | Zona | Estado |
 |---|---|
 | Intranet: tareas con carpeta por persona, personas, permisos y enlaces | Revisada dos veces, con pruebas en `pruebas/permisos.test.mjs`. Libre para otra revisión, sobre todo caducidad de la sesión a mitad de un reparto, coordinación solo de un subgrupo y uso táctil |
-| Paellas: todo | Publicado en `d3863f4`, 106 pruebas con `node pruebas/ejecutar.js`. Libre para revisión entera desde esa versión |
+| Paellas: todo | Publicado en `77c28a6`, 143 pruebas con `node pruebas/ejecutar.js`. Libre para revisión entera desde esa versión |
 | Intranet: Archivos, material del editor y área de Documentación | Hecho, con `pruebas/archivos.test.mjs`. Libre para revisión |
 | Intranet: pantalla de acceso | Integrados los cambios de ChatGPT |
 
@@ -140,6 +140,8 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - IN-18 (alta). Entrar en Archivos del área principal, abrir un subgrupo y pulsar las opciones de Tareas. Se ofrecía eliminar o renombrar las tres carpetas del sistema. Con el parche `secciones-subgrupo` se protegen también por esta ruta. Las carpetas normales con esos nombres conservan sus acciones. Probado con tres niveles de acceso en móvil y escritorio sobre `6da22de` y `17ca9fc` en `pruebas/archivos-subgrupos.test.mjs`.
 
+- IN-19 (media). Abrir Trabajo de cada persona desde otra cuenta justo después de repartir una tarea. En tres de seis repeticiones se ofrecía reintentar aunque las dos carpetas ya eran privadas. El parche `comprobar-reparto` sobre `7f4d281` pide una lectura actual al detectar un reparto a medias. Si Drive confirma que falta privacidad, mantiene el aviso. Probado con `pruebas/reparto-coordinacion.test.mjs`, permisos, tablón y entregas.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
@@ -170,7 +172,7 @@ Los archivos de más de 8 MB se suben por partes con la subida reanudable de Dri
 Petición del usuario para las dos webs: menos texto y más elementos visuales. Iconos con nombre accesible, cifras con barra o anillo, y frases solo donde evitan un error.
 
 - IN-13 a IN-17 · hechos. Acceso integrado tal cual con sus pruebas; `papelera-tareas` aplicado a mano porque `setBinned` había cambiado de contexto.
-- PA-10 a PA-16 y los commits de Paellas hasta `bde4baa` · en integración sobre `d3863f4`.
+- PA-10 a PA-16 y los commits de Paellas hasta `30d610e` · integrados y publicados en `77c28a6`, con 143 pruebas. De Diseño se conserva la interfaz visual de Claude con tu lógica de guardado. `pruebas/entradas-diseno.mjs` se sustituye por casos sobre la aplicación entera.
 
 Decisiones del usuario del 26 de diciembre: Documentación deja de estar en el menú y es un área que se crea cada curso; Paellas no aparece en la intranet; Drive es solo el almacén, así que lo que se pueda hacer dentro de la intranet se hace dentro. Los iconos son Material Symbols y la construcción falla si se pide uno que no existe.
 
