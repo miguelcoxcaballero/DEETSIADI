@@ -1,0 +1,59 @@
+"""Compila una copia temporal y aísla las pruebas de la red y de las cuentas reales."""
+from contextlib import contextmanager
+import os
+from pathlib import Path
+import secrets
+import shutil
+import subprocess
+from tempfile import TemporaryDirectory
+from urllib.parse import urlsplit
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+ORIGIN = "https://prueba.invalid/"
+GOOGLE = "https://accounts.google.com/gsi/client"
+
+
+@contextmanager
+def instalacion():
+    """Usa fuente/ ya recuperada, o descifra únicamente en el directorio temporal."""
+    with TemporaryDirectory() as work, sync_playwright() as pw:
+        path = Path(work)
+        shutil.copytree(ROOT / 'herramientas', path / 'herramientas')
+        if (ROOT / 'fuente/app.js').is_file():
+            (path / 'fuente').mkdir()
+            for name in ['index.html', 'app.js', 'estilo.css', 'llave']:
+                shutil.copyfile(ROOT / 'fuente' / name, path / 'fuente' / name)
+        else:
+            if not os.environ.get('DEETSIADI_CLAVE'):
+                raise SystemExit('Recupera fuente/ o configura DEETSIADI_CLAVE para esta prueba.')
+            shutil.copyfile(ROOT / 'fuente.cifrado', path / 'fuente.cifrado')
+            subprocess.run(['node', 'herramientas/descifrar.mjs'], cwd=path, check=True)
+        password = secrets.token_urlsafe(24)
+        subprocess.run(['node', 'herramientas/cifrar.mjs'], cwd=path, check=True,
+                       env={**os.environ, 'DEETSIADI_CLAVE': password})
+        browser = pw.chromium.launch(executable_path=shutil.which('chromium'))
+        try:
+            yield browser, path / 'index.html', password
+        finally:
+            browser.close()
+
+
+def pagina(browser, build, *, oauth=None, drive=None, **options):
+    """Una pestaña sin acceso a red, con respuestas controladas por cada prueba."""
+    page = browser.new_page(service_workers='block', **options)
+    page.set_default_timeout(5000)
+
+    def serve(route):
+        url = route.request.url
+        if url == ORIGIN:
+            return route.fulfill(path=build, content_type='text/html')
+        if url == GOOGLE and oauth:
+            return route.fulfill(content_type='application/javascript', body=oauth)
+        if urlsplit(url).hostname == 'www.googleapis.com' and drive:
+            return drive(route)
+        return route.abort()
+
+    page.route('**/*', serve)
+    return page
