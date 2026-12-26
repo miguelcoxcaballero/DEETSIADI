@@ -25,12 +25,14 @@ Las pruebas generan una página temporal con una contraseña aleatoria. El naveg
 | `acceso_descarga.py` | Envío durante una descarga parcial y doble pulsación en un servidor temporal en 127.0.0.1 |
 | `recarga.test.mjs` | Compatibilidad entre publicaciones y cambio de contraseña |
 | `acceso_pantallas.py` | Dos pasos, tres posiciones, ocho tamaños y nombres cortos y largos con logotipo |
-| `acceso_apariencia.py` | Fondos ilegibles, logotipo dañado, apariencia incompleta y contraste con ocho colores de marca |
+| `acceso_apariencia.py` | Fondos ilegibles, logotipo dañado, contraste con ocho colores y SVG al cambiar la preferencia de movimiento |
 | `acceso_permisos.py` | Identidad, consentimiento y alcance de los controles por carpeta |
 | `acceso_recarga.py` | Actualización, doble recarga, fallo de Google, bloqueo, caducidad y cambios de cuenta, permisos o contraseña |
 | `privacidad-entregas.test.mjs` | Rechazo de privacidad, reintento parcial, sesión de lectura y cambios de permiso en una entrega abierta |
 | `a-la-vez.test.mjs` | Dos personas editando la misma publicación, también en el mismo instante |
 | `archivos-grandes.test.mjs` | Subida por partes con un corte de red a mitad |
+| `subidas-reintentos.test.mjs` | Bytes confirmados, respuesta final perdida, carpeta de destino y límites de 0 y 8 MiB |
+| `portada.test.mjs` | Ilustración del acceso en un navegador que nunca ha entrado |
 | `sesion-activa.test.mjs` | Revocación en una pestaña abierta, permisos de edición, interrupciones de red y cambio de cuenta |
 | `coordinacion-subgrupos.test.mjs` | Coordinación restringida a un subgrupo y entrega privada del área |
 | `reparto-reintentos.test.mjs` | Reanudar en tres puntos del reparto y respetar los avisos después de reabrir |
@@ -40,6 +42,5 @@ Las pruebas generan una página temporal con una contraseña aleatoria. El naveg
 Las pruebas de Node usan Playwright con Chromium y un Drive en memoria. Para probar una propuesta pendiente, parte de una copia de trabajo aparte con la fuente recuperada y comprueba en `EQUIPO.md` si ya se ha integrado. Las pruebas nuevas reproducen el fallo antes de aplicar la propuesta.
 
 ```sh
-node herramientas/parche.mjs aplicar avisos-reparto
-node --test --test-concurrency=1 pruebas/reparto-reintentos.test.mjs pruebas/coordinacion-subgrupos.test.mjs pruebas/permisos.test.mjs pruebas/tareas.test.mjs
+node herramientas/parche.mjs aplicar nombre
 ```

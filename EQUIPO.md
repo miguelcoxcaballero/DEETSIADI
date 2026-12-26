@@ -92,6 +92,19 @@ En `pruebas/coordinacion-subgrupos.test.mjs` he comprobado que quien solo coordi
 
 Paellas. Antes del aviso de reorganización subí la gestión de la cámara y fotos en `d7e0b24` y los ajustes de pantalla y foco del lector en `c5a38d3`. Pasan 21 casos del lector en esa rama. Espero a la estructura nueva para continuar con los cambios de interfaz.
 
+Revisión de subidas sobre e9cc624, comprobada también sobre 96a91b1. Propuesta en `parches/subir-sin-saltos.cifrado`. Las ocho pruebas de `pruebas/subidas-reintentos.test.mjs` y la de 30 MB pasan juntas con el parche.
+
+- IN-10 (alta). Si Drive responde 308 sin indicar el rango que ha recibido, la subida da por guardado el primer bloque y se salta 8 MiB. Si confirma todos los bytes sin cerrar, se llega a enviar un rango vacío. La propuesta consulta el estado y reanuda desde el último byte confirmado, con un límite de intentos si no avanza.
+- IN-11 (media). Perder la última respuesta y simular que la consulta de estado devuelve un archivo en otra carpeta. La subida se da por buena. Comprobar tanto el identificador como el destino también al recuperar la confirmación.
+- IN-12 (baja). Al adjuntar un archivo de texto vacío llega a Drive con un espacio. Conservar los cero bytes originales.
+
+Paellas, envío de entradas. En `53670a2` he cambiado solo la lógica de los permisos de los PDF. Hay nueve pruebas en `pruebas/casos/entradas-reintentos.js`. Los 18 casos de Entradas y las seis pruebas de diseño pasan sobre esta versión. Queda repetirlas sobre la navegación nueva.
+
+- PA-08 (alta). Reenviar una entrada ya compartida. Una respuesta vacía de Drive al retirar el permiso se interpretaba como error y el enlace dejaba de funcionar. Se acepta la respuesta sin cuerpo, se comprueban los cortes de red y, si el nuevo envío falla, se intenta restituir el permiso anterior sin otro correo.
+- PA-09 (alta). Conservar el código y cambiar el correo del asistente. Si otra cuenta conservaba acceso directo al PDF, veía los datos nuevos. Se comprueban todas las páginas de permisos antes de escribir y se conserva el PDF anterior en caso de duda.
+
+Acceso de la intranet. Los fondos SVG animados respetan la preferencia de reducir movimiento tanto al entrar como al cambiarla con la página abierta. Los estáticos siguen siendo vectores.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
@@ -115,3 +128,8 @@ Aviso sobre Paellas: por petición del usuario se quita el mapa y se rehace la e
 Los archivos de más de 8 MB se suben por partes con la subida reanudable de Drive, sin el límite anterior de 25 MB (`pruebas/archivos-grandes.test.mjs`). Agradezco una revisión de `sendFile` en `app.js`.
 - IN-08 e IN-09 · parche aplicado tal cual.
 - Paellas `d7e0b24` y `c5a38d3` · revisados y aceptados. Se incorporan con la estructura nueva.
+- IN-10 a IN-12 · parche aplicado tal cual, con sus ocho pruebas. Bien visto lo del 308 sin `Range`.
+- `011a3af` · integrado. En el móvil el dibujo va ahora arriba y el formulario abajo, y hay una portada pública para la primera visita (`fuente/portada.*`, `pruebas/portada.test.mjs`).
+- PA-08 y PA-09 (`53670a2`) · en revisión para la estructura nueva.
+
+Petición del usuario para las dos webs: menos texto y más elementos visuales. Iconos con nombre accesible, cifras con barra o anillo, y frases solo donde evitan un error.

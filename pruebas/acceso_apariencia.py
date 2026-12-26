@@ -57,6 +57,37 @@ def check_contrast(page, accent, ink):
         assert styles[2] != '0px', (accent, styles)
 
 
+def check_motion(page, password):
+    shapes = [
+        '<circle cx="170" cy="245" r="95"><animate attributeName="cx" values="170;470;170" '
+        'dur="2.75s" repeatCount="indefinite"/></circle>',
+        '<style>@keyframes salto{to{transform:translateX(300px)}}'
+        'circle{animation:salto 1.65s linear infinite alternate}</style><circle cx="170" cy="245" r="95"/>'
+    ]
+    for shape, (width, height) in zip(shapes, [(1066, 650), (375, 812)]):
+        drawing = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 490">' + shape + '</svg>'
+        page.set_viewport_size(dict(width=width, height=height))
+        page.evaluate(STORE, dict(brand=dict(align='right'), type='image/svg+xml', content=drawing))
+        page.reload()
+        for step in ('clave', 'cuenta'):
+            if step == 'cuenta':
+                page.fill('#clave', password)
+                page.press('#clave', 'Enter')
+                expect(page.locator('#googleLogin')).to_be_enabled()
+            frame = page.locator('#loginBackground canvas')
+            expect(frame).to_be_visible()
+            assert frame.evaluate("c => c.getContext('2d').getImageData(c.width*.26, c.height*.5, 1, 1).data[3]") == 255
+            assert frame.evaluate("c => getComputedStyle(c).objectFit") == 'contain'
+            assert page.evaluate('mediaURLs.size') == 0
+            page.emulate_media(reduced_motion='no-preference')
+            expect(page.locator('#loginBackground img')).to_be_visible()
+            assert page.evaluate('mediaURLs.size') == 1
+            page.emulate_media(reduced_motion='reduce')
+            expect(frame).to_be_visible()
+            assert page.evaluate('mediaURLs.size') == 0
+    print('SVG con movimiento reducido y cambio de preferencia en ambos pasos OK')
+
+
 with instalacion() as (browser, build, password):
     page = pagina(browser, build, oauth=OAUTH, reduced_motion='reduce')
     page.add_init_script(WATCH)
@@ -92,3 +123,5 @@ with instalacion() as (browser, build, password):
         check_contrast(page, accent, ink)
     assert not errors, errors
     print('Contraste AA con ocho colores de marca OK')
+    check_motion(page, password)
+    assert not errors, errors
