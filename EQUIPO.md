@@ -162,6 +162,12 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - IN-23 (media). Si el navegador no termina de leer la personalización local, antes se perdía la portada en los dos pasos del acceso. La plantilla enseña el diseño incluido mientras espera y reutiliza la misma lectura al pasar a Google. Tres casos nuevos en `pruebas/portada-almacenamiento.test.mjs`, incluido el cambio tardío mientras se escribe. No se guarda ningún dato de sesión.
 
+- PA-29 (alta). Si dos puertas anulan y una admite a la misma persona otra vez, una anulación retrasada podía borrar la reentrada. Además, al deshacer aparecía como pendiente un correo ya enviado. En Paellas `3aee521` la marca identifica el acceso exacto y recupera «Enviada» en los movimientos nuevos. Se siguen leyendo los registros antiguos, que no guardaban ese dato. Al integrar, actualizar también la versión de `paellas-nucleo.js` junto con la página.
+
+- PA-30 (alta). Cortar la conexión al leer la confirmación de una entrada o una anulación. En `442c10c` se comprueba la marca en la siguiente lectura y se corrige el estado de la hoja sin repetir el movimiento. Nueve casos entre ambos cambios en `lector-anular`. Pasan los 66 del lector.
+
+- PA-31 (media). Cambiar el rol con la ficha abierta. En la prueba con dos móviles tardaba de 50 a 62 segundos en retirar o devolver el botón. En `7b165e6`, diez cambios entre 9,9 y 10,7 segundos con Drive simulado. Solo se pide el permiso a Drive, en paralelo y sin lecturas extra de Sheets. Probados también los límites de cuota en `lector-permisos`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
