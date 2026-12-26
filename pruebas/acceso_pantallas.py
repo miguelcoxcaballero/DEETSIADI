@@ -3,14 +3,17 @@ from playwright.sync_api import expect
 from entorno import instalacion, pagina, ORIGIN
 
 # Ilustración de prueba sin recursos externos y una marca dibujada en memoria.
-APPEARANCE = """async align => {
+APPEARANCE = """async ([align, largo]) => {
   const logo = document.createElement('canvas');
   logo.width = 120; logo.height = 96;
   logo.getContext('2d').fillRect(0, 0, 120, 96);
   const mark = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 490"><rect width="640" height="490"/></svg>';
   const cache = await caches.open('deetsiadi-acceso-v1');
   const body = new FormData();
-  body.append('brand', JSON.stringify({name:'Intranet', subtitle:'Delegación de Estudiantes',
+  const name = largo ? 'Intranet de la Delegación de Estudiantes ETSIADI' : 'Intranet';
+  const subtitle = largo ? 'Equipo de estudiantes de la Escuela de Ingeniería Aeroespacial y Diseño Industrial'
+                         : 'Delegación de Estudiantes';
+  body.append('brand', JSON.stringify({name, subtitle,
     align, accent:'#185d90', ink:'#ffffff', logo:logo.toDataURL()}));
   body.append('media', new Blob([mark], {type:'image/svg+xml'}), 'imagen.svg');
   await cache.put('/.login-appearance', new Response(body));
@@ -19,17 +22,24 @@ OAUTH = """window.google={accounts:{oauth2:{
   initTokenClient(){ throw Error('Esta prueba no inicia sesión') },
   hasGrantedAllScopes(){ return true }
 }}}"""
-SIZES = [(320,568), (375,812), (568,320), (667,375), (768,1024), (1024,600), (1366,768)]
+SIZES = [(320,568), (375,812), (568,320), (640,360), (667,375), (768,1024), (1024,600), (1366,768)]
 
 
-def check_layout(page, align, stage):
+def check_layout(page, align, stage, largo):
     for w, h in SIZES:
         page.set_viewport_size(dict(width=w, height=h))
-        details = (align, stage, w, h)
+        details = (align, stage, w, h, largo)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), details
         box = page.locator('form').bounding_box()
         assert box['y'] >= 0 and box['y'] + box['height'] <= h + 1, (details, box)
         assert box['width'] >= 270, (details, box)
+        if largo:
+            lines = page.locator('h1.longName').evaluate('(el) => el.offsetHeight / parseFloat(getComputedStyle(el).lineHeight)')
+            assert lines <= 3.1, (details, lines)
+        if h <= 400:
+            logo = page.locator('.loginMark').bounding_box()
+            title = page.locator('h1').bounding_box()
+            assert logo['x'] + logo['width'] <= title['x'], details
         pic = page.locator('#loginBackground img').bounding_box()
         assert min(pic['height'], pic['width']) >= 70, (details, pic)
         assert (pic['x'] + pic['width'] <= box['x'] + 1 or box['x'] + box['width'] <= pic['x'] + 1 or
@@ -43,19 +53,19 @@ def check_layout(page, align, stage):
                 assert abs(box['x'] + box['width'] / 2 - w / 2) <= 1
         if w <= 375:
             assert pic['y'] > box['y'], details
-    print(align, stage, len(SIZES), 'OK')
+    print(align, stage, 'largo' if largo else 'corto', len(SIZES), 'OK')
 
 
 with instalacion() as (browser, build, password):
     page = pagina(browser, build, oauth=OAUTH, has_touch=True, reduced_motion='reduce')
     page.goto(ORIGIN)
-    for position in ['left', 'center', 'right']:
-        page.evaluate(APPEARANCE, position)
+    for position, largo in [('left', False), ('center', False), ('right', False), ('left', True), ('right', True), ('center', True)]:
+        page.evaluate(APPEARANCE, [position, largo])
         page.reload()
         expect(page.locator('.loginMark')).to_be_visible()
-        check_layout(page, position, 'clave')
+        check_layout(page, position, 'clave', largo)
         page.locator('#clave').fill(password)
         page.locator('#clave').press('Enter')
         expect(page.locator('#googleLogin')).to_be_enabled()
         expect(page.locator('.loginMark')).to_be_visible()
-        check_layout(page, position, 'Google')
+        check_layout(page, position, 'Google', largo)
