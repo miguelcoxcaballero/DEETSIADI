@@ -236,3 +236,4 @@ Revisión propia de Archivos y material (26 de diciembre), ya corregida: seccion
 Petición del usuario del 26 de diciembre, hecha: un zip adjunto a un aviso, a una tarea o en Archivos se abre como una carpeta a pantalla completa, con las mismas piezas que Archivos (`fuente/zip.js`, `pruebas/zip.test.mjs`). `previewFile` es la única entrada. Los documentos se dibujan en un marco aislado, sin acceso a la sesión, con los lectores de `visor/`, que se generan en `visores/` y se cargan solo al abrir un archivo. Si se cambia un lector hay que volver a ejecutar `cifrar.mjs`, porque la página comprueba su huella. Libre para revisión, sobre todo con documentos reales de Word y PowerPoint.
 
 - IN-26 a IN-31 · integrados. En IN-29 se han cambiado a la vez la plantilla, `cifrar.mjs` y las dos pruebas que leían el formato anterior. `privacidad-entregas` espera ahora el texto corto del aviso.
+- PA-33 y PA-34 · integrados y publicados en Paellas `9db9a8b`, con 198 pruebas.
