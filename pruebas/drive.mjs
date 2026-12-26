@@ -82,7 +82,12 @@ export class Drive {
       const p = piezas[i];
       if (p === '(') { i++; const v = o(); if (piezas[i++] !== ')') throw error(400, 'invalid'); return v; }
       if (p === 'not') { i++; return !uno(); }
-      if (p[0] === "'") { const v = texto(); if (piezas[i++] !== 'in' || piezas[i++] !== 'parents') throw error(400, 'invalid'); return f.parents.includes(v); }
+      if (p[0] === "'") { const v = texto(); if (piezas[i++] !== 'in') throw error(400, 'invalid');
+        const lista = piezas[i++], rol = this.rol(f, v);
+        if (lista === 'parents') return f.parents.includes(v);
+        if (lista === 'writers') return RANGO[rol] >= 3;
+        if (lista === 'readers') return rol === 'reader';
+        throw error(400, 'invalid'); }
       i++;
       const op = piezas[i++];
       if (p === 'trashed') return f.trashed === (piezas[i++] === 'true');
