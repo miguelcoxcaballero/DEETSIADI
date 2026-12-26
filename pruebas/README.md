@@ -11,6 +11,7 @@ Para probar el segundo paso de acceso hace falta la aplicación. Si ya existe `f
 
 ```sh
 python -B pruebas/acceso_pantallas.py
+python -B pruebas/acceso_apariencia.py
 python -B pruebas/acceso_permisos.py
 python -B pruebas/acceso_recarga.py
 ```
@@ -22,5 +23,6 @@ Las pruebas generan una página temporal con una contraseña aleatoria. El naveg
 | `acceso.py` | Corrección de contraseña, foco y mensaje accesible en cuatro tamaños |
 | `recarga.test.mjs` | Compatibilidad entre publicaciones y cambio de contraseña |
 | `acceso_pantallas.py` | Dos pasos, tres posiciones, siete tamaños y controles visibles |
+| `acceso_apariencia.py` | Fondos ilegibles, logotipo dañado y apariencia incompleta en el acceso |
 | `acceso_permisos.py` | Identidad, consentimiento y alcance de los controles por carpeta |
 | `acceso_recarga.py` | Conservación de la vista, vuelta al acceso al bloquear, caducar, perder permisos o cambiar de identidad |

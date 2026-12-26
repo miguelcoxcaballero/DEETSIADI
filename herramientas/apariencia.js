@@ -14,7 +14,8 @@ async function loginStore(value){
   const response=await cache.match(url);
   if(!response)return null;
   const assets=await response.formData();
-  return {...JSON.parse(assets.get('brand')),media:assets.get('media')};
+  const media=assets.get('media');
+  return {...JSON.parse(assets.get('brand')),media:media instanceof Blob&&media.size?media:null};
 }
 function drawBackground(host,file){
   host._dispose?.();
@@ -65,16 +66,23 @@ function drawBackground(host,file){
       };
     }
   }
-  media.src=url;
-  host.append(media);
-  if(video&&!reduced)media.play().catch(()=>{});
   host._dispose=()=>{
     clearTimeout(timer);
-    media.onload=media.onplaying=null;
+    media.onload=media.onplaying=media.onerror=null;
     if(video)media.pause();
     URL.revokeObjectURL(url);
     host._dispose=null;
   };
+  media.onerror=()=>{
+    if(media.parentNode!==host)return;
+    // Un archivo ilegible no debe reservar una columna vacía en el acceso.
+    host._dispose();
+    media.remove();
+    host.parentElement.classList.remove('illustrated','withCover');
+  };
+  host.append(media);
+  media.src=url;
+  if(video&&!reduced)media.play().catch(()=>{});
 }
 function showLogin(){
   const main=document.querySelector('main');
@@ -83,22 +91,30 @@ function showLogin(){
   main.prepend(host);
   loginStore().then(brand=>{
     if(!main.isConnected||!brand)return;
-    main.querySelector('h1').textContent=brand.name;
-    main.querySelector('h1').classList.toggle('longName',brand.name.length>11);
-    document.title=brand.name;
-    const sub=main.querySelector('form > p');
-    sub.textContent=brand.subtitle;
-    sub.hidden=!brand.subtitle;
-    if(brand.logo&&/^data:image\/(png|webp|jpeg);base64,/.test(brand.logo)){
+    if(typeof brand.name==='string'&&brand.name.trim()&&brand.name.length<=50){
+      const title=main.querySelector('h1');
+      title.textContent=brand.name;
+      title.classList.toggle('longName',brand.name.length>11);
+      document.title=brand.name;
+    }
+    if(typeof brand.subtitle==='string'&&brand.subtitle.length<=100){
+      const sub=main.querySelector('form > p');
+      sub.textContent=brand.subtitle;
+      sub.hidden=!brand.subtitle.trim();
+    }
+    if(typeof brand.logo==='string'&&/^data:image\/(png|webp|jpeg);base64,/.test(brand.logo)){
       const logo=new Image();
+      logo.onerror=()=>logo.remove();
       logo.alt='';logo.className='loginMark';logo.src=brand.logo;
       main.querySelector('form').prepend(logo);
     }
-    main.style.setProperty('--loginColor',brand.accent);
-    main.style.setProperty('--loginInk',brand.ink);
+    if(/^#[a-f0-9]{6}$/i.test(brand.accent)){
+      main.style.setProperty('--loginColor',brand.accent);
+      if(/^#[a-f0-9]{6}$/i.test(brand.ink))main.style.setProperty('--loginInk',brand.ink);
+    }
     if(brand.media){
       main.classList.add('withCover');
-      main.dataset.align=brand.align;
+      main.dataset.align=['left','center','right'].includes(brand.align)?brand.align:'right';
       drawBackground(host,brand.media);
     }
   }).catch(()=>{});
