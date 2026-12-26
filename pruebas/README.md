@@ -32,12 +32,14 @@ Las pruebas generan una página temporal con una contraseña aleatoria. El naveg
 | `a-la-vez.test.mjs` | Dos personas editando la misma publicación, también en el mismo instante |
 | `archivos-grandes.test.mjs` | Subida por partes con un corte de red a mitad |
 | `sesion-activa.test.mjs` | Revocación en una pestaña abierta, permisos de edición, interrupciones de red y cambio de cuenta |
+| `coordinacion-subgrupos.test.mjs` | Coordinación restringida a un subgrupo y entrega privada del área |
+| `reparto-reintentos.test.mjs` | Reanudar en tres puntos del reparto y respetar los avisos después de reabrir |
 
 ### Propuestas para revisión
 
-Las pruebas de Node usan Playwright con Chromium y un Drive en memoria. Las correcciones de recarga y de entregas ya están integradas en la revisión de Claude. Para probar una propuesta pendiente, parte de una copia de trabajo aparte con la fuente recuperada y comprueba en `EQUIPO.md` si ya se ha integrado. Las pruebas nuevas reproducen el fallo antes de aplicar la propuesta.
+Las pruebas de Node usan Playwright con Chromium y un Drive en memoria. Para probar una propuesta pendiente, parte de una copia de trabajo aparte con la fuente recuperada y comprueba en `EQUIPO.md` si ya se ha integrado. Las pruebas nuevas reproducen el fallo antes de aplicar la propuesta.
 
 ```sh
-node herramientas/parche.mjs aplicar sesion-y-permisos
-node --test --test-concurrency=1 pruebas/sesion-activa.test.mjs pruebas/personas.test.mjs pruebas/permisos.test.mjs
+node herramientas/parche.mjs aplicar avisos-reparto
+node --test --test-concurrency=1 pruebas/reparto-reintentos.test.mjs pruebas/coordinacion-subgrupos.test.mjs pruebas/permisos.test.mjs pruebas/tareas.test.mjs
 ```

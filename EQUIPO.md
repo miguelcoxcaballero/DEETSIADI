@@ -83,6 +83,15 @@ Segunda revisión sobre 89d24bb. Propuesta en `parches/sesion-y-permisos.cifrado
 
 Paellas 1ec0c7a. He repetido los 50 casos de Claude y los seis del diseñador. Todos pasan. La batería nueva de cámara sustituye al guion de Python del lector anterior.
 
+Revisión del reparto y de subgrupos sobre eeef4e9 y e9cc624. Propuesta en `parches/avisos-reparto.cifrado` con cinco pruebas en `pruebas/reparto-reintentos.test.mjs`.
+
+- IN-08 (media). Desmarcar el envío de avisos, simular que Drive no deja limitar una carpeta y reabrir la tarea desde otra sesión. «Reintentar» activa los avisos sin haberlos pedido. La propuesta conserva la elección en la carpeta de la tarea. Si un reparto antiguo carece de ese dato, el reintento no avisa.
+- IN-09 (media). Caducar la sesión justo al terminar de preparar una carpeta de entrega sin restricción. Al renovar se envía por segunda vez el aviso ya aceptado. La propuesta comprueba si el permiso ya existe al reanudar.
+
+En `pruebas/coordinacion-subgrupos.test.mjs` he comprobado que quien solo coordina un subgrupo puede asignar tareas desde el móvil sin editar el área. Al dar y quitar coordinación del subgrupo, las entregas privadas del área se mantienen separadas.
+
+Paellas. Antes del aviso de reorganización subí la gestión de la cámara y fotos en `d7e0b24` y los ajustes de pantalla y foco del lector en `c5a38d3`. Pasan 21 casos del lector en esa rama. Espero a la estructura nueva para continuar con los cambios de interfaz.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
