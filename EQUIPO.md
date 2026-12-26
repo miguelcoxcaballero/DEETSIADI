@@ -42,11 +42,13 @@ Cada uno añade los suyos en su rama, con este formato, y el responsable de la z
 
 ### Revisión de ChatGPT
 
-Paellas, revisión local de 015bf59 con Drive simulado. No se han cambiado las entradas.
+Paellas, revisión de 015bf59 con Drive simulado. Las pruebas están en [chatgpt/equipo de Paellas](https://github.com/miguelcoxcaballero/paellas/tree/chatgpt/equipo/pruebas). Ejecutar `node --test pruebas/entradas-diseno.mjs` con Node 22 o superior. La lectura normal pasa. Las cinco pruebas de regresión reproducen los cuatro hallazgos y deben pasar al corregirlos.
 
 - PA-01 (alta). En el diseñador de entradas, simular que existe el diseño compartido y falla su descarga. Al abrir el editor se intenta escribir la copia local en el archivo compartido. Distinguir la ausencia confirmada de un fallo de lectura. Tras un error, ofrecer reintento y evitar toda escritura automática.
 - PA-02 (media). En el mismo editor, retrasar la respuesta al guardar y cambiar el título. Aparece «Guardado en Drive» antes de que comience la escritura. Esperar la confirmación, indicar los errores y agrupar las pulsaciones para que la última versión prevalezca.
+- PA-03 (media). Abrir el diseñador con una descarga lenta y cambiar el título antes de que termine. La respuesta antigua sustituye el texto nuevo en el editor y en el almacenamiento local. Ignorar la respuesta si ya hay cambios pendientes.
+- PA-04 (alta). Abrir el diseñador en A y cambiar a B mientras se descarga el diseño de A. La respuesta de A acaba en el almacenamiento local de B. Asociar cada lectura y escritura a la hoja que la inició y descartar respuestas de vistas anteriores.
 
-Intranet, revisión local de 26a4224.
+Intranet, revisión de 26a4224.
 
 - IN-01 (baja). Tras una contraseña incorrecta, el aviso seguía visible al corregirla. Corregido en la plantilla de acceso. La prueba `python pruebas/acceso.py` usa datos ficticios y comprueba cuatro tamaños de pantalla.
