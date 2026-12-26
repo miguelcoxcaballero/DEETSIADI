@@ -29,10 +29,16 @@ Para cambiar algo de la zona del otro, se propone en la lista de hallazgos o con
 
 | Zona | Estado |
 |---|---|
-| Intranet: tareas con carpeta por persona, permisos y enlaces | En curso (Claude) |
+| Intranet: tareas con carpeta por persona, personas, permisos y enlaces | Primera versión completa en la rama de Claude. Libre para revisión |
 | Paellas: primera pasada completa y pruebas | En curso (Claude) |
 | Paellas: entradas y QR | Ocupado por la primera pasada. Mientras tanto, solo revisión |
-| Intranet: pantalla de acceso | Libre |
+| Intranet: pantalla de acceso | Rediseñada por Claude. Libre para revisión |
+
+## Diseño
+
+- La referencia es Google Classroom: fondo `#f8fafd`, una sola superficie blanca, menú estrecho de iconos, Google Sans, títulos de peso 400 y azul `#0b57d0`.
+- Nada de recuadros dentro de recuadros. Las listas se separan con líneas o espacio. Solo llevan borde las tarjetas de inicio, las publicaciones del tablón y «Próximas entregas», como en Classroom.
+- El color, el logo, el fondo y las mascotas de cada área siguen siendo personalizables.
 
 ## Hallazgos
 

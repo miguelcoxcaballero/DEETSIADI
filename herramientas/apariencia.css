@@ -5,7 +5,7 @@
 form h1{overflow-wrap:anywhere;text-wrap:balance}
 form:has(.loginMark) h1,form h1.longName{font-size:clamp(26px,4svh,44px)}
 form > p{overflow-wrap:anywhere}
-main form button[type=submit]{background:var(--loginColor,#125994);color:var(--loginInk,white)}
+main form button[type=submit]{background:var(--loginColor,#0b57d0);color:var(--loginInk,white)}
 main.withCover{display:grid;grid-template-columns:1fr;padding-block:64px}
 main.withCover section{justify-self:end;width:min(410px,100%)}
 main.withCover[data-align=left] section{justify-self:start}

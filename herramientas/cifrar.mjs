@@ -22,14 +22,23 @@ if (!existsSync('fuente/llave')) {
 }
 
 const archivos = {};
-for (const nombre of ['index.html', 'app.js', 'estilo.css', 'llave']) {
-  archivos[nombre] = readFileSync('fuente/' + nombre).toString('base64');
+// Los módulos opcionales se añaden a la aplicación en este orden.
+const modulos = ['clase.js'], estilos = ['estilo.css', 'clase.css'];
+for (const nombre of ['index.html', 'app.js', 'estilo.css', 'llave', 'clase.js', 'clase.css', 'instancia.json']) {
+  if (existsSync('fuente/' + nombre)) archivos[nombre] = readFileSync('fuente/' + nombre).toString('base64');
 }
-const tema=html=>html.replace('{{TEMA}}',()=>leer('herramientas/apariencia.js')).replace('{{TEMA_CSS}}',()=>leer('herramientas/apariencia.css'));
+const unir = nombres => nombres.filter(n => existsSync('fuente/' + n)).map(n => leer('fuente/' + n)).join('\n');
+// Solo el nombre visible de la organización sale del código cifrado.
+const instancia = existsSync('fuente/instancia.json') ? JSON.parse(leer('fuente/instancia.json')) : {};
+const seguro = texto => String(texto || '').replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
+const letra = readFileSync('herramientas/google-sans.woff2').toString('base64');
+const tema=html=>html.replace('{{TEMA}}',()=>leer('herramientas/apariencia.js')).replace('{{TEMA_CSS}}',()=>leer('herramientas/apariencia.css'))
+  .replaceAll('{{LETRA}}',()=>letra).replaceAll('{{ORGANIZACION}}',()=>seguro(instancia.organizacion||'Intranet')).replaceAll('{{SUBTITULO}}',()=>seguro(instancia.subtitulo));
 const plantilla = tema(leer('herramientas/acceso.html'));
 const pagina = tema(leer('fuente/index.html'))
-  .replace('{{ESTILO}}', () => leer('fuente/estilo.css'))
-  .replace('{{APP}}', () => leer('fuente/app.js').replace('{{LLAVE}}', leer('fuente/llave').trim()));
+  .replace('{{ESTILO}}', () => unir(estilos))
+  .replace('{{APP}}', () => leer('fuente/app.js').replace('/*{{MODULOS}}*/', () => unir(modulos))
+    .replace('{{INSTANCIA}}', () => JSON.stringify(instancia)).replace('{{LLAVE}}', leer('fuente/llave').trim()));
 // La pestaña conserva brevemente la clave derivada, nunca la contraseña.
 // Reutilizamos la sal de esta instalación solo si la clave sigue siendo válida.
 // Cada publicación usa un IV nuevo y el archivo de fuentes tiene su propia sal.
