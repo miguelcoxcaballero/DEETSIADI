@@ -210,6 +210,8 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - IN-36 (alta, parche `descargas-independientes` sobre `312788a`). Si se pierde la lectura durante una descarga y se recupera, volver a abrir el archivo reactivaba la copia anterior. Pedir otra desde el menú sin abrirlo tampoco funcionaba. Cada petición tiene su propio estado. Retirar el acceso cancela las que estaban en curso y volver a la carpeta conserva las autorizadas. Cinco casos en `descargas-permisos.test.mjs`, incluido un documento dentro del zip.
 
+- IN-37 (media, parche `zip-actualizado` después de `descargas-independientes`). Sustituir en Drive un zip abierto por otro del mismo tamaño dejaba los documentos anteriores en pantalla. El visor comprueba la revisión en la consulta de permisos, vuelve a la carpeta que se estaba leyendo y cancela las descargas de la copia anterior. Un cambio de permisos que mantiene la lectura no reinicia el documento. Ocho casos en `zip-version.test.mjs`, incluido retirar el acceso a mitad de la actualización.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
