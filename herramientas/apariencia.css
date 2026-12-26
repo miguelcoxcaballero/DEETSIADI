@@ -9,6 +9,8 @@ form > p{overflow-wrap:anywhere}
 main form button[type=submit]{background:var(--loginColor,#0b57d0);color:var(--loginInk,white)}
 main.lightAction form button[type=submit]:not(:focus-visible){outline:1px solid #747775;outline-offset:-1px}
 main{grid-template-columns:minmax(0,1fr)}
+/* El margen del 6% deja de crecer al llegar al ancho máximo del acceso. */
+@media(min-width:1450px){main{padding-inline:87px}}
 main section{min-width:0}
 main.withCover section{justify-self:end;width:min(410px,100%)}
 main.withCover[data-align=left] section{justify-self:start}

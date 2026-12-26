@@ -130,27 +130,26 @@ function loginColors(main,{accent,ink}){
 }
 function showLogin(){
   const main=document.querySelector('main');
-  const host=document.createElement('div');
+  const host=sharedLook?.host??document.createElement('div');
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const form=main.querySelector('form');
   const title=form.querySelector('h1'),sub=form.querySelector('p');
   const original={name:title.textContent,subtitle:sub.textContent};
-  let reading=sharedLook??loginStore().catch(()=>null);
-  sharedLook=null;
-  let media,drawn=false,closed=false;
+  let reading=sharedLook?.reading??loginStore().catch(()=>null);
+  let media,current,closed=false;
   const redraw=()=>drawBackground(host,media);
   host.id='loginBackground';
-  main.prepend(host);
+  if(host.parentNode!==main)main.prepend(host);
   motion.addEventListener('change',redraw);
-  function paint(brand){
-    if(closed||!main.isConnected)return;
-    if(drawn){
+  function paint(brand,keep=false){
+    if(closed||!main.isConnected||current===brand)return;
+    if(current){
       form.querySelector('.loginMark')?.remove();
       main.style.removeProperty('--loginColor');
       main.style.removeProperty('--loginInk');
       main.classList.remove('lightAction');
     }
-    drawn=true;
+    current=brand;
     const name=typeof brand.name==='string'&&brand.name.trim()&&brand.name.length<=50?brand.name:original.name;
     title.textContent=name;
     title.classList.toggle('longName',name.length>11);
@@ -165,14 +164,19 @@ function showLogin(){
     }
     loginColors(main,brand);
     media=brand.media;
-    main.classList.toggle('withCover',!!media);
-    if(media)main.dataset.align=['left','center','right'].includes(brand.align)?brand.align:'right';
+    const visible=!!media&&(!keep||!!host.firstChild);
+    main.classList.toggle('withCover',visible);
+    if(visible)main.dataset.align=['left','center','right'].includes(brand.align)?brand.align:'right';
     else delete main.dataset.align;
-    redraw();
+    if(keep)main.classList.toggle('illustrated',visible&&media.type==='image/svg+xml');
+    else redraw();
   }
+  // Al pasar a Google sigue el mismo dibujo, incluso si es un vídeo o una animación.
+  if(sharedLook?.brand)paint(sharedLook.brand,sharedLook.reduced===motion.matches);
+  sharedLook=null;
   // La portada incluida sigue disponible aunque el navegador no termine de leer el fondo.
   function fallback(){
-    if(!builtLook||drawn||closed)return;
+    if(!builtLook||current||closed)return;
     const {svg,...brand}=builtLook;
     paint({...brand,media:svg?new Blob([svg],{type:'image/svg+xml'}):null});
   }
@@ -182,13 +186,13 @@ function showLogin(){
     if(cached&&!cached.built)paint(cached);
     else fallback();
   }).catch(()=>{});
-  return ()=>{
+  return (transfer=false)=>{
     closed=true;
     clearTimeout(timer);
     motion.removeEventListener('change',redraw);
-    host._dispose?.();
-    const next=reading;
-    media=reading=null;
+    if(!transfer)host._dispose?.();
+    const next=transfer?{host,reading,brand:current,reduced:motion.matches}:null;
+    media=reading=current=null;
     return next;
   };
 }

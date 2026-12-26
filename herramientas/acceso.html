@@ -200,9 +200,8 @@ form:has(#aviso:not(:empty)) .campo{border-color:#b3261e;box-shadow:inset 0 0 0 
       const pagina = await crypto.subtle.decrypt({name:'AES-GCM',iv:datos.slice(16,28)},llave,datos.slice(28));
       clave.value = '';
       if(!session&&matchMedia('(prefers-reduced-motion: no-preference)').matches && document.body.animate) {
-        salida=document.querySelector('main').animate([{opacity:1},{opacity:0,transform:'translateY(-7px)'}],
+        salida=clave.closest('section').animate([{opacity:1},{opacity:0,transform:'translateY(-7px)'}],
           {duration:165,easing:'ease-in',fill:'forwards'});
-        await salida.finished.catch(()=>{});
       }
       const next=new DOMParser().parseFromString(new TextDecoder().decode(pagina),'text/html');
       const gateStyle=next.getElementById('gateStyle');
@@ -214,12 +213,21 @@ form:has(#aviso:not(:empty)) .campo{border-color:#b3261e;box-shadow:inset 0 0 0 
       script.type='module';
       script.textContent=source.textContent;
       source.remove();
-      const appearance=clearLogin?.();
+      if(salida)await salida.finished.catch(()=>{});
+      const appearance=clearLogin?.(true);
       document.removeEventListener('visibilitychange',alCambiar);
       window.removeEventListener('pagehide',ocultar);
       document.getElementById('passwordStyle').replaceWith(gateStyle,appStyle);
-      document.body.replaceChildren(...next.body.childNodes);
-      // Compartir la portada y su lectura en curso solo hasta el paso de Google.
+      // El vídeo se pausa si se queda fuera del documento durante la carga del módulo.
+      const panel=appearance?.host.parentNode,step=next.querySelector('main');
+      if(panel&&step){
+        const nodes=[...next.body.childNodes],at=nodes.indexOf(step);
+        for(const node of [...document.body.childNodes])if(node!==panel)node.remove();
+        panel.querySelector('section').replaceWith(...step.childNodes);
+        panel.before(...nodes.slice(0,at));
+        panel.after(...nodes.slice(at+1));
+      }else document.body.replaceChildren(...next.body.childNodes);
+      // Se conserva únicamente la ilustración, sin los controles del paso anterior.
       window.deleResume={key,session,portada:builtLook,appearance};
       document.body.append(script);
     } catch {
@@ -246,8 +254,9 @@ form:has(#aviso:not(:empty)) .campo{border-color:#b3261e;box-shadow:inset 0 0 0 
 </script>
 <script>
 const datosDelAcceso=()=>{
-  const datos = Uint8Array.from(atob('{{DATOS}}'), c => c.charCodeAt(0));
-  return datos;
+  const datosBase64 = '{{DATOS}}';
+  // La lectura directa es mucho más rápida; los navegadores antiguos usan la de siempre.
+  return Uint8Array.fromBase64?.(datosBase64) ?? Uint8Array.from(atob(datosBase64), c => c.charCodeAt(0));
 };
 </script>
 </body>

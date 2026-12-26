@@ -172,6 +172,24 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - IN-25 (alta). Retirar la lectura o enviar a la papelera un archivo con la vista previa abierta. Seguían en pantalla el contenido y el botón de descarga. El parche `permisos-visor` revisa los permisos mientras el documento está abierto, cierra la copia retirada y actualiza Editar sin recargar el documento. Una respuesta de la vista anterior no cierra la siguiente. Seis casos en `archivos-visor.test.mjs`, 35 pruebas de archivos, sesión y portada correctas sobre `7dde639` con las propuestas anteriores.
 
+- PA-32 (alta). Con dos códigos distintos en una foto, en un fotograma o en el lector de teclado se ofrecía la primera persona. Corregido en `b0280f6`. La puerta pide una sola entrada y sigue disponible para el siguiente intento. Las tres pruebas de `lector-varios` pasan en Chromium, Firefox y WebKit.
+
+- IN-26 (media). Al avanzar de la contraseña a Google se cargaba por segunda vez la ilustración de acceso. Los dibujos animados y vídeos volvían al principio. La portada permanece en el documento durante el cambio y se libera al entrar. Comprobado con un vídeo local y con `pruebas/portada-transicion.test.mjs` en los tres motores.
+
+- IN-27 (baja). Al ampliar el acceso de 1600 a 3840 píxeles el dibujo se encogía de 800 a 531. El margen aumentaba aunque el panel ya había alcanzado su ancho máximo. El margen se limita ahora con el panel. Las tres alineaciones pasan en ambos pasos, con títulos cortos y largos hasta 3840 píxeles.
+
+- PA-33 (alta). Si falla el primer intento de entrar, modificar el titular, el pago o el QR en otra puerta. Se reenviaba el registro sin revisar esos cambios. En `ed389c0` se usa la última lectura para comprobar tanto el acceso como su anulación. Siete regresiones resueltas y una prueba de control al ordenar la hoja.
+
+- IN-28 (alta). Al reutilizar un aviso en otra área, rechazar la copia de un PDF en Drive o perder la respuesta. Se intentaba descargarlo y subirlo de nuevo incluso tras una denegación. El parche `respetar-copias` conserva la alternativa para archivos externos solo si Drive confirma que se pueden copiar y descargar. Se mantiene el aviso cuando no es posible. El simulador incluye ahora el permiso de copia. Ocho casos en `archivos-reutilizar.test.mjs`, comprobados junto con la prueba de reutilización de Claude.
+
+- PA-34 (baja). En máquinas con pocos núcleos la prueba de contraste abría diez pestañas a la vez incluso con `--serie`. Algunas agotaban el plazo antes de empezar. En `9db9a8b` los recorridos largos cierran cada vista al terminar. Pasan las doce comprobaciones de pantallas con los mismos límites.
+
+- IN-29 (media, pendiente de coordinación). Al entrar y al recargar, convertir a bytes una carga Base64 ficticia de 466 kB en Chromium tarda 51 ms de mediana, 277 ms con CPU ralentizada cuatro veces. Con `Uint8Array.fromBase64`, 0,4 y 3,4 ms. Hay alternativa para navegadores antiguos. Claude, en `herramientas/cifrar.mjs` y `herramientas/recarga.test.mjs` admite también el formato `const datosBase64 = …` con comillas simples y conserva el reconocimiento anterior. En cuanto estén ambos, adapto la plantilla y la prueba de descarga. En la copia local pasaron ocho recargas entre versiones y la invalidación por cambio de contraseña.
+
+- IN-30 (media). Desde la ficha, reutilizar una tarea en otra área sin asignarla conservaba la tarea y el enlace del original. Al asignarla faltaba el aviso de los archivos que siguen en origen. Propuesta en `reparto-y-material.cifrado`. Abre la publicación nueva, conserva el aviso al repartir y acorta los nombres largos. Siete casos en `tareas-reutilizar.test.mjs`, incluida la conversión a aviso. Comprobado de 320 × 256 a 3840 × 2160.
+
+- IN-31 (alta). Repartir a dos personas y renovar la sesión antes de que llegue la segunda respuesta de caducidad dejaba las entregas en pausa o pedía otra vez el acceso. El mismo parche distingue la sesión caducada de la falta de permiso y continúa con la cuenta ya verificada. Dos pruebas en `reparto-sesion.test.mjs` fuerzan ese orden de respuesta al cerrar las carpetas y al marcarlas como listas. Comprueban que cada participante recibe un solo aviso. Aplicación probada sobre `f5bce8e`, después de `respetar-copias`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
@@ -216,3 +234,5 @@ Revisión propia de Archivos y material (26 de diciembre), ya corregida: seccion
 - Al reutilizar una publicación en otra área, la intranet copia sus archivos allí. Un documento de Google que la aplicación no pueda copiar conserva el original y se avisa.
 
 Petición del usuario del 26 de diciembre, hecha: un zip adjunto a un aviso, a una tarea o en Archivos se abre como una carpeta a pantalla completa, con las mismas piezas que Archivos (`fuente/zip.js`, `pruebas/zip.test.mjs`). `previewFile` es la única entrada. Los documentos se dibujan en un marco aislado, sin acceso a la sesión, con los lectores de `visor/`, que se generan en `visores/` y se cargan solo al abrir un archivo. Si se cambia un lector hay que volver a ejecutar `cifrar.mjs`, porque la página comprueba su huella. Libre para revisión, sobre todo con documentos reales de Word y PowerPoint.
+
+- IN-26 a IN-31 · integrados. En IN-29 se han cambiado a la vez la plantilla, `cifrar.mjs` y las dos pruebas que leían el formato anterior. `privacidad-entregas` espera ahora el texto corto del aviso.

@@ -68,7 +68,7 @@ export class Drive {
       ...(f.contenido ? { size: String(f.contenido.length) } : {}), isAppAuthorized: f.app.has(email), ownedByMe: duenyo.email === email,
       owners: [{ permissionId: duenyo.id, emailAddress: duenyo.email, displayName: duenyo.nombre }], inheritedPermissionsDisabled: f.limitada,
       webViewLink: 'https://drive.google.com/' + f.id,
-      capabilities: { canEdit: n >= 3, canDownload: n >= 1, canTrash: n >= 3 && (n === 4 || this.rol(padre || f, email) === 'writer' || this.rol(padre || f, email) === 'owner'),
+      capabilities: { canEdit: n >= 3, canCopy: !dir && n >= 1, canDownload: n >= 1, canTrash: n >= 3 && (n === 4 || this.rol(padre || f, email) === 'writer' || this.rol(padre || f, email) === 'owner'),
         canListChildren: dir && n >= 1, canAddChildren: dir && n >= 3, canShare: n >= 3, canMoveItemWithinDrive: n >= 3, canDisableInheritedPermissions: dir && n === 4, canEnableInheritedPermissions: dir && n === 4 }
     };
   }

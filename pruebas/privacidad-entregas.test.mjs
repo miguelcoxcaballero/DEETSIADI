@@ -45,7 +45,7 @@ test('si Drive no confirma la privacidad, la entrega espera hasta un reintento c
   const { drive, c, persona, otra, asignar, carpeta, carpetas, abrir } = await preparar(t);
   rechazarPrivacidad(drive);
   await asignar();
-  await aviso(c, 'carpeta');
+  await aviso(c, 'Drive no ha permitido limitar el acceso');
   const id = carpeta().id;
   assert.equal(carpeta().limitada, false);
   assert.notEqual(drive.rol(carpeta(), persona), 'writer', 'No conceder edición sobre una entrega aún visible');
@@ -67,7 +67,7 @@ test('un fallo parcial no duplica avisos ni permisos de las entregas ya protegid
   const { drive, c, persona, otra, asignar, carpetas } = await preparar(t);
   rechazarPrivacidad(drive);
   await asignar([persona, otra]);
-  await aviso(c, 'carpeta');
+  await aviso(c, 'Drive no ha permitido limitar el acceso');
   const snapshot = carpetas().map(f => f.id).sort();
   assert.equal(snapshot.length, 2);
   assert.equal(drive.correos.length, 1);

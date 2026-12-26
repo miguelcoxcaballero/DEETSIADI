@@ -22,10 +22,11 @@ OAUTH = """window.google={accounts:{oauth2:{
   initTokenClient(){ throw Error('Esta prueba no inicia sesión') },
   hasGrantedAllScopes(){ return true }
 }}}"""
-SIZES = [(320,568), (375,812), (568,320), (640,360), (667,375), (768,1024), (1024,600), (1366,768)]
+SIZES = [(320,568), (375,812), (568,320), (640,360), (667,375), (768,1024), (1024,600), (1366,768), (1600,900), (1920,1080), (2560,1440), (3840,2160)]
 
 
 def check_layout(page, align, stage, largo):
+    anchura_anterior = 0
     for w, h in SIZES:
         page.set_viewport_size(dict(width=w, height=h))
         details = (align, stage, w, h, largo)
@@ -44,7 +45,10 @@ def check_layout(page, align, stage, largo):
         assert min(pic['height'], pic['width']) >= 70, (details, pic)
         assert (pic['x'] + pic['width'] <= box['x'] + 1 or box['x'] + box['width'] <= pic['x'] + 1 or
                 pic['y'] + pic['height'] <= box['y'] + 1 or box['y'] + box['height'] <= pic['y'] + 1), details
-        if w == 1366:
+        if w >= 1366:
+            # Al llegar al ancho máximo del formulario el dibujo no debe empezar a encogerse.
+            assert pic['width'] + 1 >= anchura_anterior, (details, anchura_anterior, pic)
+            anchura_anterior = pic['width']
             if align == 'left':
                 assert box['x'] < pic['x']
             elif align == 'right':

@@ -54,7 +54,7 @@ if (iconos.size && sueltos.length) throw new Error('Faltan iconos: ' + sueltos.j
 // Cada publicación usa un IV nuevo y el archivo de fuentes tiene su propia sal.
 function salDeAcceso() {
   if (!existsSync('index.html')) return;
-  const anterior = leer('index.html').match(/const datos = Uint8Array\.from\(atob\('([A-Za-z0-9+/=]+)'\)/)?.[1];
+  const anterior = leer('index.html').match(/const (?:datosBase64 = |datos = Uint8Array\.from\(atob\()'([A-Za-z0-9+/=]+)'/)?.[1];
   if (!anterior) return;
   try {
     descifrar(anterior, clave);

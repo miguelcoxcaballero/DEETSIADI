@@ -40,7 +40,8 @@ for (const [caso, contenido] of [
     intacta();
     archivo.contenido = Buffer.from(JSON.stringify({ v: 1, auto: false, leaders: [], members: [{ email: persona }] }));
     d.tocar(archivo);
-    await p.click('#people [data-people=retry]');
+    // La comprobación periódica puede haber recuperado ya la lista y retirado el botón.
+    await p.evaluate(() => document.querySelector('#people [data-people=retry]')?.click());
     await p.waitForSelector('#people .person');
     assert.equal(await p.locator('#people [data-pick="' + persona + '"]').count(), 1);
     assert.equal(await p.locator('#people [data-pick="' + otra + '"]').count(), 0);

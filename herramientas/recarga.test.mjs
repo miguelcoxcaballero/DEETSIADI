@@ -18,7 +18,7 @@ test('La recarga sobrevive a una publicación y caduca al cambiar la contraseña
       cwd:root, env:{...process.env, DEETSIADI_CLAVE:clave}
     });
     const html = readFileSync(join(root, 'index.html'), 'utf8');
-    const data = html.match(/const datos = Uint8Array\.from\(atob\('([^']+)'/)[1];
+    const data = html.match(/const datosBase64 = '([^']+)'/)[1];
     assert.equal(descifrar(data, clave).toString(), texto);
     const bytes = Buffer.from(data, 'base64');
     return {salt:bytes.subarray(0,16), iv:bytes.subarray(16,28), data};

@@ -8,7 +8,7 @@ from entorno import instalacion
 
 with instalacion(simple=True) as (browser, build, password):
     html = build.read_bytes()
-    cut = html.index(b"const datos = Uint8Array.from(atob('") + 50
+    cut = html.index(b"const datosBase64 = '") + 35
     deliver = Event()
 
     class Local(BaseHTTPRequestHandler):
