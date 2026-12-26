@@ -129,12 +129,29 @@ form:has(#aviso:not(:empty)) .campo{border-color:#ac2437}
     ver.setAttribute('aria-label', mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña');
   };
   const storageKey='dele:recarga:1';
+  function currentHandoff(data){
+    const now=Date.now();
+    return Number.isFinite(data?.until)&&Number.isFinite(data.expires)&&data.until>now&&data.until<=data.expires&&
+      [data.token,data.id,data.key].every(value=>typeof value==='string'&&value.length>0);
+  }
+  function expireHandoff(until){
+    // Si Google tarda o falla, la copia de recarga también tiene que caducar.
+    setTimeout(()=>{
+      try{
+        const saved=JSON.parse(sessionStorage.getItem(storageKey));
+        if(saved?.until===until)forgetHandoff();
+      }catch{}
+    },Math.max(0,until-Date.now()));
+  }
   let previous;
   try{
     const raw=sessionStorage.getItem(storageKey);
     if(raw&&performance.getEntriesByType('navigation')[0]?.type==='reload'){
       const data=JSON.parse(raw);
-      if(data.until>Date.now()&&data.expires>Date.now()&&data.token&&data.id&&data.key)previous=data;
+      if(currentHandoff(data)){
+        previous=data;
+        expireHandoff(data.until);
+      }
     }
   }catch{}
   if(!previous){
@@ -163,6 +180,7 @@ form:has(#aviso:not(:empty)) .campo{border-color:#ac2437}
     aviso.textContent = '';
     try {
       await downloaded;
+      if(session&&!currentHandoff(session))throw Error('Recarga caducada.');
       const datos = datosDelAcceso();
       let key=session?.key;
       if(!key){

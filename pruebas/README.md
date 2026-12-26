@@ -27,4 +27,4 @@ Las pruebas generan una página temporal con una contraseña aleatoria. El naveg
 | `acceso_pantallas.py` | Dos pasos, tres posiciones, siete tamaños y controles visibles |
 | `acceso_apariencia.py` | Fondos ilegibles, logotipo dañado, apariencia incompleta y contraste con ocho colores de marca |
 | `acceso_permisos.py` | Identidad, consentimiento y alcance de los controles por carpeta |
-| `acceso_recarga.py` | Conservación de la vista, vuelta al acceso al bloquear, caducar, perder permisos o cambiar de identidad |
+| `acceso_recarga.py` | Actualización, doble recarga, fallo de Google, bloqueo, caducidad y cambios de cuenta, permisos o contraseña |
