@@ -2,7 +2,7 @@
 import { renderAsync } from 'docx-preview';
 import JSZip from 'jszip';
 import * as CFB from 'cfb';
-import { servir, crear, estilo, conZoom, asegurarEnlaces, enlaceSeguro } from './base.mjs';
+import { servir, crear, estilo, conZoom, sinSaltar, asegurarEnlaces, enlaceSeguro } from './base.mjs';
 
 const HOJA = '.folio{background:#fff;max-width:820px;margin:12px auto;padding:clamp(20px,6vw,72px);box-shadow:0 1px 3px #0003;overflow-wrap:anywhere}.folio p{margin:0 0 .6em;white-space:pre-wrap;min-height:1em}.folio table{border-collapse:collapse;max-width:100%;margin:.6em 0}.folio td{border:1px solid #c4c7c5;padding:4px 8px;vertical-align:top}.folio img{max-width:100%;height:auto}.folio h1,.folio h2,.folio h3{line-height:1.25;margin:1em 0 .4em}';
 const folio = raiz => { const f = crear('article', 'folio'); raiz.append(f); return f; };
@@ -22,7 +22,8 @@ async function docx(datos, raiz) {
   const envoltorio = main.querySelector('.docx-wrapper') || main;
   const natural = Math.max(...[...envoltorio.children].map(s => s.offsetWidth), 1);
   const ajustar = z => { envoltorio.style.zoom = Math.min(1, (innerWidth - 16) / natural) * z; };
-  conZoom(ajustar);
+  const quieto = sinSaltar([...envoltorio.children]);
+  conZoom(z => quieto(() => ajustar(z)));
   ajustar(1);
 }
 // OpenDocument

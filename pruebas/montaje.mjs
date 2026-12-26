@@ -81,7 +81,7 @@ function sembrar(d) {
   d.dar(ids.comu, 'coordina@example.com', 'writer');
   const internos = d.crear(jefa, 'Archivos internos', ids.raiz, { appProperties: { intranetData: 'v1' } });
   d.crear(jefa, 'subgrupos-2026-01-01T00-00-00.000Z-00000000.cifrado', internos, { mimeType: 'application/octet-stream', contenido: d.cifrar({ kind: 'groups', groups: grupos }) });
-  const dia = n => { const x = new Date(Date.now() + n * 864e5); return [x.getFullYear(), String(x.getMonth() + 1).padStart(2, '0'), String(x.getDate()).padStart(2, '0')].join('-'); };
+  const dia = n => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Madrid' }).format(new Date(Date.now() + n * 864e5));
   const post = (sec, type, title, f, text, done) => d.crear(jefa, title + '.txt', ids[sec], { mimeType: 'text/plain', appProperties: { deleItem: '1' },
     contenido: Buffer.from([type + ': ' + title, 'Creación: ' + dia(-2), ...(f ? ['Fecha: ' + f, 'Hora: '] : []), ...(type === 'Tarea' ? ['Estado: ' + (done ? 'Hecha' : 'Pendiente')] : []), 'Responsable: ', 'Enlace: ', '', text].join('\n')) });
   ids.tareaVieja = post('comuTareas', 'Tarea', 'Cartel de la jornada', dia(4), 'Versión para imprenta y para redes.');

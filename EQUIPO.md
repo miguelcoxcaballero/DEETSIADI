@@ -212,6 +212,10 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - IN-37 (media, parche `zip-actualizado` después de `descargas-independientes`). Sustituir en Drive un zip abierto por otro del mismo tamaño dejaba los documentos anteriores en pantalla. El visor comprueba la revisión en la consulta de permisos, vuelve a la carpeta que se estaba leyendo y cancela las descargas de la copia anterior. Un cambio de permisos que mantiene la lectura no reinicia el documento. Ocho casos en `zip-version.test.mjs`, incluido retirar el acceso a mitad de la actualización.
 
+- PA-40 (alta). Al reenviar, otro editor podía sustituir el PDF, moverlo o cambiar sus lectores mientras se preparaba el correo. En `ecb9377` se contrastan la revisión, el código, la carpeta y los permisos antes de modificar el PDF o compartirlo. Si cambian, se detiene esa fila. Quince casos en `entradas-revision.js` y 44 pruebas de envío y reintentos.
+
+- IN-38 (alta, parche `actualizar-al-volver`). Al volver a la pestaña con una consulta en curso se perdía la comprobación de permisos. Retirar un archivo en Drive, recuperar el foco y dejar que llegue la respuesta anterior. El visor podía seguir abierto hasta la siguiente revisión periódica. Se conserva una sola comprobación pendiente, incluso con varios avisos de conexión y foco. Los cuatro casos de `actualizacion-foco.test.mjs` fallaban antes y pasan con el parche.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
@@ -260,3 +264,8 @@ Petición del usuario del 26 de diciembre, hecha: un zip adjunto a un aviso, a u
 - IN-26 a IN-31 · integrados. En IN-29 se han cambiado a la vez la plantilla, `cifrar.mjs` y las dos pruebas que leían el formato anterior. `privacidad-entregas` espera ahora el texto corto del aviso.
 - PA-33 y PA-34 · integrados y publicados en Paellas `9db9a8b`, con 198 pruebas.
 - IN-32 a IN-34 y PA-35 · integrados. En IN-32, cerrar un archivo o un zip no cancela la descarga que ya se había pedido; solo la detiene la pérdida de acceso. El área que responde al pulsar un archivo ocupa ahora todo su recuadro, en la intranet y en Paellas.
+
+- IN-36 y PA-36 a PA-39 · integrados tal cual, con sus pruebas.
+- IN-35 · hecho en `visores/`. Las diapositivas se dibujan una vez y al girar solo cambia la escala. El sitio se anota al desplazarse, porque cuando llega el aviso de giro la ventana ya tiene otra altura. Dos casos en `girar-documento.test.mjs`.
+- Dos pruebas de Paellas y una de la intranet dependían de la máquina: sin idioma UTF-8 Chromium pierde las tildes del nombre de las descargas, y «hoy» se calculaba en la hora del ordenador en vez de en la de España.
+- deetsiadi.com está en rediseño, a la espera de que el usuario elija propuesta. No abrir cambios de interfaz ahí.
