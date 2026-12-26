@@ -136,6 +136,10 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 - PA-20 (alta). Registrar, anular y volver a registrar desde otra puerta. En `bde4baa` Deshacer solo actúa sobre el acceso que confirmó ese dispositivo.
 - PA-21 (media). Interrumpir la actualización del estado y anular el acceso desde otra puerta. En `bde4baa` el reintento conserva el último registro de la hoja.
 
+- PA-22 (alta). Si dos dispositivos buscan el mismo QR antes de que exista el PDF, ambos enviaban un correo. En Paellas `f244fd2` se comprueba qué copia llegó primero a Drive antes de compartir. Solo se retira la copia recién creada por ese dispositivo si conserva su versión, carpeta, propietario y permisos. Si el correo ya salió y la hoja sigue pendiente, se actualiza la hoja sin repetir el aviso. Pruebas en `entradas-simultaneas.js`.
+
+- IN-18 (alta). Entrar en Archivos del área principal, abrir un subgrupo y pulsar las opciones de Tareas. Se ofrecía eliminar o renombrar las tres carpetas del sistema. Con el parche `secciones-subgrupo` se protegen también por esta ruta. Las carpetas normales con esos nombres conservan sus acciones. Probado con tres niveles de acceso en móvil y escritorio sobre `6da22de` y `17ca9fc` en `pruebas/archivos-subgrupos.test.mjs`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
