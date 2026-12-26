@@ -4,6 +4,7 @@ Usa Node 22 o superior, Python 3 con Playwright y Chromium. Desde la raíz del r
 
 ```sh
 python -B pruebas/acceso.py
+python -B pruebas/acceso_descarga.py
 node --test herramientas/recarga.test.mjs
 ```
 
@@ -21,6 +22,7 @@ Las pruebas generan una página temporal con una contraseña aleatoria. El naveg
 | Archivo | Qué comprueba |
 | --- | --- |
 | `acceso.py` | Corrección de contraseña, foco y mensaje accesible en cuatro tamaños |
+| `acceso_descarga.py` | Envío durante una descarga parcial y doble pulsación en un servidor temporal en 127.0.0.1 |
 | `recarga.test.mjs` | Compatibilidad entre publicaciones y cambio de contraseña |
 | `acceso_pantallas.py` | Dos pasos, tres posiciones, siete tamaños y controles visibles |
 | `acceso_apariencia.py` | Fondos ilegibles, logotipo dañado, apariencia incompleta y contraste con ocho colores de marca |

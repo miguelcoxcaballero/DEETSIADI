@@ -103,7 +103,7 @@ form:has(#aviso:not(:empty)) .campo{border-color:#ac2437}
 <h1>Intranet</h1>
 <p>Delegación de Estudiantes</p>
 <label for="clave">Contraseña de la delegación</label>
-<div class="campo"><input type="password" id="clave" aria-describedby="aviso" autocomplete="current-password" required>
+<div class="campo"><input type="password" id="clave" aria-describedby="aviso" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
 <button type="button" id="ver" aria-label="Mostrar contraseña" aria-pressed="false">
 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><line x1="4" y1="4" x2="20" y2="20"/></svg>
 </button></div>
@@ -115,6 +115,8 @@ form:has(#aviso:not(:empty)) .campo{border-color:#ac2437}
 <script>
 (() => {
   {{TEMA}}
+  // El formulario ya es interactivo mientras llega el bloque de datos del final.
+  const downloaded=new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}));
   let clearLogin;
   const clave = document.querySelector('#clave');
   const ver = document.querySelector('#ver');
@@ -160,7 +162,8 @@ form:has(#aviso:not(:empty)) .campo{border-color:#ac2437}
     boton.setAttribute('aria-busy','true');
     aviso.textContent = '';
     try {
-      const datos = Uint8Array.from(atob('{{DATOS}}'), c => c.charCodeAt(0));
+      await downloaded;
+      const datos = datosDelAcceso();
       let key=session?.key;
       if(!key){
         const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(clave.value),'PBKDF2',false,['deriveBits']);
@@ -196,11 +199,14 @@ form:has(#aviso:not(:empty)) .campo{border-color:#ac2437}
       salida?.cancel();
       clave.readOnly=false;
       ver.disabled=false;
-      if(!session&&crypto.subtle)clave.setAttribute('aria-invalid','true');
+      const incomplete=typeof datosDelAcceso!=='function';
+      if(!incomplete&&!session&&crypto.subtle)clave.setAttribute('aria-invalid','true');
       forgetHandoff();
       delete document.documentElement.dataset.resuming;
       clearLogin??=showLogin();
-      aviso.textContent = session?'Vuelve a entrar para abrir la versión actual.':crypto.subtle ? 'Contraseña incorrecta o datos dañados.' : 'Usa un navegador actualizado y una conexión HTTPS.';
+      if(incomplete)aviso.textContent='Descarga incompleta. Recarga la página.';
+      else if(session)aviso.textContent='Vuelve a entrar para abrir la versión actual.';
+      else aviso.textContent=crypto.subtle?'Contraseña incorrecta o datos dañados.':'Usa un navegador actualizado y una conexión HTTPS.';
       boton.disabled = false;
       boton.firstChild.nodeValue = 'Continuar ';
       boton.removeAttribute('aria-busy');
@@ -210,6 +216,12 @@ form:has(#aviso:not(:empty)) .campo{border-color:#ac2437}
   }
   if(previous)unlock(previous);
 })();
+</script>
+<script>
+const datosDelAcceso=()=>{
+  const datos = Uint8Array.from(atob('{{DATOS}}'), c => c.charCodeAt(0));
+  return datos;
+};
 </script>
 </body>
 </html>

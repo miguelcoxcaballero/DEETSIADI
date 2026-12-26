@@ -16,12 +16,20 @@ GOOGLE = "https://accounts.google.com/gsi/client"
 
 
 @contextmanager
-def instalacion():
-    """Usa fuente/ ya recuperada, o descifra únicamente en el directorio temporal."""
+def instalacion(*, simple=False):
+    """Usa una segunda pantalla ficticia o recupera la aplicación en privado."""
     with TemporaryDirectory() as work, sync_playwright() as pw:
         path = Path(work)
         shutil.copytree(ROOT / 'herramientas', path / 'herramientas')
-        if (ROOT / 'fuente/app.js').is_file():
+        if simple:
+            source = path / 'fuente'
+            source.mkdir()
+            (source / 'index.html').write_text("""<style id="gateStyle"></style><style id="appStyle"></style>
+                <body><template id="inside"></template><p>Segunda pantalla</p>
+                <script type="module">delete window.deleResume</script></body>""")
+            for name in ['estilo.css', 'app.js']:
+                (source / name).touch()
+        elif (ROOT / 'fuente/app.js').is_file():
             (path / 'fuente').mkdir()
             for name in ['index.html', 'app.js', 'estilo.css', 'llave']:
                 shutil.copyfile(ROOT / 'fuente' / name, path / 'fuente' / name)
