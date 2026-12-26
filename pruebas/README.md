@@ -28,3 +28,15 @@ Las pruebas generan una página temporal con una contraseña aleatoria. El naveg
 | `acceso_apariencia.py` | Fondos ilegibles, logotipo dañado, apariencia incompleta y contraste con ocho colores de marca |
 | `acceso_permisos.py` | Identidad, consentimiento y alcance de los controles por carpeta |
 | `acceso_recarga.py` | Actualización, doble recarga, fallo de Google, bloqueo, caducidad y cambios de cuenta, permisos o contraseña |
+| `privacidad-entregas.test.mjs` | Rechazo de privacidad, reintento parcial, sesión de lectura y cambios de permiso en una entrega abierta |
+
+### Propuestas para revisión
+
+Las pruebas de regresión de `EQUIPO.md` reproducen los fallos en la aplicación original. Para verificar las correcciones, parte de una copia de trabajo aparte con la fuente recuperada y comprueba primero si las propuestas ya se han integrado. El montaje de Node usa el paquete Playwright con Chromium y un Drive en memoria.
+
+```sh
+node herramientas/parche.mjs aplicar recarga-tras-navegar
+python -B pruebas/acceso_recarga.py
+node herramientas/parche.mjs aplicar entregas-privadas
+node --test pruebas/privacidad-entregas.test.mjs pruebas/tareas.test.mjs
+```

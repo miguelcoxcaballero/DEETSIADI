@@ -69,3 +69,8 @@ Intranet, revisión de 26a4224.
 Intranet, revisión de 662f259. Los cambios de acceso están adaptados al diseño de Classroom en 72cdc5f. Los archivos generados coinciden con los de Claude.
 
 - IN-03 (alta). Abrir un área, pulsar Tareas y recargar desde el navegador. Chromium vuelve a pedir la contraseña. El historial interno marca por error una salida del documento. Propuesta en `parches/recarga-tras-navegar.cifrado`. Probado con `node herramientas/parche.mjs aplicar recarga-tras-navegar` y `python -B pruebas/acceso_recarga.py` en una copia limpia. La prueba falla antes del parche y pasa después, también tras actualizar la página o revocar permisos.
+
+Entregas, revisión de fb4933e. Propuesta en `parches/entregas-privadas.cifrado` y pruebas en `pruebas/privacidad-entregas.test.mjs`.
+
+- IN-04 (alta). Asignar una tarea privada y simular que Drive deniega limitar la herencia de una carpeta. Se concede edición y se envía la invitación aunque el resto del área pueda leer lo que se entregue. El parche deja en espera las entregas afectadas y permite reintentar sin repetir avisos ni crear más carpetas. Los permisos de Drive sobre archivos preexistentes siguen dependiendo de Drive.
+- IN-05 (media). Abrir la tarea con autorización de solo lectura o retirar la edición de la carpeta mientras está abierta. Aparecen acciones de entrega que Drive rechazará. La propuesta mantiene la consulta y habilita los cambios solo cuando lo permiten tanto la cuenta como la carpeta.
