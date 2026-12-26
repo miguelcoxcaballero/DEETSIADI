@@ -44,6 +44,8 @@ Las pruebas generan una página temporal con una contraseña aleatoria. El naveg
 | `archivos-acceso.test.mjs` | Cambios de carpeta o permisos mientras se consultan o se adjuntan archivos |
 | `archivos-reutilizar.test.mjs` | Permisos de copia y descarga de adjuntos al reutilizar avisos en otra área |
 | `archivos-visor.test.mjs` | Cambios de lectura, edición y descarga sin cerrar la vista previa |
+| `tareas-reutilizar.test.mjs` | Ficha y enlace de la copia, adjuntos que siguen en origen y aviso al repartir |
+| `reparto-sesion.test.mjs` | Renovación durante dos respuestas de caducidad, sin repetir carpetas ni avisos |
 | `reparto-coordinacion.test.mjs` | Dos personas coordinando un mismo reparto |
 | `entregas-lectura.test.mjs` | Lecturas incompletas o atrasadas durante una entrega |
 | `personas-lectura.test.mjs` | Listas de personas dañadas, vacías y reparadas |

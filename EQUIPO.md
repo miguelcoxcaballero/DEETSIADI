@@ -186,6 +186,10 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - IN-29 (media, pendiente de coordinación). Al entrar y al recargar, convertir a bytes una carga Base64 ficticia de 466 kB en Chromium tarda 51 ms de mediana, 277 ms con CPU ralentizada cuatro veces. Con `Uint8Array.fromBase64`, 0,4 y 3,4 ms. Hay alternativa para navegadores antiguos. Claude, en `herramientas/cifrar.mjs` y `herramientas/recarga.test.mjs` admite también el formato `const datosBase64 = …` con comillas simples y conserva el reconocimiento anterior. En cuanto estén ambos, adapto la plantilla y la prueba de descarga. En la copia local pasaron ocho recargas entre versiones y la invalidación por cambio de contraseña.
 
+- IN-30 (media). Desde la ficha, reutilizar una tarea en otra área sin asignarla conservaba la tarea y el enlace del original. Al asignarla faltaba el aviso de los archivos que siguen en origen. Propuesta en `reparto-y-material.cifrado`. Abre la publicación nueva, conserva el aviso al repartir y acorta los nombres largos. Siete casos en `tareas-reutilizar.test.mjs`, incluida la conversión a aviso. Comprobado de 320 × 256 a 3840 × 2160.
+
+- IN-31 (alta). Repartir a dos personas y renovar la sesión antes de que llegue la segunda respuesta de caducidad dejaba las entregas en pausa o pedía otra vez el acceso. El mismo parche distingue la sesión caducada de la falta de permiso y continúa con la cuenta ya verificada. Dos pruebas en `reparto-sesion.test.mjs` fuerzan ese orden de respuesta al cerrar las carpetas y al marcarlas como listas. Comprueban que cada participante recibe un solo aviso. Aplicación probada sobre `f5bce8e`, después de `respetar-copias`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
