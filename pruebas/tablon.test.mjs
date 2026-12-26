@@ -105,3 +105,17 @@ test('dos coordinadores preparando la misma tarea no la duplican para nadie', { 
   assert.equal(personales(m.drive, 'A la vez').carpetas.length, 2);
   sinErrores(j, c);
 });
+test('una tarea puede no tener fecha y va después de las que la tienen', { skip: !hayFuente }, async () => {
+  const c = await seguro(await m.entrar(C)), a = await seguro(await m.entrar(A));
+  await abrirArea(c, 'comu', 'Tareas');
+  await nuevaTarea(c, { titulo: 'Ideas para el curso', gente: [A], fecha: '' });
+  await aviso(c, 'Tarea asignada');
+  await abrirArea(a, 'comu', 'Tareas');
+  const fila = a.locator('.row-card:has-text("Ideas para el curso")');
+  await fila.waitFor();
+  assert.match(await fila.innerText(), /Sin fecha/);
+  assert.match(await a.locator('.row-card').last().innerText(), /Ideas para el curso/);
+  await a.click('#classHead [data-tab=Calendario]');
+  assert.equal(await a.locator('.grid:has-text("Ideas")').count(), 0);
+  sinErrores(c, a);
+});

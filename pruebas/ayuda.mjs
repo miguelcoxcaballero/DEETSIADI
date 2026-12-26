@@ -14,13 +14,13 @@ export async function abrirTarea(p, titulo) {
   if (await p.locator('#task').count()) return;
   await p.click('.unfolded .detailFoot [data-task]');
 }
-export async function nuevaTarea(p, { titulo, gente = [], texto = '', privada = true, avisar = true, tema = '' }) {
+export async function nuevaTarea(p, { titulo, gente = [], texto = '', privada = true, avisar = true, tema = '', fecha = '2099-01-15' }) {
   await crear(p);
   await p.click('#composer [data-new=Tarea]');
   await p.fill('[name=title]', titulo);
   await p.fill('[name=text]', texto);
   await p.fill('[name=topic]', tema);
-  await p.fill('[name=date]', '2099-01-15');
+  await p.fill('[name=date]', fecha);
   if (gente.length) {
     await p.click('#assignOpen');
     for (const e of gente) await p.check(`.pickList input[value="${e}"]`);
