@@ -125,6 +125,10 @@ Paellas con la estructura de `9297456`. La revisión está en `chatgpt/equipo` a
 - PA-14 (alta). Elegir un logo mientras se lee el diseño o después de que otra persona cambie otro logo borraba los demás. En `26b50d4` se actualiza solo la posición editada.
 - PA-15 (media). Si una lectura de apertura llegaba después de guardar, cambiaba de nuevo el título u ocultaba el botón Reintentar. En `26b50d4` se descarta la respuesta antigua y se conserva la opción de reintentar al volver al diseñador.
 
+- PA-16 (alta). Al enviar entradas con el teléfono en horizontal, la lista de destinatarios medía 2 px de alto. En `6e488de` se puede revisar junto al mensaje incluso con el teclado abierto. Pulsar Intro dos veces al abrir ya no confirma el envío.
+
+- IN-17 (media). Al mover una tarea a la papelera desde su ficha se quedaba el enlace de una tarea inexistente. Desde el editor de la lista seguía apareciendo la fila. El parche `papelera-tareas` sobre `353b665` vuelve a Tareas cuando Drive confirma el cambio. El rechazo conserva la ficha. Probado con Deshacer, el editor, la recarga, dos cuentas y la autorización por archivo en `pruebas/papelera-tareas.test.mjs`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
