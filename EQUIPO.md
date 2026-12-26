@@ -168,6 +168,8 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - PA-31 (media). Cambiar el rol con la ficha abierta. En la prueba con dos móviles tardaba de 50 a 62 segundos en retirar o devolver el botón. En `7b165e6`, diez cambios entre 9,9 y 10,7 segundos con Drive simulado. Solo se pide el permiso a Drive, en paralelo y sin lecturas extra de Sheets. Probados también los límites de cuota en `lector-permisos`.
 
+- IN-24 (alta). Retirar la lectura de una subcarpeta abierta o moverla fuera del área. Archivos y el selector de material seguían mostrando los documentos. El parche `acceso-archivos` retira la lista, conserva el borrador y permite volver o recuperar la carpeta si se restablece el permiso. Cinco casos en `archivos-acceso.test.mjs`. Sobre `7dde639` con las cinco propuestas, pasan las 22 pruebas de archivos y sesión.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
