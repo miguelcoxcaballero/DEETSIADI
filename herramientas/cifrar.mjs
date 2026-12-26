@@ -42,6 +42,11 @@ const pagina = tema(leer('fuente/index.html'))
   .replace('{{ESTILO}}', () => unir(estilos))
   .replace('{{APP}}', () => leer('fuente/app.js').replace('/*{{MODULOS}}*/', () => unir(modulos))
     .replace('{{INSTANCIA}}', () => JSON.stringify(instancia)).replace('{{LLAVE}}', leer('fuente/llave').trim()));
+// Un icono que no existe se nota aquí y no en la pantalla de nadie.
+const iconos = new Set([...(/const icons = \{([\s\S]*?)\n\};/.exec(pagina)?.[1] || '').matchAll(/^  (\w+):/gm)].map(m => m[1]));
+const pedidos = [...pagina.matchAll(/\bicon\('(\w+)'\)|data-(?:icon|glyph)="?(\w+)|\bempty\('[^']*',('?)([^',)]*)\3/g)];
+const sueltos = [...new Set(pedidos.map(m => m[1] || m[2] || (m[3] ? m[4] : '')).filter(n => n && !iconos.has(n)))];
+if (iconos.size && sueltos.length) throw new Error('Faltan iconos: ' + sueltos.join(', '));
 // La pestaña conserva brevemente la clave derivada, nunca la contraseña.
 // Reutilizamos la sal de esta instalación solo si la clave sigue siendo válida.
 // Cada publicación usa un IV nuevo y el archivo de fuentes tiene su propia sal.

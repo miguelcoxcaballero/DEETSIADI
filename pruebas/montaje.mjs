@@ -27,7 +27,7 @@ export async function montar({ instancia = {}, portada, preparar } = {}) {
   const llave = randomBytes(32);
   writeFileSync(join(dir, 'fuente/llave'), llave.toString('base64'));
   writeFileSync(join(dir, 'fuente/instancia.json'), JSON.stringify({ organizacion: 'Asociación Prueba', subtitulo: 'Espacio de trabajo', cliente: 'cliente-de-prueba',
-    carpeta: 'raizDePrueba0001', enlaces: [{ id: 'paellas', name: 'Paellas', url: 'https://paellas.net/', photo: '', folder: '' }], ...instancia }));
+    carpeta: 'raizDePrueba0001', enlaces: [{ id: 'ejemplo', name: 'Revista', url: 'https://example.com/', photo: '', folder: '' }], ...instancia }));
   execFileSync(process.execPath, ['herramientas/cifrar.mjs'], { cwd: dir, env: { ...process.env, DEETSIADI_CLAVE: 'prueba' } });
   const html = readFileSync(join(dir, 'index.html'));
   rmSync(dir, { recursive: true, force: true });

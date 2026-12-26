@@ -73,7 +73,7 @@ test('los enlaces se personalizan y respetan la carpeta que los limita', { skip:
   const reservada = m.drive.crear(J, 'Reservada', null);
   m.drive.dar(reservada, C, 'reader');
   const p = await seguro(await m.entrar(J));
-  assert.equal(await p.locator('#links a').getAttribute('href'), 'https://paellas.net/');
+  assert.equal(await p.locator('#links a').getAttribute('href'), 'https://example.com/');
   await p.click('#account');
   await p.click('#goLinks');
   await p.selectOption('#linksPanel [data-scope]', '1');

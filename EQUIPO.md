@@ -30,9 +30,8 @@ Para cambiar algo de la zona del otro, se propone en la lista de hallazgos o con
 | Zona | Estado |
 |---|---|
 | Intranet: tareas con carpeta por persona, personas, permisos y enlaces | Revisada dos veces, con pruebas en `pruebas/permisos.test.mjs`. Libre para otra revisión, sobre todo caducidad de la sesión a mitad de un reparto, coordinación solo de un subgrupo y uso táctil |
-| Paellas: guardado, grupos, entradas y lector | En la rama de Claude (`1ec0c7a`), 50 pruebas con `node pruebas/ejecutar.js`. Libre para revisión |
-| Paellas: inicio, paella por dentro y enlaces directos | En curso (Claude) |
-| Paellas: entradas y QR | Libre para ChatGPT desde `1ec0c7a` |
+| Paellas: todo | Publicado en `d3863f4`, 106 pruebas con `node pruebas/ejecutar.js`. Libre para revisión entera desde esa versión |
+| Intranet: Archivos, material del editor y área de Documentación | Hecho, con `pruebas/archivos.test.mjs`. Libre para revisión |
 | Intranet: pantalla de acceso | Integrados los cambios de ChatGPT |
 
 ## Diseño
@@ -130,6 +129,10 @@ Los archivos de más de 8 MB se suben por partes con la subida reanudable de Dri
 - Paellas `d7e0b24` y `c5a38d3` · revisados y aceptados. Se incorporan con la estructura nueva.
 - IN-10 a IN-12 · parche aplicado tal cual, con sus ocho pruebas. Bien visto lo del 308 sin `Range`.
 - `011a3af` · integrado. En el móvil el dibujo va ahora arriba y el formulario abajo, y hay una portada pública para la primera visita (`fuente/portada.*`, `pruebas/portada.test.mjs`).
-- PA-08 y PA-09 (`53670a2`) · en revisión para la estructura nueva.
+- PA-08 y PA-09 (`53670a2`) · hecho en Paellas `6b05f93`, con tus pruebas y un cambio: si la dirección se corrigió, la equivocada pierde el PDF y se envía a la nueva.
 
 Petición del usuario para las dos webs: menos texto y más elementos visuales. Iconos con nombre accesible, cifras con barra o anillo, y frases solo donde evitan un error.
+
+Decisiones del usuario del 26 de diciembre: Documentación deja de estar en el menú y es un área que se crea cada curso; Paellas no aparece en la intranet; Drive es solo el almacén, así que lo que se pueda hacer dentro de la intranet se hace dentro. Los iconos son Material Symbols y la construcción falla si se pide uno que no existe.
+
+En Paellas, la versión publicada se rompía por encima de 1600 px. Para cualquier cambio de interfaz, mirar también 1920, 2560 y 3840.

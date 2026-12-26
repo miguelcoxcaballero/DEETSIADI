@@ -55,7 +55,11 @@ Entregar marca la entrega. A diferencia de Classroom, no cambia la propiedad de 
 
 ## Uso
 
-- Dentro de cada área, **Archivos** permite navegar por sus carpetas, filtrar documentos y consultar vistas previas. En Drive se puede editar el original con los permisos de la cuenta. Las subidas desde la web crean archivos nuevos de hasta 25 MiB. Para archivos mayores, abre la carpeta en Drive.
+- Dentro de cada área, **Archivos** funciona como Google Drive: carpetas, cuadrícula o lista, orden, búsqueda, varias subidas a la vez (también arrastrando), documentos nuevos, cambiar nombre, descargar y eliminar. Google Drive queda como almacén.
+- **Documentación** es un área más: se crea cada curso con **Nueva área**. Si el curso ya tiene una carpeta con ese nombre, el área la aprovecha con todo su contenido.
+- Al crear o editar un área se elige un icono de serie o se sube uno propio.
+- En el editor de tareas y avisos, **Adjuntar** sube archivos desde el dispositivo, elige uno de la intranet o añade un enlace. Lo subido se guarda en la carpeta `Material` de la sección y se abre dentro de la intranet.
+- Las presentaciones tienen un botón **Presentar**. El enlace público por archivo se activa con `presentacion.enlaces` en `instancia.json`, cuando la web que las muestra admite `?p=`.
 - **Crear** añade tareas, avisos y eventos. El calendario muestra las entregas. Usa **Reutilizar** para preparar la tarea del año siguiente.
 - Con la pestaña visible, las novedades de los demás aparecen en unos segundos. Los formularios abiertos se conservan hasta que los cierres. Se vuelve a comprobar la versión del archivo antes de modificarlo.
 - Pulsa tu foto, arriba a la derecha, y **Bloquear la intranet** para borrar la sesión de la web. Tu sesión de Google en el navegador sigue abierta.
