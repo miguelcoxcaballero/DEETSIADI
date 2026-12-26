@@ -33,7 +33,7 @@ button[type=submit]{background:#0b57d0;color:white;border-radius:24px;margin-top
 button[type=submit]:hover{box-shadow:0 1px 2px #0000004d,0 1px 3px 1px #00000026}
 button:disabled{cursor:wait}
 #ver{color:#53677c}
-#ver[aria-pressed=true] path+path,#ver:not([aria-pressed=true]) path:first-child{display:none}
+#clave[type=text]+#ver path+path,#clave[type=password]+#ver path:first-child{display:none}
 #aviso{color:#b3261e;font-size:14px;margin:12px 0 0}
 
 @media(max-width:760px) and (orientation:portrait){
@@ -102,7 +102,7 @@ form:has(#aviso:not(:empty)) .campo{border-color:#b3261e;box-shadow:inset 0 0 0 
 <p>{{SUBTITULO}}</p>
 <label for="clave">Contraseña de acceso</label>
 <div class="campo"><input type="password" id="clave" aria-describedby="aviso" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
-<button type="button" id="ver" aria-label="Mostrar contraseña" aria-pressed="false">
+<button type="button" id="ver" aria-label="Mostrar contraseña" aria-controls="clave">
 <svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M600.5-379.5Q650-429 650-500t-49.5-120.5Q551-670 480-670t-120.5 49.5Q310-571 310-500t49.5 120.5Q409-330 480-330t120.5-49.5Zm-200-41Q368-453 368-500t32.5-79.5Q433-612 480-612t79.5 32.5Q592-547 592-500t-32.5 79.5Q527-388 480-388t-79.5-32.5ZM216-283Q98-366 40-500q58-134 176-217t264-83q146 0 264 83t176 217q-58 134-176 217t-264 83q-146 0-264-83Zm264-217Zm222.5 174.5Q804-391 857-500q-53-109-154.5-174.5T480-740q-121 0-222.5 65.5T102-500q54 109 155.5 174.5T480-260q121 0 222.5-65.5Z"/><path d="m629-419-44-44q26-71-27-118t-115-24l-44-44q17-11 38-16t43-5q71 0 120.5 49.5T650-500q0 22-5.5 43.5T629-419Zm129 129-40-40q49-36 85.5-80.5T857-500q-50-111-150-175.5T490-740q-42 0-86 8t-69 19l-46-47q35-16 89.5-28T485-800q143 0 261.5 81.5T920-500q-26 64-67 117t-95 93Zm58 226L648-229q-35 14-79 21.5t-89 7.5q-146 0-265-81.5T40-500q20-52 55.5-101.5T182-696L56-822l42-43 757 757-39 44ZM223-654q-37 27-71.5 71T102-500q51 111 153.5 175.5T488-260q33 0 65-4t48-12l-64-64q-11 5-27 7.5t-30 2.5q-70 0-120-49t-50-121q0-15 2.5-30t7.5-27l-97-97Zm305 142Zm-116 58Z"/></svg>
 </button></div>
 <button type="submit">Continuar <svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M686-450H160v-60h526L438-758l42-42 320 320-320 320-42-42 248-248Z"/></svg></button>
@@ -120,12 +120,19 @@ form:has(#aviso:not(:empty)) .campo{border-color:#b3261e;box-shadow:inset 0 0 0 
   const ver = document.querySelector('#ver');
   const boton = document.querySelector('[type=submit]');
   const aviso = document.querySelector('#aviso');
-  ver.onclick = () => {
-    const mostrar = clave.type === 'password';
+  function mostrarClave(mostrar) {
     clave.type = mostrar ? 'text' : 'password';
-    ver.setAttribute('aria-pressed', mostrar);
     ver.setAttribute('aria-label', mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña');
+  }
+  // Al tocar el ojo mientras se escribe, conservar la selección y el teclado.
+  ver.onmousedown = event => {
+    if(event.button===0&&document.activeElement===clave)event.preventDefault();
   };
+  ver.onclick = () => mostrarClave(clave.type === 'password');
+  const ocultar = () => { if(clave.type==='text')mostrarClave(false); };
+  const alCambiar = () => { if(document.hidden)ocultar(); };
+  document.addEventListener('visibilitychange',alCambiar);
+  window.addEventListener('pagehide',ocultar);
   const storageKey='dele:recarga:1';
   function currentHandoff(data){
     const now=Date.now();
@@ -169,6 +176,7 @@ form:has(#aviso:not(:empty)) .campo{border-color:#b3261e;box-shadow:inset 0 0 0 
     if(!boton.disabled)unlock();
   };
   async function unlock(session){
+    ocultar();
     clave.readOnly=true;
     ver.disabled=true;
     let salida;
@@ -207,6 +215,8 @@ form:has(#aviso:not(:empty)) .campo{border-color:#b3261e;box-shadow:inset 0 0 0 
       script.textContent=source.textContent;
       source.remove();
       clearLogin?.();
+      document.removeEventListener('visibilitychange',alCambiar);
+      window.removeEventListener('pagehide',ocultar);
       document.getElementById('passwordStyle').replaceWith(gateStyle,appStyle);
       document.body.replaceChildren(...next.body.childNodes);
       // Compartir la portada pública con el paso de Google sin depender de una escritura local.

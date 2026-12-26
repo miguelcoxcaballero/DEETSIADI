@@ -154,6 +154,8 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - IN-21 (alta). Con una lista de personas dañada, abrir Personas o elegir a quién asignar una tarea. Podían reaparecer los lectores que se habían excluido. El parche `lista-personas` conserva el archivo, detiene la edición y permite reintentar tras repararlo. Una lista manual vacía sigue siendo válida. Siete casos en `pruebas/personas-lectura.test.mjs`.
 
+- IN-22 (media). En el acceso, tocar el ojo mientras se escribe quitaba el foco del campo. Al fallar el envío o cambiar de pestaña, la contraseña quedaba visible. Corregido en la plantilla. Tres casos de ratón, táctil y teclado en `pruebas/acceso-visibilidad.test.mjs`, comprobados con Chromium, Firefox y WebKit.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
