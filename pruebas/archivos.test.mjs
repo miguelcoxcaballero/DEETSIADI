@@ -280,3 +280,31 @@ test('un alta de área cortada a medias se puede repetir y una sección repetida
   await p.waitForSelector('.notice:has-text("Sigue funcionando")');
   sinErrores(p);
 });
+
+test('al reutilizar un aviso en otra área, su material se copia allí', { skip: !hayFuente }, async t => {
+  const m = await montar({ preparar: d => { d.ajeno = d.crear(C, 'Cartel.pdf', d.ids.comu, { mimeType: 'application/pdf', contenido: Buffer.from('cartel') }); d.nativo = d.crear(C, 'Guion', d.ids.comu, { mimeType: 'application/vnd.google-apps.document' }); } });
+  t.after(() => m.cerrar());
+  const p = await seguro(await m.entrar(J));
+  await abrirArea(p, 'comu');
+  await p.click('.announce');
+  await p.fill('[name=title]', 'Material');
+  await p.setInputFiles('#materialInput', archivo('propio.pdf'));
+  for (const n of ['Cartel.pdf', 'Guion']) { await p.click('[data-add=intranet]'); await p.click(`#entries button:has-text("${n}")`); }
+  await p.click('#entry [type=submit]');
+  await p.waitForSelector('.notice:has-text("propio.pdf")');
+  await p.click('.notice:has-text("propio.pdf") [data-options]');
+  await p.click('#commands button:has-text("Reutilizar")');
+  await p.selectOption('[name=area]', 'depo');
+  await p.click('#entry [type=submit]');
+  await aviso(p, 'No se ha podido copiar «Guion»');
+  for (const n of ['propio.pdf', 'Cartel.pdf']) {
+    const copias = buscar(m, n);
+    assert.equal(copias.length, 2, n);
+    const carpeta = m.drive.archivos.get(copias[1].parents[0]);
+    assert.equal(carpeta.name, 'Material');
+    assert.equal(m.drive.archivos.get(m.drive.archivos.get(carpeta.parents[0]).parents[0]).id, m.drive.ids.depo);
+    assert.equal(copias[1].contenido.toString(), n === 'propio.pdf' ? 'propio.pdf' : 'cartel');
+  }
+  assert.equal(buscar(m, 'Guion').length, 1);
+  sinErrores(p);
+});

@@ -149,7 +149,13 @@ export class Drive {
         appProperties: Object.fromEntries(Object.entries(meta.appProperties || {}).filter(([, v]) => v !== null)), app: new Set([email]) });
       return this.vista(this.archivos.get(id), email);
     }
-    let m = /^\/files\/([^/]+)$/.exec(ruta);
+    let m = /^\/files\/([^/]+)\/copy$/.exec(ruta);
+    if (m && method === 'POST') {
+      const f = this.exigir(m[1], email, 1, scopes, true), { meta } = partes();
+      this.exigir(meta.parents[0], email, 3, scopes);
+      return this.vista(this.archivos.get(this.crear(email, meta.name || f.name, meta.parents[0], { mimeType: f.mimeType, contenido: f.contenido, app: new Set([email]) })), email);
+    }
+    m = /^\/files\/([^/]+)$/.exec(ruta);
     if (m) {
       const id = m[1];
       if (method === 'GET') {
