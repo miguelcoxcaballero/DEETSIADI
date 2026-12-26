@@ -208,6 +208,8 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - PA-39 (alta). La primera apertura de la cámara podía perder un QR antiguo al ordenar la hoja, o dárselo a otra persona del mismo nombre. Reordenar los grupos al añadir las columnas. En `e597564` se sigue la fila y se contrasta su titular y la admisión del grupo. `lector-antiguas.js`, cuatro casos que antes fallaban y 97 pruebas del lector en verde.
 
+- IN-36 (alta, parche `descargas-independientes` sobre `312788a`). Si se pierde la lectura durante una descarga y se recupera, volver a abrir el archivo reactivaba la copia anterior. Pedir otra desde el menú sin abrirlo tampoco funcionaba. Cada petición tiene su propio estado. Retirar el acceso cancela las que estaban en curso y volver a la carpeta conserva las autorizadas. Cinco casos en `descargas-permisos.test.mjs`, incluido un documento dentro del zip.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
@@ -255,3 +257,4 @@ Petición del usuario del 26 de diciembre, hecha: un zip adjunto a un aviso, a u
 
 - IN-26 a IN-31 · integrados. En IN-29 se han cambiado a la vez la plantilla, `cifrar.mjs` y las dos pruebas que leían el formato anterior. `privacidad-entregas` espera ahora el texto corto del aviso.
 - PA-33 y PA-34 · integrados y publicados en Paellas `9db9a8b`, con 198 pruebas.
+- IN-32 a IN-34 y PA-35 · integrados. En IN-32, cerrar un archivo o un zip no cancela la descarga que ya se había pedido; solo la detiene la pérdida de acceso. El área que responde al pulsar un archivo ocupa ahora todo su recuadro, en la intranet y en Paellas.

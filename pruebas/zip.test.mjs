@@ -244,3 +244,18 @@ test('si se retira el zip mientras se mira, la pantalla se cierra', { skip: !hay
   assert.equal(await p.locator('#zip *').count(), 0);
   sinErrores(p);
 });
+
+test('una descarga pedida sigue adelante aunque se cierre el zip', { skip: !hayFuente }, async t => {
+  const { p } = await conZip(t, empaquetar([{ n: 'relleno.bin', d: randomBytes(7e6), metodo: 0 }, { n: 'nota.txt', d: Buffer.from('hola') }]), {}, 'Grande.zip');
+  await p.waitForSelector('#zip .fileRow');
+  let soltar;
+  const espera = new Promise(r => { soltar = r; });
+  await p.route(/alt=media/, async r => { await espera; await r.fallback(); });
+  const baja = p.waitForEvent('download');
+  await p.click('#zip [aria-label="Descargar nota.txt"]');
+  await p.click('.zipBack');
+  await p.waitForSelector('#zip', { state: 'hidden' });
+  soltar();
+  assert.equal(readFileSync(await (await baja).path(), 'utf8'), 'hola');
+  sinErrores(p);
+});

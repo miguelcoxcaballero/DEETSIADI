@@ -308,3 +308,28 @@ test('al reutilizar un aviso en otra área, su material se copia allí', { skip:
   assert.equal(buscar(m, 'Guion').length, 1);
   sinErrores(p);
 });
+
+// El botón tiene que ocupar de verdad todo el recuadro: fuera de su caja, algunos navegadores pierden el toque.
+test('un archivo se abre pulsando en cualquier punto de su recuadro y los tres puntos van aparte', { skip: !hayFuente }, async t => {
+  const m = await montar({ preparar: d => {
+    d.crear(J, 'Una carpeta', d.ids.comu);
+    d.crear(J, 'Notas.txt', d.ids.comu, { mimeType: 'text/plain', contenido: Buffer.from('hola') });
+  } });
+  t.after(() => m.cerrar());
+  for (const medidas of [{}, { ancho: 390, alto: 844, movil: true }]) {
+    const p = await seguro(await m.entrar(C, medidas));
+    await abrirArea(p, 'comu', 'Archivos');
+    for (const vista of ['list', 'grid']) {
+      await p.click(`[data-look=${vista}]`);
+      for (const nombre of ['Una carpeta', 'Notas.txt'])
+        assert.equal(await p.locator('.fileRow', { hasText: nombre }).evaluate(r => { const b = r.getBoundingClientRect(); let fuera = 0; for (let i = 0; i < 12; i++) for (let j = 0; j < 9; j++) { const x = b.x + 5 + (b.width - 10) * i / 11, y = b.y + 5 + (b.height - 10) * j / 8, c = document.elementFromPoint(x, y)?.closest('button,a'), o = c && r.contains(c) && c.getBoundingClientRect(); if (!o || x < o.x || x > o.right || y < o.y || y > o.bottom) fuera++; } return fuera; }), 0, vista + ' ' + nombre);
+    }
+    const foto = await p.locator('.fileRow:has-text("Notas.txt") .thumb').boundingBox();
+    await p.mouse.click(foto.x + foto.width - 6, foto.y + foto.height - 6);
+    await p.waitForSelector('#media pre:text-is("hola")');
+    await p.click('#fileViewer .close');
+    await p.click('.fileRow:has-text("Notas.txt") .fileMore');
+    await p.waitForSelector('#popMenu:popover-open');
+    sinErrores(p);
+  }
+});
