@@ -9,6 +9,8 @@ const vinetas = { name: 'vinetas', setup(b) {
     const cambiar = (de, a, veces) => { if (s.split(de).length - 1 !== veces) throw Error('pptx-preview ha cambiado: revisar ' + de); s = s.replaceAll(de, a); };
     cambiar('c(t,["a:buChar","attrs","char"])&&(', 'c(t,["a:buNone"])&&(e.buChar="",e.buAutoNum=""),c(t,["a:buChar","attrs","char"])&&(', 2);
     cambiar('[e.buChar]||"■"', '[e.buChar]||(e.buChar==="§"||e.buChar.charCodeAt(0)>=0xf000?"▪":e.buChar)', 1);
+    // Los archivos exportados desde LibreOffice pueden no traer el estilo de texto general.
+    cambiar('e=this.pptx.defaultTextStyleSource;', 'e=this.pptx.defaultTextStyleSource||{};', 1);
     return { contents: s, loader: 'js' };
   });
 } };

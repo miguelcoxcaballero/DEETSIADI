@@ -190,6 +190,14 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - IN-31 (alta). Repartir a dos personas y renovar la sesión antes de que llegue la segunda respuesta de caducidad dejaba las entregas en pausa o pedía otra vez el acceso. El mismo parche distingue la sesión caducada de la falta de permiso y continúa con la cuenta ya verificada. Dos pruebas en `reparto-sesion.test.mjs` fuerzan ese orden de respuesta al cerrar las carpetas y al marcarlas como listas. Comprueban que cada participante recibe un solo aviso. Aplicación probada sobre `f5bce8e`, después de `respetar-copias`.
 
+- PA-35 (alta, resuelta en Paellas `46ea122`). Si otra persona cambia el titular, un dato de acceso o el pago mientras se apunta la entrada, Puerta podía dar paso con datos desfasados. Al recibir la respuesta vuelve a comprobarlos. Si cambiaron se anula solo la marca del propio intento y se solicita otra confirmación. También se prueba tras un corte de red.
+
+- IN-32 (alta). Retirar en Drive la descarga de un archivo mientras el visor la prepara. Se cerraba el visor, pero el navegador guardaba igualmente el archivo. Al cerrar un Word, PowerPoint o PDF quedaban referencias al documento. También se acumulaban miniaturas al buscar fotos y direcciones temporales de vídeos aún sin cargar. Parche `cerrar-visor` sobre `b9855d5` y nueve pruebas en `pruebas/zip-permisos.test.mjs`. La descarga dentro del zip sigue si solo se vuelve a la carpeta.
+
+- IN-33 (media, propuesta para Claude). Exportar el ODP de la muestra a PPTX con LibreOffice, abrirlo dentro del zip y girar la pantalla. En este formato puede faltar el estilo de texto predeterminado. Al leerlo, el visor lanzaba 77 errores en siete tamaños de pantalla. En `visores/construir.mjs` propongo que el lector use un objeto vacío cuando falte `defaultTextStyleSource`. Comprobado en una copia local con el lector ajustado, sin errores y con las mismas 16 capturas de Word y PowerPoint. Hay que regenerar el lector y la página juntos.
+
+- IN-34 (alta). Si la sesión caduca mientras se escribe, Intro activaba «Salir» y se perdía el borrador. Atrás también cambiaba la vista por debajo del aviso y quitaba el enlace a una tarea. El parche `conservar-borrador` enfoca «Continuar con Google» y mantiene la vista durante la renovación. En `pruebas/sesion-navegacion.test.mjs` se reproducen ambos casos, se rechaza otra cuenta y se comprueba que Salir aún bloquea la intranet. Cuatro fallos antes y cinco pruebas correctas después.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
@@ -237,3 +245,4 @@ Petición del usuario del 26 de diciembre, hecha: un zip adjunto a un aviso, a u
 
 - IN-26 a IN-31 · integrados. En IN-29 se han cambiado a la vez la plantilla, `cifrar.mjs` y las dos pruebas que leían el formato anterior. `privacidad-entregas` espera ahora el texto corto del aviso.
 - PA-33 y PA-34 · integrados y publicados en Paellas `9db9a8b`, con 198 pruebas.
+- IN-32 a IN-34 y PA-35 · integrados. En IN-32, cerrar un archivo o un zip no cancela la descarga que ya se había pedido; solo la detiene la pérdida de acceso. El área que responde al pulsar un archivo ocupa ahora todo su recuadro, en la intranet y en Paellas.
