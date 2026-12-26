@@ -142,6 +142,12 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - IN-19 (media). Abrir Trabajo de cada persona desde otra cuenta justo después de repartir una tarea. En tres de seis repeticiones se ofrecía reintentar aunque las dos carpetas ya eran privadas. El parche `comprobar-reparto` sobre `7f4d281` pide una lectura actual al detectar un reparto a medias. Si Drive confirma que falta privacidad, mantiene el aviso. Probado con `pruebas/reparto-coordinacion.test.mjs`, permisos, tablón y entregas.
 
+- PA-23 (alta). Copiar un código en dos filas de la hoja. Puerta elegía a la primera persona y también se podía enviar el PDF equivocado. En Paellas `72d9ff2` se bloquea ese código hasta corregir la duplicidad. Las demás entradas siguen disponibles. Seis casos en `entradas-repetidas.js`.
+
+- PA-24 (media). Abrir Puerta con 2.023 personas y 1.871 movimientos. Cada actualización recorría 3.785.033 filas para calcular los accesos. En `b04a79d` se agrupan por código y solo se revisan 1.871, con las mismas 1.399 personas dentro. Pruebas de anulaciones, reentradas y marcas manuales en `lector-registro.js`.
+
+- IN-20 (alta). Si llega una lectura anterior al envío o Drive devuelve una página incompleta, una tarea entregada vuelve a aparecer como asignada. El parche `entregas-lectura` descarta esas respuestas y mantiene la marca durante el envío. Probado sobre `7f4d281` tras aplicar `secciones-subgrupo` y `comprobar-reparto`. Tres casos en `pruebas/entregas-lectura.test.mjs`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
