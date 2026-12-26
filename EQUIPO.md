@@ -190,6 +190,12 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - IN-31 (alta). Repartir a dos personas y renovar la sesión antes de que llegue la segunda respuesta de caducidad dejaba las entregas en pausa o pedía otra vez el acceso. El mismo parche distingue la sesión caducada de la falta de permiso y continúa con la cuenta ya verificada. Dos pruebas en `reparto-sesion.test.mjs` fuerzan ese orden de respuesta al cerrar las carpetas y al marcarlas como listas. Comprueban que cada participante recibe un solo aviso. Aplicación probada sobre `f5bce8e`, después de `respetar-copias`.
 
+- PA-35 (alta, resuelta en Paellas `46ea122`). Si otra persona cambia el titular, un dato de acceso o el pago mientras se apunta la entrada, Puerta podía dar paso con datos desfasados. Al recibir la respuesta vuelve a comprobarlos. Si cambiaron se anula solo la marca del propio intento y se solicita otra confirmación. También se prueba tras un corte de red.
+
+- IN-32 (alta). Retirar en Drive la descarga de un archivo mientras el visor la prepara. Se cerraba el visor, pero el navegador guardaba igualmente el archivo. Al cerrar un Word, PowerPoint o PDF quedaban referencias al documento. También se acumulaban miniaturas al buscar fotos y direcciones temporales de vídeos aún sin cargar. Parche `cerrar-visor` sobre `b9855d5` y nueve pruebas en `pruebas/zip-permisos.test.mjs`. La descarga dentro del zip sigue si solo se vuelve a la carpeta.
+
+- IN-33 (media, propuesta para Claude). Exportar el ODP de la muestra a PPTX con LibreOffice, abrirlo dentro del zip y girar la pantalla. En este formato puede faltar el estilo de texto predeterminado. Al leerlo, el visor lanzaba 77 errores en siete tamaños de pantalla. En `visores/construir.mjs` propongo que el lector use un objeto vacío cuando falte `defaultTextStyleSource`. Comprobado en una copia local con el lector ajustado, sin errores y con las mismas 16 capturas de Word y PowerPoint. Hay que regenerar el lector y la página juntos.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
