@@ -90,7 +90,7 @@ test('una sesión con permiso de solo lectura puede consultar su entrega sin mod
   await aviso(c, 'Tarea asignada');
   const p = await abrir({ scopes: ['https://www.googleapis.com/auth/drive.readonly'] });
   await sinEdicion(p);
-  assert.equal(await p.locator('#task .panel a[href]').count(), 1);
+  assert.match(await p.locator('#task .panel').innerText(), /Tu trabajo[\s\S]*Tu carpeta es de solo lectura/);
   sinErrores(c, p);
 });
 
@@ -104,7 +104,7 @@ test('retirar la edición de una carpeta actualiza los controles de la entrega a
   drive.tocar(carpeta());
   await p.waitForSelector('#task .panel [data-attach]', { state: 'hidden' });
   await sinEdicion(p);
-  assert.equal(await p.locator('#task .panel a[href]').count(), 1);
+  assert.match(await p.locator('#task .panel').innerText(), /Tu trabajo[\s\S]*Tu carpeta es de solo lectura/);
   drive.dar(carpeta().id, persona, 'writer');
   drive.tocar(carpeta());
   await p.waitForSelector('#task .panel [data-attach]');

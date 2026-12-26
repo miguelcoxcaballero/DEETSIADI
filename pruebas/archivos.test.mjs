@@ -172,3 +172,20 @@ test('si una subida falla, no se publica a medias ni se repite lo ya subido', { 
   assert.equal(buscar(m, 'mala.pdf').length, 1);
   assert.equal(p.estado.errores.filter(e => !/403|Failed/.test(e)).length, 0);
 });
+
+test('un documento de Drive enlazado se abre dentro de la intranet', { skip: !hayFuente }, async t => {
+  let doc;
+  const m = await montar({ preparar: d => { doc = d.crear(J, 'Presupuesto.pdf', d.ids.comu, { mimeType: 'application/pdf', contenido: Buffer.from('%PDF-1.4') }); } });
+  t.after(() => m.cerrar());
+  const p = await seguro(await m.entrar(J));
+  await abrirArea(p, 'comu');
+  await p.click('.announce');
+  await p.fill('[name=title]', 'Presupuesto');
+  await p.click('[data-add=link]');
+  await p.fill('[name=link]', 'https://drive.google.com/file/d/' + doc + '/view?usp=sharing');
+  await p.click('#entry [type=submit]');
+  await p.click('.notice:has-text("Presupuesto") [data-material]');
+  await p.waitForSelector('dialog[open] h2:has-text("Presupuesto.pdf")');
+  assert.equal(p.context().pages().length, 1);
+  sinErrores(p);
+});
