@@ -1,15 +1,14 @@
 // Solo se guarda aquí la apariencia del acceso. Nunca datos de sesión, grupos ni archivos del tablón.
 const loginCache='deetsiadi-acceso-v1';
 // Diseño que acompaña a la página, para quien abre el acceso por primera vez en un dispositivo.
-const builtLook=/*{{PORTADA}}*/null;
+const builtLook=/*{{PORTADA}}*/null ?? window.deleResume?.portada;
 async function firstLook(){
   const cached=await loginStore().catch(()=>null);
-  if(!builtLook||cached&&!(cached.built&&cached.id!==builtLook.id))return cached;
+  // Solo la personalización guardada por el equipo prevalece sobre la portada actual.
+  if(cached&&!cached.built)return cached;
+  if(!builtLook)return null;
   const {svg,type,...brand}=builtLook;
-  const look={...brand,built:true,media:svg?new Blob([svg],{type:'image/svg+xml'}):null};
-  // La pantalla de Google, que llega después, lo toma de aquí.
-  await loginStore(look).catch(()=>{});
-  return look;
+  return {...brand,media:svg?new Blob([svg],{type:'image/svg+xml'}):null};
 }
 async function loginStore(value){
   const cache=await caches.open(loginCache);

@@ -105,6 +105,13 @@ Paellas, envío de entradas. En `53670a2` he cambiado solo la lógica de los per
 
 Acceso de la intranet. Los fondos SVG animados respetan la preferencia de reducir movimiento tanto al entrar como al cambiarla con la página abierta. Los estáticos siguen siendo vectores.
 
+Acceso sobre 353b665. En `pruebas/portada-almacenamiento.test.mjs`, tres casos fallaban y ahora pasan los cuatro.
+
+- IN-13 (media). Bloquear el almacenamiento del navegador. La portada pública desaparecía al pasar a Google. Si la escritura se quedaba pendiente, tampoco salía con la contraseña. Ambos pasos comparten ahora la portada en memoria, sin esperar una escritura local.
+- IN-14 (baja). Cambiar el título conservando el identificador de la ilustración. Se seguía viendo el nombre anterior. La portada incluida en la página sustituye a la copia pública antigua y se respeta la personalización del equipo.
+
+Paellas `a2db811`. La descarga de 23 entradas pasa de 19,86 MB a 215 KB. Coinciden las 45 imágenes de control antes y después de comprimir. Con Poppler, `PAELLAS_PROBAR_IMPRESION=1 node pruebas/ejecutar.js entradas-pdf` comprueba cada QR en la página completa a 320 píxeles de ancho.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
