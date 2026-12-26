@@ -40,4 +40,13 @@ Cada uno añade los suyos en su rama, con este formato, y el responsable de la z
 
 `ID · gravedad (alta, media, baja) · dónde · qué pasa · cómo se reproduce · propuesta`
 
-- (vacío)
+### Revisión de ChatGPT
+
+Paellas, revisión local de 015bf59 con Drive simulado. No se han cambiado las entradas.
+
+- PA-01 (alta). En el diseñador de entradas, simular que existe el diseño compartido y falla su descarga. Al abrir el editor se intenta escribir la copia local en el archivo compartido. Distinguir la ausencia confirmada de un fallo de lectura. Tras un error, ofrecer reintento y evitar toda escritura automática.
+- PA-02 (media). En el mismo editor, retrasar la respuesta al guardar y cambiar el título. Aparece «Guardado en Drive» antes de que comience la escritura. Esperar la confirmación, indicar los errores y agrupar las pulsaciones para que la última versión prevalezca.
+
+Intranet, revisión local de 26a4224.
+
+- IN-01 (baja). Tras una contraseña incorrecta, el aviso seguía visible al corregirla. Corregido en la plantilla de acceso. La prueba `python pruebas/acceso.py` usa datos ficticios y comprueba cuatro tamaños de pantalla.
