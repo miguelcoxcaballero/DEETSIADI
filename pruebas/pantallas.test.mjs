@@ -98,3 +98,43 @@ test('un enlace directo a algo que no existe lo explica y deja seguir', { skip: 
   await abrirArea(p, 'depo');
   sinErrores(p);
 });
+// Muchas áreas, nombres al límite y muchas tareas: nada se corta ni se estrecha hasta ser ilegible.
+test('con muchas áreas y textos largos todo se lee', { skip: !hayFuente }, async () => {
+  const largo = 'Coordinación de Relaciones Institucionales';
+  const preparar = d => {
+    const { ids } = d, curso = ids.curso, areas = [['comu', 'Comunicación'], ['depo', 'Deportes'], ['acti', 'Actividades'], ['acad', 'Académicas']].map(([id, name]) => ({ id, name, folder: ids[id] }));
+    [largo, 'Infraestructuras', 'Igualdad y Diversidad', 'Euskera', 'Sostenibilidad y Cooperación', 'Tesorería', 'Secretaría', 'Viajes'].forEach((name, i) => {
+      const folder = d.crear(J, name, curso, { appProperties: { areaId: 'x' + i } });
+      for (const s of ['Publicaciones', 'Tareas', 'Calendario']) ids['x' + i + s] = d.crear(J, s, folder);
+      areas.push({ id: 'x' + i, name, folder });
+    });
+    [...d.archivos.values()].find(f => f.name.startsWith('subgrupos-')).contenido =
+      d.cifrar({ kind: 'groups', groups: areas.map(a => ({ id: a.id, name: a.name, color: '#c8e6c9', photo: '', hidden: false, directories: { [curso]: a.folder } })) });
+    const x = new Date(), hoy = [x.getFullYear(), String(x.getMonth() + 1).padStart(2, '0'), String(x.getDate()).padStart(2, '0')].join('-');
+    for (let i = 0; i < 40; i++) d.crear(J, 't' + i + '.txt', ids[(i % 2 ? 'comu' : 'x0') + 'Tareas'], { mimeType: 'text/plain', appProperties: { deleItem: '1' },
+      contenido: Buffer.from(['Tarea: Redactar el informe completo de actividades del primer cuatrimestre ' + i, 'Creación: ' + hoy, 'Fecha: ' + hoy, 'Hora: 18:30', 'Estado: Pendiente', 'Responsable: ', 'Enlace: ', '', 'Texto.'].join('\n')) });
+  };
+  const n = await montar({ preparar });
+  try {
+    await Promise.all([[1280, 800, false], [820, 1180, true], [360, 640, true]].map(async ([ancho, alto, movil]) => {
+      const p = await seguro(await n.entrar(J, { ancho, alto, movil }));
+      await p.waitForFunction(() => document.querySelectorAll('.areaCard').length === 12);
+      await cabe(p, 'inicio ' + ancho);
+      for (const vista of ['Tareas', 'Calendario']) {
+        const boton = p.locator(`[data-view="${vista}"]:visible`).first();
+        if (!await boton.count()) await p.click('#menu');
+        await boton.click();
+        await p.waitForSelector('.row-card .line');
+        await p.waitForTimeout(250);
+        await cabe(p, vista + ' ' + ancho);
+        const anchos = await p.$$eval('.row-card .line', e => e.map(x => x.getBoundingClientRect().width));
+        assert.ok(Math.min(...anchos) >= 150, `${vista} ${ancho}: títulos de ${Math.min(...anchos)} px`);
+        assert.deepEqual(await p.$$eval('.row-card .open', e => e.filter(x => {
+          const l = x.querySelector('.line').getBoundingClientRect(), g = x.querySelector('.glyph').getBoundingClientRect();
+          return [...x.querySelectorAll('.when,.where')].some(y => y.getBoundingClientRect().left < Math.min(l.left, g.right) - 1);
+        }).length), 0, `${vista} ${ancho}: datos descolocados`);
+      }
+      sinErrores(p);
+    }));
+  } finally { await n.cerrar(); }
+});
