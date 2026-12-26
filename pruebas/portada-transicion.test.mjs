@@ -29,8 +29,9 @@ async function iniciar(t, modo) {
       quitar(url);
     };
   });
-  const abrir = async () => {
+  const abrir = async (titulo = portada.datos.name) => {
     await p.goto(m.web);
+    await p.waitForFunction(texto => document.querySelector('form h1')?.textContent === texto, titulo);
     await esperarImagen(p);
     await p.evaluate(() => {
       window.imagenInicial = document.querySelector('#loginBackground img');
@@ -73,20 +74,22 @@ test('la portada personalizada sigue atendiendo a la reducción de movimiento tr
   const { p, abrir, errores } = await iniciar(t, 'no-preference');
   await p.addInitScript(texto => {
     Cache.prototype.match = async () => {
+      // La caché responde después de la imagen pública. Es un cambio de portada legítimo.
+      while (!document.querySelector('#loginBackground img')?.naturalWidth) await new Promise(requestAnimationFrame);
       const datos = new FormData();
       datos.append('brand', JSON.stringify({ name: 'Otra portada', align: 'left' }));
       datos.append('media', new Blob([texto], { type: 'image/svg+xml' }), 'fondo.svg');
       return new Response(datos);
     };
   }, svg);
-  await abrir();
-  assert.equal(await p.textContent('form h1'), 'Otra portada');
+  await abrir('Otra portada');
+  assert.deepEqual(await p.evaluate(() => portadas), { creadas: 2, retiradas: 1 });
   assert.equal(await p.getAttribute('main', 'data-align'), 'left');
   assert.equal(await p.evaluate(() => imagenInicial === document.querySelector('#loginBackground img')), true);
   await p.emulateMedia({ reducedMotion: 'reduce' });
-  await p.waitForFunction(() => portadas.creadas === 2);
+  await p.waitForFunction(() => portadas.creadas === 3);
   await esperarImagen(p);
-  assert.deepEqual(await p.evaluate(() => portadas), { creadas: 2, retiradas: 1 });
+  assert.deepEqual(await p.evaluate(() => portadas), { creadas: 3, retiradas: 2 });
   assert.equal(await p.locator('#loginBackground img').count(), 1);
   assert.deepEqual(errores, []);
 });

@@ -182,6 +182,10 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - IN-28 (alta). Al reutilizar un aviso en otra área, rechazar la copia de un PDF en Drive o perder la respuesta. Se intentaba descargarlo y subirlo de nuevo incluso tras una denegación. El parche `respetar-copias` conserva la alternativa para archivos externos solo si Drive confirma que se pueden copiar y descargar. Se mantiene el aviso cuando no es posible. El simulador incluye ahora el permiso de copia. Ocho casos en `archivos-reutilizar.test.mjs`, comprobados junto con la prueba de reutilización de Claude.
 
+- PA-34 (baja). En máquinas con pocos núcleos la prueba de contraste abría diez pestañas a la vez incluso con `--serie`. Algunas agotaban el plazo antes de empezar. En `9db9a8b` los recorridos largos cierran cada vista al terminar. Pasan las doce comprobaciones de pantallas con los mismos límites.
+
+- IN-29 (media, pendiente de coordinación). Al entrar y al recargar, convertir a bytes una carga Base64 ficticia de 466 kB en Chromium tarda 51 ms de mediana, 277 ms con CPU ralentizada cuatro veces. Con `Uint8Array.fromBase64`, 0,4 y 3,4 ms. Hay alternativa para navegadores antiguos. Claude, en `herramientas/cifrar.mjs` y `herramientas/recarga.test.mjs` admite también el formato `const datosBase64 = …` con comillas simples y conserva el reconocimiento anterior. En cuanto estén ambos, adapto la plantilla y la prueba de descarga. En la copia local pasaron ocho recargas entre versiones y la invalidación por cambio de contraseña.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
