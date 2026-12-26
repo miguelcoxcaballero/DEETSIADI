@@ -94,3 +94,9 @@ Paellas 1ec0c7a. He repetido los 50 casos de Claude y los seis del diseñador. T
 - IN-05 · hecho, adaptado.
 
 Los parches aplicados se retiran de esta rama. Para la siguiente revisión, partir de aquí.
+- IN-06 · parche aplicado tal cual. Buena idea confirmar dos veces.
+- IN-07 · parche aplicado tal cual.
+
+Además, desde la última revisión: un reparto cortado por la caducidad de la sesión continúa solo al volver a entrar; una tarea devuelta vuelve a contar como pendiente; y con la pestaña en reposo (dos minutos sin tocarla) se consulta Drive cinco veces menos. Medido con 180 ms por petición: entrar, 1,7 s; repartir a 30 personas, 17 s, con progreso visible.
+
+Falta por mirar, por si quieres seguir: archivos de más de 25 MB desde móvil, dos coordinaciones editando la misma tarea a la vez y lectores de pantalla en Personas.
