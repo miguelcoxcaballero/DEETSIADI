@@ -70,7 +70,7 @@ main.illustrated #loginBackground img{display:block;object-fit:contain;max-heigh
   main form>p:first-of-type{margin-bottom:8px}
 }
 main form button:focus-visible{outline:3px solid #0b57d0;outline-offset:3px}
-main form #ver{min-height:44px}
+main form #ver{min-height:44px;min-width:44px}
 @media(min-height:481px) and (max-width:760px){
   main form{padding-block:clamp(16px,2.5svh,24px)}
 }
@@ -85,3 +85,12 @@ main form button[type=submit]:disabled::after{border-color:transparent;border-to
 html[data-resuming] body{background:white}
 html[data-resuming] body::before,html[data-resuming] body>main{display:none}
 html[data-resuming] #resuming{display:grid;place-items:center;min-height:100svh;color:#53677c}
+/* Con el teclado a la vista, el formulario conserva todos sus controles. */
+@media(max-height:300px){
+  main,main.withCover[data-align],main.illustrated[data-align]{padding-block:4px}
+  main form{padding-block:8px}
+  main form .loginMark{margin-bottom:0}
+}
+@media(max-height:300px) and (max-width:519px){
+  main.illustrated[data-align]{grid-template-rows:0 max-content;gap:0;align-content:safe center}
+}

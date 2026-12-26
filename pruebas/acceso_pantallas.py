@@ -57,6 +57,18 @@ def check_layout(page, align, stage, largo):
     print(align, stage, 'largo' if largo else 'corto', len(SIZES), 'OK')
 
 
+def check_keyboard(page, stage):
+    for w, h in [(320, 256), (360, 270), (568, 256), (844, 280)]:
+        page.set_viewport_size(dict(width=w, height=h))
+        form = page.locator('form').bounding_box()
+        assert form['y'] >= 0 and form['y'] + form['height'] <= h + 1, (stage, w, h, form)
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        for button in page.locator('form button:visible').all():
+            box = button.bounding_box()
+            assert box['height'] >= 44 and box['width'] >= 44, (stage, w, h, box)
+    print(stage, 'con el teclado abierto OK')
+
+
 with instalacion() as (browser, build, password):
     page = pagina(browser, build, oauth=OAUTH, has_touch=True, reduced_motion='reduce')
     page.goto(ORIGIN)
@@ -65,8 +77,14 @@ with instalacion() as (browser, build, password):
         page.reload()
         expect(page.locator('.loginMark')).to_be_visible()
         check_layout(page, position, 'clave', largo)
+        if position == 'right' and not largo:
+            page.locator('#clave').focus()
+            check_keyboard(page, 'clave')
+            expect(page.locator('#clave')).to_be_focused()
         page.locator('#clave').fill(password)
         page.locator('#clave').press('Enter')
         expect(page.locator('#googleLogin')).to_be_enabled()
         expect(page.locator('.loginMark')).to_be_visible()
         check_layout(page, position, 'Google', largo)
+        if position == 'right' and not largo:
+            check_keyboard(page, 'Google')

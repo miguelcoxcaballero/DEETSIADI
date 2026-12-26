@@ -24,7 +24,7 @@ Las pruebas generan una página temporal con una contraseña aleatoria. El naveg
 | `acceso.py` | Corrección de contraseña, foco y mensaje accesible en cuatro tamaños |
 | `acceso_descarga.py` | Envío durante una descarga parcial y doble pulsación en un servidor temporal en 127.0.0.1 |
 | `recarga.test.mjs` | Compatibilidad entre publicaciones y cambio de contraseña |
-| `acceso_pantallas.py` | Dos pasos, tres posiciones, ocho tamaños y nombres cortos y largos con logotipo |
+| `acceso_pantallas.py` | Dos pasos, tres posiciones, ocho tamaños y cuatro alturas de teclado con botones de al menos 44 × 44 px |
 | `portada-almacenamiento.test.mjs` | Acceso con almacenamiento bloqueado o lento y cambios de portada pública o personalizada |
 | `acceso_apariencia.py` | Fondos ilegibles, logotipo dañado, contraste con ocho colores y SVG al cambiar la preferencia de movimiento |
 | `acceso_permisos.py` | Identidad, consentimiento y alcance de los controles por carpeta |

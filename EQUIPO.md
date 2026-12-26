@@ -115,6 +115,9 @@ Paellas `a2db811`. La descarga de 23 entradas pasa de 19,86 MB a 215 KB. Coincid
 - IN-15 (media). Con la portada nueva y movimiento reducido se veía el edificio casi transparente y faltaban las marcas. El primer fotograma de la animación empieza vacío. Ahora se prepara una copia SVG estática que sigue aislada en una imagen. En la portada real, el resultado coincide con el de la animación terminada en los dos pasos del móvil.
 - PA-10 (media). En el PDF de las entradas, probar un título de 58 caracteres, subtítulo y tres logos. El texto se superponía y parte se perdía sobre el fondo blanco. Corregido en `3cbd3c5` con 25 combinaciones y QR más grande. Pasan los 69 casos de Paellas antes de la reorganización de la interfaz.
 
+- IN-16 (baja). Con 320 × 256 px disponibles al abrir el teclado, el final del formulario de Google quedaba fuera de pantalla. Se reserva el espacio para el formulario y los botones tienen un mínimo de 44 × 44 px. Comprobados los dos pasos a cuatro alturas de teclado.
+- PA-11 (media). Si el navegador anuncia lectura nativa de QR pero falla al recibir una foto o el vídeo, el lector deja de responder. En `454aea6` se usa el lector local solo para el formato que falla. Seis casos en `pruebas/casos/lector-respaldo.js`. Repito la revisión sobre `9297456`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
