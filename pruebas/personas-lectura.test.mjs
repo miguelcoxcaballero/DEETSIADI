@@ -85,7 +85,11 @@ test('si cambia el archivo con la pantalla abierta, se detiene la edición hasta
   assert.equal(archivo.contenido.toString(), '{');
   archivo.contenido = guardada;
   d.tocar(archivo);
-  await p.click('#people [data-people=retry]');
+  // Con la pestaña abierta, se recupera sin tener que pulsar un botón que puede haber desaparecido.
   await p.waitForSelector('#people .person');
+  assert.equal(await p.locator('#people [data-people=retry]').count(), 0);
+  assert.ok(await p.locator('#people [data-people=invite]').count());
+  assert.equal(await p.locator('#people [data-pick]').count(), 0);
+  assert.deepEqual(archivo.contenido, guardada);
   sinErrores(p);
 });
