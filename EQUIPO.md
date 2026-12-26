@@ -148,6 +148,12 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - IN-20 (alta). Si llega una lectura anterior al envío o Drive devuelve una página incompleta, una tarea entregada vuelve a aparecer como asignada. El parche `entregas-lectura` descarta esas respuestas y mantiene la marca durante el envío. Probado sobre `7f4d281` tras aplicar `secciones-subgrupo` y `comprobar-reparto`. Tres casos en `pruebas/entregas-lectura.test.mjs`.
 
+- PA-25 (alta). Retirar la lectura de la hoja con una ficha abierta y la cámara activa. En Paellas `827e1f7` se apaga la cámara y se retira la lista al recibir la denegación. Si solo se pierde la edición se puede seguir consultando. Una interrupción temporal o una cuota de Google conserva la ficha.
+
+- PA-26 (media). Retirar el QR con la ficha abierta dejaba visible el botón de entrada. En `827e1f7` se actualiza al recibir el cambio. Siete casos entre permisos y retiradas en `lector-permisos.js`. Pasan las 164 pruebas con la comprobación de impresión.
+
+- IN-21 (alta). Con una lista de personas dañada, abrir Personas o elegir a quién asignar una tarea. Podían reaparecer los lectores que se habían excluido. El parche `lista-personas` conserva el archivo, detiene la edición y permite reintentar tras repararlo. Una lista manual vacía sigue siendo válida. Siete casos en `pruebas/personas-lectura.test.mjs`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
