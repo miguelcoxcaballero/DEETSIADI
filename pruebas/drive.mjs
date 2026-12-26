@@ -68,7 +68,7 @@ export class Drive {
       ...(f.contenido ? { size: String(f.contenido.length) } : {}), isAppAuthorized: f.app.has(email), ownedByMe: duenyo.email === email,
       owners: [{ permissionId: duenyo.id, emailAddress: duenyo.email, displayName: duenyo.nombre }], inheritedPermissionsDisabled: f.limitada,
       webViewLink: 'https://drive.google.com/' + f.id,
-      capabilities: { canEdit: n >= 3, canDownload: n >= 1, canTrash: n >= 3 && (n === 4 || this.rol(padre || f, email) === 'writer' || this.rol(padre || f, email) === 'owner'),
+      capabilities: { canEdit: n >= 3, canCopy: !dir && n >= 1, canDownload: n >= 1, canTrash: n >= 3 && (n === 4 || this.rol(padre || f, email) === 'writer' || this.rol(padre || f, email) === 'owner'),
         canListChildren: dir && n >= 1, canAddChildren: dir && n >= 3, canShare: n >= 3, canMoveItemWithinDrive: n >= 3, canDisableInheritedPermissions: dir && n === 4, canEnableInheritedPermissions: dir && n === 4 }
     };
   }
@@ -149,7 +149,13 @@ export class Drive {
         appProperties: Object.fromEntries(Object.entries(meta.appProperties || {}).filter(([, v]) => v !== null)), app: new Set([email]) });
       return this.vista(this.archivos.get(id), email);
     }
-    let m = /^\/files\/([^/]+)$/.exec(ruta);
+    let m = /^\/files\/([^/]+)\/copy$/.exec(ruta);
+    if (m && method === 'POST') {
+      const f = this.exigir(m[1], email, 1, scopes, true), { meta } = partes();
+      this.exigir(meta.parents[0], email, 3, scopes);
+      return this.vista(this.archivos.get(this.crear(email, meta.name || f.name, meta.parents[0], { mimeType: f.mimeType, contenido: f.contenido, app: new Set([email]) })), email);
+    }
+    m = /^\/files\/([^/]+)$/.exec(ruta);
     if (m) {
       const id = m[1];
       if (method === 'GET') {
