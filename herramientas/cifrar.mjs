@@ -24,7 +24,7 @@ if (!existsSync('fuente/llave')) {
 const archivos = {};
 // Los módulos opcionales se añaden a la aplicación en este orden.
 const modulos = ['clase.js'], estilos = ['estilo.css', 'clase.css'];
-for (const nombre of ['index.html', 'app.js', 'estilo.css', 'llave', 'clase.js', 'clase.css', 'instancia.json']) {
+for (const nombre of ['index.html', 'app.js', 'estilo.css', 'llave', 'clase.js', 'clase.css', 'instancia.json', 'portada.json', 'portada.svg']) {
   if (existsSync('fuente/' + nombre)) archivos[nombre] = readFileSync('fuente/' + nombre).toString('base64');
 }
 const unir = nombres => nombres.filter(n => existsSync('fuente/' + n)).map(n => leer('fuente/' + n)).join('\n');
@@ -32,9 +32,12 @@ const unir = nombres => nombres.filter(n => existsSync('fuente/' + n)).map(n => 
 const instancia = existsSync('fuente/instancia.json') ? JSON.parse(leer('fuente/instancia.json')) : {};
 const seguro = texto => String(texto || '').replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
 const letra = readFileSync('herramientas/google-sans.woff2').toString('base64');
+// Lo que se ve en el acceso antes de iniciar sesión. Va sin cifrar: es la pantalla pública.
+const portada = existsSync('fuente/portada.json') ? { ...JSON.parse(leer('fuente/portada.json')), ...(existsSync('fuente/portada.svg') ? { svg: leer('fuente/portada.svg') } : {}) } : null;
+const enPagina = datos => JSON.stringify(datos).replaceAll('<', '\\u003c');
 const tema=html=>html.replace('{{TEMA}}',()=>leer('herramientas/apariencia.js')).replace('{{TEMA_CSS}}',()=>leer('herramientas/apariencia.css'))
   .replaceAll('{{LETRA}}',()=>letra).replaceAll('{{ORGANIZACION}}',()=>seguro(instancia.organizacion||'Intranet')).replaceAll('{{SUBTITULO}}',()=>seguro(instancia.subtitulo));
-const plantilla = tema(leer('herramientas/acceso.html'));
+const plantilla = tema(leer('herramientas/acceso.html')).replace('/*{{PORTADA}}*/null',()=>enPagina(portada));
 const pagina = tema(leer('fuente/index.html'))
   .replace('{{ESTILO}}', () => unir(estilos))
   .replace('{{APP}}', () => leer('fuente/app.js').replace('/*{{MODULOS}}*/', () => unir(modulos))

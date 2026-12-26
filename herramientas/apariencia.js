@@ -1,5 +1,16 @@
 // Solo se guarda aquí la apariencia del acceso. Nunca datos de sesión, grupos ni archivos del tablón.
 const loginCache='deetsiadi-acceso-v1';
+// Diseño que acompaña a la página, para quien abre el acceso por primera vez en un dispositivo.
+const builtLook=/*{{PORTADA}}*/null;
+async function firstLook(){
+  const cached=await loginStore().catch(()=>null);
+  if(!builtLook||cached&&!(cached.built&&cached.id!==builtLook.id))return cached;
+  const {svg,type,...brand}=builtLook;
+  const look={...brand,built:true,media:svg?new Blob([svg],{type:'image/svg+xml'}):null};
+  // La pantalla de Google, que llega después, lo toma de aquí.
+  await loginStore(look).catch(()=>{});
+  return look;
+}
 async function loginStore(value){
   const cache=await caches.open(loginCache);
   const url=new URL('/.login-appearance',location.origin);
@@ -123,7 +134,7 @@ function showLogin(){
   let redraw;
   host.id='loginBackground';
   main.prepend(host);
-  loginStore().then(brand=>{
+  firstLook().then(brand=>{
     if(!main.isConnected||!brand)return;
     if(typeof brand.name==='string'&&brand.name.trim()&&brand.name.length<=50){
       const title=main.querySelector('h1');

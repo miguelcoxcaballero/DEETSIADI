@@ -52,7 +52,8 @@ def check_layout(page, align, stage, largo):
             else:
                 assert abs(box['x'] + box['width'] / 2 - w / 2) <= 1
         if w <= 375:
-            assert pic['y'] > box['y'], details
+            # Formulario abajo, al alcance del pulgar.
+            assert pic['y'] + pic['height'] <= box['y'] + 1 and h - box['y'] - box['height'] <= 40, details
     print(align, stage, 'largo' if largo else 'corto', len(SIZES), 'OK')
 
 
