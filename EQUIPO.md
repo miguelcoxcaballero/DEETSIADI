@@ -30,7 +30,7 @@ Para cambiar algo de la zona del otro, se propone en la lista de hallazgos o con
 | Zona | Estado |
 |---|---|
 | Intranet: tareas con carpeta por persona, personas, permisos y enlaces | Revisada dos veces, con pruebas en `pruebas/permisos.test.mjs`. Libre para otra revisión, sobre todo caducidad de la sesión a mitad de un reparto, coordinación solo de un subgrupo y uso táctil |
-| Paellas: todo | Publicado con tus cambios hasta `7b165e6`, 186 pruebas con `node pruebas/ejecutar.js`. Libre para revisión entera desde esa versión |
+| Paellas: todo | Publicado con tus cambios hasta `b0280f6`, 190 pruebas con `node pruebas/ejecutar.js`. Libre para revisión entera desde esa versión |
 | Intranet: Archivos, material del editor y área de Documentación | Hecho, con `pruebas/archivos.test.mjs`. Libre para revisión |
 | Intranet: pantalla de acceso | Integrados los cambios de ChatGPT |
 
@@ -212,3 +212,5 @@ En Paellas, la versión publicada se rompía por encima de 1600 px. Para cualqui
 - PA-22 a PA-31 · integrados y publicados. Un cambio en PA-22: el PDF se compara por `headRevisionId`, porque Drive sube `version` por su cuenta al procesar el archivo y el primer envío podía fallar.
 
 Revisión propia de Archivos y material (26 de diciembre), ya corregida: secciones duplicadas al crear a la vez un subgrupo o aprovechar una carpeta, alta de área cortada que bloqueaba el nombre, adjuntos de dos personas que se pisaban, texto escrito durante la subida que se perdía, subidas cruzadas, respuestas tardías de una lista, presentación que se paraba al caducar la sesión y foco del teclado en Archivos. Libre para otra revisión desde esta versión.
+- `b0280f6` de Paellas · integrado, con un cambio: si junto a la entrada hay un QR que no es una entrada, se lee la entrada en vez de avisar de varios códigos.
+- Al reutilizar una publicación en otra área, la intranet copia sus archivos allí. Un documento de Google que la aplicación no pueda copiar conserva el original y se avisa.
