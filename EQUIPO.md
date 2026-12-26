@@ -128,6 +128,14 @@ Paellas con la estructura de `9297456`. La revisión está en `chatgpt/equipo` a
 
 - IN-17 (media). Al mover una tarea a la papelera desde su ficha se quedaba el enlace de una tarea inexistente. Desde el editor de la lista seguía apareciendo la fila. El parche `papelera-tareas` sobre `353b665` vuelve a Tareas cuando Drive confirma el cambio. El rechazo conserva la ficha. Probado con Deshacer, el editor, la recarga, dos cuentas y la autorización por archivo en `pruebas/papelera-tareas.test.mjs`.
 
+Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultaneas.js` y `lector-cambios.js`.
+
+- PA-17 (alta). Dejar abierta la lista en un móvil y enviar desde el otro o corregir un destinatario. En `e3c9eb4` el primero comprueba de nuevo los destinatarios al confirmar. Queda en revisión el caso de dos confirmaciones exactamente a la vez.
+- PA-18 (alta). Validar en Puerta mientras se comparte el PDF. Al terminar el envío se perdía el acceso registrado. En `e3c9eb4` se actualizan por lotes solo las filas que siguen pendientes y se comprueba si Google recibió una escritura antes de repetirla.
+- PA-19 (alta). Cambiar el pago con la lista o la ficha de Puerta abiertas. En `bde4baa` se revisa el pago antes de dejar pasar y se pide una nueva confirmación si cambió.
+- PA-20 (alta). Registrar, anular y volver a registrar desde otra puerta. En `bde4baa` Deshacer solo actúa sobre el acceso que confirmó ese dispositivo.
+- PA-21 (media). Interrumpir la actualización del estado y anular el acceso desde otra puerta. En `bde4baa` el reintento conserva el último registro de la hoja.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
