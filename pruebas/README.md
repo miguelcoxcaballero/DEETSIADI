@@ -29,14 +29,13 @@ Las pruebas generan una página temporal con una contraseña aleatoria. El naveg
 | `acceso_permisos.py` | Identidad, consentimiento y alcance de los controles por carpeta |
 | `acceso_recarga.py` | Actualización, doble recarga, fallo de Google, bloqueo, caducidad y cambios de cuenta, permisos o contraseña |
 | `privacidad-entregas.test.mjs` | Rechazo de privacidad, reintento parcial, sesión de lectura y cambios de permiso en una entrega abierta |
+| `sesion-activa.test.mjs` | Revocación en una pestaña abierta, permisos de edición, interrupciones de red y cambio de cuenta |
 
 ### Propuestas para revisión
 
-Las pruebas de regresión de `EQUIPO.md` reproducen los fallos en la aplicación original. Para verificar las correcciones, parte de una copia de trabajo aparte con la fuente recuperada y comprueba primero si las propuestas ya se han integrado. El montaje de Node usa el paquete Playwright con Chromium y un Drive en memoria.
+Las pruebas de Node usan Playwright con Chromium y un Drive en memoria. Las correcciones de recarga y de entregas ya están integradas en la revisión de Claude. Para probar una propuesta pendiente, parte de una copia de trabajo aparte con la fuente recuperada y comprueba en `EQUIPO.md` si ya se ha integrado. Las pruebas nuevas reproducen el fallo antes de aplicar la propuesta.
 
 ```sh
-node herramientas/parche.mjs aplicar recarga-tras-navegar
-python -B pruebas/acceso_recarga.py
-node herramientas/parche.mjs aplicar entregas-privadas
-node --test pruebas/privacidad-entregas.test.mjs pruebas/tareas.test.mjs
+node herramientas/parche.mjs aplicar sesion-y-permisos
+node --test --test-concurrency=1 pruebas/sesion-activa.test.mjs pruebas/personas.test.mjs pruebas/permisos.test.mjs
 ```
