@@ -89,7 +89,7 @@ test('dar y quitar coordinación del subgrupo conserva las carpetas privadas del
   sinErrores(j, admin);
 });
 
-test('dos dispositivos que crean el mismo subgrupo a la vez acaban con una sola carpeta', { skip: !hayFuente }, async t => {
+for (const espera of [0, 800]) test('dos dispositivos que crean el mismo subgrupo ' + (espera ? 'con un instante de diferencia' : 'a la vez') + ' acaban con una sola carpeta', { skip: !hayFuente }, async t => {
   const m = await montar();
   t.after(() => m.cerrar());
   const paginas = await Promise.all([1, 2].map(async () => seguro(await m.entrar('direccion@example.com'))));
@@ -100,7 +100,9 @@ test('dos dispositivos que crean el mismo subgrupo a la vez acaban con una sola 
     await p.fill('#subgroupName', 'Redes');
   }));
   m.drive.retraso = 60;
-  await Promise.all(paginas.map(p => p.click('#subgroupSubmit')));
+  // El segundo llega cuando la carpeta ya existe y el primero aún está creando sus secciones.
+  if (espera) for (const p of paginas) await p.route(/\/drive\/v3\/files/, async r => { await new Promise(s => setTimeout(s, r.request().method() === 'GET' ? 150 : 600)); await r.fallback(); });
+  await Promise.all(paginas.map((p, i) => new Promise(s => setTimeout(s, i * espera)).then(() => p.click('#subgroupSubmit'))));
   await Promise.all(paginas.map(p => p.waitForSelector('#subgroupDialog', { state: 'hidden' })));
   await Promise.all(paginas.map(p => p.waitForSelector('.tile:has-text("Redes")')));
   const vivas = [...m.drive.archivos.values()].filter(f => f.name === 'Redes' && !f.trashed);

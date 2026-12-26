@@ -186,8 +186,97 @@ test('un documento de Drive enlazado se abre dentro de la intranet', { skip: !ha
   await p.click('#entry [type=submit]');
   await p.click('.notice:has-text("Presupuesto") [data-material]');
   await p.waitForSelector('dialog[open] h2:has-text("Presupuesto.pdf")');
-  const [bajada] = await Promise.all([p.waitForEvent('download'), p.click('#saveFile')]);
+  // Sin ventana, Chromium baja también el PDF de la vista previa, con nombre propio.
+  const [bajada] = await Promise.all([p.waitForEvent('download', d => d.suggestedFilename() === 'Presupuesto.pdf'), p.click('#saveFile')]);
   assert.equal(bajada.suggestedFilename(), 'Presupuesto.pdf');
   assert.equal(p.context().pages().length, 1);
+  sinErrores(p);
+});
+
+test('dentro de un subgrupo, sus secciones y su material no se pueden borrar', { skip: !hayFuente }, async t => {
+  const m = await montar({ preparar: d => {
+    const sub = d.crear(J, 'Vídeo', d.ids.comu, { appProperties: { subgroupId: 'sub-11111111-1111-4111-8111-111111111111' } });
+    for (const s of ['Publicaciones', 'Tareas', 'Calendario']) d['sub' + s] = d.crear(C, s, sub);
+    d.crear(C, 'Material', d.subTareas);
+    d.crear(C, 'Guion', d.subTareas);
+  } });
+  t.after(() => m.cerrar());
+  const p = await seguro(await m.entrar(C));
+  await abrirArea(p, 'comu', 'Archivos');
+  const entrar = async n => { await p.click(`.fileOpen:has(strong:text-is("${n}"))`); await p.waitForFunction(n => document.querySelector('#trail h2')?.textContent === n && document.querySelector('#fileRows').getAttribute('aria-busy') === 'false', n); };
+  const menu = async n => { await p.click(`.fileRow:has(strong:text-is("${n}")) .fileMore`); const textos = await p.locator('#popMenu button').allTextContents(); await p.keyboard.press('Escape'); return textos; };
+  await entrar('Vídeo');
+  assert.equal(await p.evaluate(() => document.activeElement.textContent), 'Vídeo', 'el teclado sigue en la carpeta abierta');
+  assert.ok(!(await menu('Tareas')).includes('Eliminar'));
+  await entrar('Tareas');
+  assert.ok(!(await menu('Material')).includes('Eliminar'));
+  assert.ok((await menu('Guion')).includes('Eliminar'), 'lo demás se puede quitar');
+  await p.reload();
+  await p.waitForSelector('.fileRow:has-text("Guion")');
+  assert.equal(await p.locator('#trail').innerText().then(x => x.split('\n').filter(Boolean).at(-1)), 'Tareas', 'al recargar sigue la misma carpeta');
+  m.drive.archivos.get(m.drive.subTareas).trashed = true;
+  await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await aviso(p, 'ya no está disponible');
+  await p.waitForFunction(() => document.querySelector('#trail h2').textContent === 'Vídeo');
+  sinErrores(p);
+});
+
+test('lo que se escribe durante la subida no se pierde y el material de dos personas se junta', { skip: !hayFuente }, async t => {
+  const m = await montar();
+  t.after(() => m.cerrar());
+  const [c, j] = await Promise.all([C, J].map(async e => seguro(await m.entrar(e))));
+  await abrirArea(c, 'comu');
+  await c.click('.announce');
+  await c.fill('[name=title]', 'Acta');
+  await c.fill('[name=text]', 'borrador');
+  await c.setInputFiles('#materialInput', archivo('base.pdf'));
+  let soltar;
+  const subida = new Promise(r => { soltar = r; });
+  await c.route(/\/upload\/drive\/v3\/files/, async r => { if ((r.request().postData() || '').includes('base.pdf')) await subida; await r.fallback(); });
+  await c.focus('[name=text]');
+  await c.keyboard.press('End');
+  await c.click('#entry [type=submit]');
+  await c.waitForSelector('#entry[inert]');
+  await c.keyboard.type(' tardío');
+  assert.equal(await c.inputValue('[name=text]'), 'borrador', 'mientras se publica no se puede escribir');
+  soltar();
+  await c.waitForSelector('.notice:has-text("Acta")');
+  await abrirArea(j, 'comu');
+  await j.waitForSelector('.notice:has-text("Acta")');
+  for (const [p, n] of [[c, 'de-diego.pdf'], [j, 'de-marta.pdf']]) {
+    await p.click('.notice:has-text("Acta") [data-options]');
+    await p.click('#commands [data-edit]');
+    await p.setInputFiles('#materialInput', archivo(n));
+  }
+  await c.click('#entry [type=submit]');
+  await c.waitForSelector('#editor', { state: 'hidden' });
+  await j.click('#entry [type=submit]');
+  await aviso(j, 'Se conserva también');
+  assert.deepEqual((await j.locator('.notice:has-text("Acta") [data-material] strong').allTextContents()).sort(), ['base.pdf', 'de-diego.pdf', 'de-marta.pdf']);
+  sinErrores(c, j);
+});
+
+test('un alta de área cortada a medias se puede repetir y una sección repetida no bloquea el área', { skip: !hayFuente }, async t => {
+  const m = await montar({ preparar: d => {
+    const prensa = d.crear(J, 'Prensa', d.ids.curso, { appProperties: { areaId: 'alta-cortada' } });
+    d.crear(J, 'Tareas', prensa);
+    d.crear(J, 'Publicaciones', d.ids.comu);
+  } });
+  t.after(() => m.cerrar());
+  const p = await seguro(await m.entrar(J));
+  await crear(p);
+  if (await p.locator('#newGroup').isVisible()) await p.click('#newGroup');
+  await p.fill('#groupName', 'Prensa');
+  await p.click('#saveSettings');
+  await p.waitForSelector('.tile:has-text("Prensa")');
+  const [prensa, ...otras] = buscar(m, 'Prensa');
+  assert.equal(otras.length, 0);
+  assert.equal([...m.drive.archivos.values()].filter(f => f.parents.includes(prensa.id) && !f.trashed).length, 3);
+  await p.reload();
+  await abrirArea(p, 'comu');
+  await p.click('.announce');
+  await p.fill('[name=title]', 'Sigue funcionando');
+  await p.click('#entry [type=submit]');
+  await p.waitForSelector('.notice:has-text("Sigue funcionando")');
   sinErrores(p);
 });
