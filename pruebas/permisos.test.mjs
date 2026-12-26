@@ -184,6 +184,7 @@ describe('accesos', { concurrency: 3 }, () => {
     m.drive.fallos = [];
     await c.click('[data-task-tab=info]');
     assert.match(await c.locator('.taskPeople').innerText(), /aún no son privadas/);
+    assert.notEqual(m.drive.rol(de(m, 'Reservada', A), A), 'writer');
     await c.click('[data-task-tab=work]');
     await c.click('[data-prepare]:has-text("Reintentar")');
     await aviso(c, 'Tarea asignada');

@@ -52,7 +52,7 @@ test('si Drive no confirma la privacidad, la entrega espera hasta un reintento c
   assert.equal(drive.correos.length, 0, 'No avisar de que la carpeta está lista');
   const p = await abrir();
   await sinEdicion(p);
-  await c.getByRole('button', { name: 'Reintentar' }).click();
+  await c.locator('#toast').getByRole('button', { name: 'Reintentar' }).click();
   await aviso(c, 'Tarea asignada');
   assert.deepEqual(carpetas().map(f => f.id), [id]);
   assert.equal(carpeta().limitada, true);
@@ -72,7 +72,7 @@ test('un fallo parcial no duplica avisos ni permisos de las entregas ya protegid
   assert.equal(snapshot.length, 2);
   assert.equal(drive.correos.length, 1);
   assert.equal(drive.correos[0].para, carpetas().find(f => f.limitada).appProperties.persona);
-  await c.getByRole('button', { name: 'Reintentar' }).click();
+  await c.locator('#toast').getByRole('button', { name: 'Reintentar' }).click();
   await aviso(c, 'Tarea asignada');
   assert.deepEqual(carpetas().map(f => f.id).sort(), snapshot);
   assert.deepEqual(drive.correos.map(correo => correo.para).sort(), [persona, otra].sort());

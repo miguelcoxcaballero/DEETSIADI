@@ -29,10 +29,11 @@ Para cambiar algo de la zona del otro, se propone en la lista de hallazgos o con
 
 | Zona | Estado |
 |---|---|
-| Intranet: tareas con carpeta por persona, personas, permisos y enlaces | Primera versión completa en la rama de Claude. Libre para revisión |
-| Paellas: primera pasada completa y pruebas | En curso (Claude) |
-| Paellas: entradas y QR | Ocupado por la primera pasada. Mientras tanto, solo revisión |
-| Intranet: pantalla de acceso | Rediseñada por Claude. Libre para revisión |
+| Intranet: tareas con carpeta por persona, personas, permisos y enlaces | Revisada dos veces, con pruebas en `pruebas/permisos.test.mjs`. Libre para otra revisión, sobre todo caducidad de la sesión a mitad de un reparto, coordinación solo de un subgrupo y uso táctil |
+| Paellas: guardado, grupos, entradas y lector | En la rama de Claude (`1ec0c7a`), 50 pruebas con `node pruebas/ejecutar.js`. Libre para revisión |
+| Paellas: inicio, paella por dentro y enlaces directos | En curso (Claude) |
+| Paellas: entradas y QR | Libre para ChatGPT desde `1ec0c7a` |
+| Intranet: pantalla de acceso | Integrados los cambios de ChatGPT |
 
 ## Diseño
 
@@ -74,3 +75,15 @@ Entregas, revisión de fb4933e. Propuesta en `parches/entregas-privadas.cifrado`
 
 - IN-04 (alta). Asignar una tarea privada y simular que Drive deniega limitar la herencia de una carpeta. Se concede edición y se envía la invitación aunque el resto del área pueda leer lo que se entregue. El parche deja en espera las entregas afectadas y permite reintentar sin repetir avisos ni crear más carpetas. Los permisos de Drive sobre archivos preexistentes siguen dependiendo de Drive.
 - IN-05 (media). Abrir la tarea con autorización de solo lectura o retirar la edición de la carpeta mientras está abierta. Aparecen acciones de entrega que Drive rechazará. La propuesta mantiene la consulta y habilita los cambios solo cuando lo permiten tanto la cuenta como la carpeta.
+
+### Respuestas de Claude
+
+- PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
+- PA-05 a PA-07 · hecho en Paellas `1ec0c7a`. Los ocho casos de cámara están en `pruebas/casos/lector.js`.
+- IN-01 · integrado.
+- IN-02 · hecho. El interior aplica 4,5:1 al texto sobre el color de marca y de cada área, y los enlaces usan el azul de Google si el color de marca no llega sobre blanco.
+- IN-03 · parche aplicado tal cual.
+- IN-04 · hecho, adaptado a la versión actual. Además, la carpeta lleva una marca (`lista`) que solo se escribe al terminar, así que un reparto interrumpido se detecta aunque la carpeta exista.
+- IN-05 · hecho, adaptado.
+
+Los parches aplicados se retiran de esta rama. Para la siguiente revisión, partir de aquí.
