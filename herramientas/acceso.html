@@ -59,8 +59,8 @@ button:disabled{cursor:wait}
  input,button{padding:8px 10px}
 }
 button,input{touch-action:manipulation}
-button:disabled svg{display:none}
-button:disabled::after{content:"";width:15px;height:15px;border:2px solid #fff6;border-top-color:white;border-radius:50%}
+button[type=submit]:disabled svg{display:none}
+button[type=submit]:disabled::after{content:"";width:15px;height:15px;border:2px solid #fff6;border-top-color:white;border-radius:50%}
 @media(prefers-reduced-motion:no-preference){
   @keyframes aparecer{from{opacity:0;translate:0 10px}to{opacity:1;translate:0}}
   @keyframes aterrizar{
@@ -75,7 +75,7 @@ button:disabled::after{content:"";width:15px;height:15px;border:2px solid #fff6;
   .campo,button,button svg{transition:box-shadow .22s,border-color .22s,transform .24s cubic-bezier(.22,.8,.2,1)}
   button[type=submit]:hover svg{transform:translateX(4px)}
   button:active{transform:scale(.977)}
-  button:disabled::after{animation:girar .7s linear infinite}
+  button[type=submit]:disabled::after{animation:girar .7s linear infinite}
   form:has(#aviso:not(:empty)) .campo{animation:error .3s ease-out;border-color:#b3261e}
 }
 @media(max-width:760px) and (orientation:portrait){
@@ -89,7 +89,7 @@ input{min-width:0}
 form:has(#aviso:not(:empty)) .campo{border-color:#b3261e;box-shadow:inset 0 0 0 1px #b3261e}
 @media(max-width:760px){
   h1{font-size:clamp(28px,4.2svh,36px)}
-    #ver,button[type=submit]{min-height:44px}
+  #ver,button[type=submit]{min-height:44px}
   #clave{scroll-margin-bottom:84px}
 }
 {{TEMA_CSS}}</style>
@@ -101,7 +101,7 @@ form:has(#aviso:not(:empty)) .campo{border-color:#b3261e;box-shadow:inset 0 0 0 
 <h1>Intranet</h1>
 <p>{{SUBTITULO}}</p>
 <label for="clave">Contraseña de acceso</label>
-<div class="campo"><input type="password" id="clave" autocomplete="current-password" required>
+<div class="campo"><input type="password" id="clave" aria-describedby="aviso" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
 <button type="button" id="ver" aria-label="Mostrar contraseña" aria-pressed="false">
 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><line x1="4" y1="4" x2="20" y2="20"/></svg>
 </button></div>
@@ -113,6 +113,8 @@ form:has(#aviso:not(:empty)) .campo{border-color:#b3261e;box-shadow:inset 0 0 0 
 <script>
 (() => {
   {{TEMA}}
+  // El formulario ya es interactivo mientras llega el bloque de datos del final.
+  const downloaded=new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}));
   let clearLogin;
   const clave = document.querySelector('#clave');
   const ver = document.querySelector('#ver');
@@ -125,12 +127,29 @@ form:has(#aviso:not(:empty)) .campo{border-color:#b3261e;box-shadow:inset 0 0 0 
     ver.setAttribute('aria-label', mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña');
   };
   const storageKey='dele:recarga:1';
+  function currentHandoff(data){
+    const now=Date.now();
+    return Number.isFinite(data?.until)&&Number.isFinite(data.expires)&&data.until>now&&data.until<=data.expires&&
+      [data.token,data.id,data.key].every(value=>typeof value==='string'&&value.length>0);
+  }
+  function expireHandoff(until){
+    // Si Google tarda o falla, la copia de recarga también tiene que caducar.
+    setTimeout(()=>{
+      try{
+        const saved=JSON.parse(sessionStorage.getItem(storageKey));
+        if(saved?.until===until)forgetHandoff();
+      }catch{}
+    },Math.max(0,until-Date.now()));
+  }
   let previous;
   try{
     const raw=sessionStorage.getItem(storageKey);
     if(raw&&performance.getEntriesByType('navigation')[0]?.type==='reload'){
       const data=JSON.parse(raw);
-      if(data.until>Date.now()&&data.expires>Date.now()&&data.token&&data.id&&data.key)previous=data;
+      if(currentHandoff(data)){
+        previous=data;
+        expireHandoff(data.until);
+      }
     }
   }catch{}
   if(!previous){
@@ -141,15 +160,26 @@ form:has(#aviso:not(:empty)) .campo{border-color:#b3261e;box-shadow:inset 0 0 0 
   function forgetHandoff(){
     try{sessionStorage.removeItem(storageKey)}catch{}
   }
-  document.querySelector('form').onsubmit=event=>{event.preventDefault();unlock()};
+  clave.addEventListener('input',()=>{
+    clave.removeAttribute('aria-invalid');
+    aviso.textContent='';
+  });
+  document.querySelector('form').onsubmit=event=>{
+    event.preventDefault();
+    if(!boton.disabled)unlock();
+  };
   async function unlock(session){
-
+    clave.readOnly=true;
+    ver.disabled=true;
+    let salida;
     boton.disabled = true;
     boton.firstChild.nodeValue = 'Entrando… ';
     boton.setAttribute('aria-busy','true');
     aviso.textContent = '';
     try {
-      const datos = Uint8Array.from(atob('{{DATOS}}'), c => c.charCodeAt(0));
+      await downloaded;
+      if(session&&!currentHandoff(session))throw Error('Recarga caducada.');
+      const datos = datosDelAcceso();
       let key=session?.key;
       if(!key){
         const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(clave.value),'PBKDF2',false,['deriveBits']);
@@ -162,7 +192,7 @@ form:has(#aviso:not(:empty)) .campo{border-color:#b3261e;box-shadow:inset 0 0 0 
       const pagina = await crypto.subtle.decrypt({name:'AES-GCM',iv:datos.slice(16,28)},llave,datos.slice(28));
       clave.value = '';
       if(!session&&matchMedia('(prefers-reduced-motion: no-preference)').matches && document.body.animate) {
-        const salida=document.querySelector('main').animate([{opacity:1},{opacity:0,transform:'translateY(-7px)'}],
+        salida=document.querySelector('main').animate([{opacity:1},{opacity:0,transform:'translateY(-7px)'}],
           {duration:165,easing:'ease-in',fill:'forwards'});
         await salida.finished.catch(()=>{});
       }
@@ -182,18 +212,32 @@ form:has(#aviso:not(:empty)) .campo{border-color:#b3261e;box-shadow:inset 0 0 0 
       window.deleResume={key,session};
       document.body.append(script);
     } catch {
+      salida?.cancel();
+      clave.readOnly=false;
+      ver.disabled=false;
+      const incomplete=typeof datosDelAcceso!=='function';
+      if(!incomplete&&!session&&crypto.subtle)clave.setAttribute('aria-invalid','true');
       forgetHandoff();
       delete document.documentElement.dataset.resuming;
       clearLogin??=showLogin();
-      aviso.textContent = session?'Vuelve a entrar para abrir la versión actual.':crypto.subtle ? 'Contraseña incorrecta o datos dañados.' : 'Usa un navegador actualizado y una conexión HTTPS.';
+      if(incomplete)aviso.textContent='Descarga incompleta. Recarga la página.';
+      else if(session)aviso.textContent='Vuelve a entrar para abrir la versión actual.';
+      else aviso.textContent=crypto.subtle?'Contraseña incorrecta o datos dañados.':'Usa un navegador actualizado y una conexión HTTPS.';
       boton.disabled = false;
       boton.firstChild.nodeValue = 'Continuar ';
       boton.removeAttribute('aria-busy');
+      clave.focus();
       clave.select();
     }
   }
   if(previous)unlock(previous);
 })();
+</script>
+<script>
+const datosDelAcceso=()=>{
+  const datos = Uint8Array.from(atob('{{DATOS}}'), c => c.charCodeAt(0));
+  return datos;
+};
 </script>
 </body>
 </html>

@@ -1,0 +1,61 @@
+"""Ejecutar con python pruebas/acceso_pantallas.py. No contacta con Google."""
+from playwright.sync_api import expect
+from entorno import instalacion, pagina, ORIGIN
+
+# Ilustración de prueba sin recursos externos y una marca dibujada en memoria.
+APPEARANCE = """async align => {
+  const logo = document.createElement('canvas');
+  logo.width = 120; logo.height = 96;
+  logo.getContext('2d').fillRect(0, 0, 120, 96);
+  const mark = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 490"><rect width="640" height="490"/></svg>';
+  const cache = await caches.open('deetsiadi-acceso-v1');
+  const body = new FormData();
+  body.append('brand', JSON.stringify({name:'Intranet', subtitle:'Delegación de Estudiantes',
+    align, accent:'#185d90', ink:'#ffffff', logo:logo.toDataURL()}));
+  body.append('media', new Blob([mark], {type:'image/svg+xml'}), 'imagen.svg');
+  await cache.put('/.login-appearance', new Response(body));
+}"""
+OAUTH = """window.google={accounts:{oauth2:{
+  initTokenClient(){ throw Error('Esta prueba no inicia sesión') },
+  hasGrantedAllScopes(){ return true }
+}}}"""
+SIZES = [(320,568), (375,812), (568,320), (667,375), (768,1024), (1024,600), (1366,768)]
+
+
+def check_layout(page, align, stage):
+    for w, h in SIZES:
+        page.set_viewport_size(dict(width=w, height=h))
+        details = (align, stage, w, h)
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), details
+        box = page.locator('form').bounding_box()
+        assert box['y'] >= 0 and box['y'] + box['height'] <= h + 1, (details, box)
+        assert box['width'] >= 270, (details, box)
+        pic = page.locator('#loginBackground img').bounding_box()
+        assert min(pic['height'], pic['width']) >= 70, (details, pic)
+        assert (pic['x'] + pic['width'] <= box['x'] + 1 or box['x'] + box['width'] <= pic['x'] + 1 or
+                pic['y'] + pic['height'] <= box['y'] + 1 or box['y'] + box['height'] <= pic['y'] + 1), details
+        if w == 1366:
+            if align == 'left':
+                assert box['x'] < pic['x']
+            elif align == 'right':
+                assert box['x'] > pic['x']
+            else:
+                assert abs(box['x'] + box['width'] / 2 - w / 2) <= 1
+        if w <= 375:
+            assert pic['y'] > box['y'], details
+    print(align, stage, len(SIZES), 'OK')
+
+
+with instalacion() as (browser, build, password):
+    page = pagina(browser, build, oauth=OAUTH, has_touch=True, reduced_motion='reduce')
+    page.goto(ORIGIN)
+    for position in ['left', 'center', 'right']:
+        page.evaluate(APPEARANCE, position)
+        page.reload()
+        expect(page.locator('.loginMark')).to_be_visible()
+        check_layout(page, position, 'clave')
+        page.locator('#clave').fill(password)
+        page.locator('#clave').press('Enter')
+        expect(page.locator('#googleLogin')).to_be_enabled()
+        expect(page.locator('.loginMark')).to_be_visible()
+        check_layout(page, position, 'Google')

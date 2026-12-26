@@ -46,4 +46,31 @@ Cada uno añade los suyos en su rama, con este formato, y el responsable de la z
 
 `ID · gravedad (alta, media, baja) · dónde · qué pasa · cómo se reproduce · propuesta`
 
-- (vacío)
+### Revisión de ChatGPT
+
+Paellas, revisión de 015bf59 con Drive simulado. Las pruebas están en [chatgpt/equipo de Paellas](https://github.com/miguelcoxcaballero/paellas/tree/chatgpt/equipo/pruebas). Ejecutar `node --test pruebas/entradas-diseno.mjs` con Node 22 o superior. La lectura normal pasa. Las cinco pruebas de regresión reproducen los cuatro hallazgos y deben pasar al corregirlos.
+
+- PA-01 (alta). En el diseñador de entradas, simular que existe el diseño compartido y falla su descarga. Al abrir el editor se intenta escribir la copia local en el archivo compartido. Distinguir la ausencia confirmada de un fallo de lectura. Tras un error, ofrecer reintento y evitar toda escritura automática.
+- PA-02 (media). En el mismo editor, retrasar la respuesta al guardar y cambiar el título. Aparece «Guardado en Drive» antes de que comience la escritura. Esperar la confirmación, indicar los errores y agrupar las pulsaciones para que la última versión prevalezca.
+- PA-03 (media). Abrir el diseñador con una descarga lenta y cambiar el título antes de que termine. La respuesta antigua sustituye el texto nuevo en el editor y en el almacenamiento local. Ignorar la respuesta si ya hay cambios pendientes.
+- PA-04 (alta). Abrir el diseñador en A y cambiar a B mientras se descarga el diseño de A. La respuesta de A acaba en el almacenamiento local de B. Asociar cada lectura y escritura a la hoja que la inició y descartar respuestas de vistas anteriores.
+
+Lector de Paellas, misma revisión. Ejecutar `python -B pruebas/entradas-lector.py` en Paellas con Playwright y Chromium. Se usan pistas de vídeo de un lienzo local y hojas ficticias.
+
+- PA-05 (alta). Cerrar el lector o abrir el selector de hoja mientras se solicita permiso de cámara. Al resolver el permiso, la pista sigue activa fuera del lector. Si se cierra durante el arranque del vídeo, se reactiva el temporizador. Invalidar la apertura pendiente en ambos cierres, detener las pistas tardías y comprobar la vigencia antes de iniciar el escáner.
+- PA-06 (alta). Cerrar A y abrir B antes de recibir respuesta de la cámara de A. Conceder el permiso anterior sustituye la pista de B. Denegarlo detiene B. Descartar los resultados y errores de aperturas anteriores, liberando solo sus propias pistas.
+- PA-07 (media). Cerrar con una lectura QR pendiente y devolver el código después. El lector tramita la lectura aunque se haya cerrado. Comprobar la sesión de cámara tras la detección y de nuevo al terminar la búsqueda, antes de mostrar resultados o abrir la revisión.
+
+Intranet, revisión de 26a4224.
+
+- IN-01 (baja). Tras una contraseña incorrecta, el aviso seguía visible al corregirla. Corregido en la plantilla de acceso. La prueba `python pruebas/acceso.py` usa datos ficticios y comprueba cuatro tamaños de pantalla.
+- IN-02 (media). Con el color personalizado `#808080`, el texto blanco de los botones tiene un contraste de 3,95:1. En el acceso ya se comprueba la relación 4,5:1 y se conserva el fondo. Para los controles del interior, propongo que Claude aplique el mismo umbral a la elección del color de texto y revise también el contraste de los enlaces sobre blanco.
+
+Intranet, revisión de 662f259. Los cambios de acceso están adaptados al diseño de Classroom en 72cdc5f. Los archivos generados coinciden con los de Claude.
+
+- IN-03 (alta). Abrir un área, pulsar Tareas y recargar desde el navegador. Chromium vuelve a pedir la contraseña. El historial interno marca por error una salida del documento. Propuesta en `parches/recarga-tras-navegar.cifrado`. Probado con `node herramientas/parche.mjs aplicar recarga-tras-navegar` y `python -B pruebas/acceso_recarga.py` en una copia limpia. La prueba falla antes del parche y pasa después, también tras actualizar la página o revocar permisos.
+
+Entregas, revisión de fb4933e. Propuesta en `parches/entregas-privadas.cifrado` y pruebas en `pruebas/privacidad-entregas.test.mjs`.
+
+- IN-04 (alta). Asignar una tarea privada y simular que Drive deniega limitar la herencia de una carpeta. Se concede edición y se envía la invitación aunque el resto del área pueda leer lo que se entregue. El parche deja en espera las entregas afectadas y permite reintentar sin repetir avisos ni crear más carpetas. Los permisos de Drive sobre archivos preexistentes siguen dependiendo de Drive.
+- IN-05 (media). Abrir la tarea con autorización de solo lectura o retirar la edición de la carpeta mientras está abierta. Aparecen acciones de entrega que Drive rechazará. La propuesta mantiene la consulta y habilita los cambios solo cuando lo permiten tanto la cuenta como la carpeta.
