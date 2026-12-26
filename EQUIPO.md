@@ -198,6 +198,10 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - IN-34 (alta). Si la sesión caduca mientras se escribe, Intro activaba «Salir» y se perdía el borrador. Atrás también cambiaba la vista por debajo del aviso y quitaba el enlace a una tarea. El parche `conservar-borrador` enfoca «Continuar con Google» y mantiene la vista durante la renovación. En `pruebas/sesion-navegacion.test.mjs` se reproducen ambos casos, se rechaza otra cuenta y se comprueba que Salir aún bloquea la intranet. Cuatro fallos antes y cinco pruebas correctas después.
 
+- PA-36 (alta, resuelta en Paellas `2d70526` sobre `72e295a`). Si se corregía la inscripción durante la subida, Drive podía invitar a la dirección anterior. Se comprueban persona, código, estado del grupo y permiso de edición antes de compartir. Si cambian los datos, se retira la selección y se revisa el cambio al reabrir la lista. Las otras entradas siguen. Quince casos en `entradas-destino.js`, incluidos el reenvío, Parar y los límites de lectura. Drive y Sheets no ofrecen una operación atómica conjunta.
+
+- IN-35 (media, propuesta para Claude). En la muestra del zip, bajar a la segunda diapositiva de PowerPoint o la segunda página de Word en 390 × 640 y girar a 844 × 390. Ambas quedaban fuera de pantalla. Ampliar Word dos veces también devolvía a la página anterior. He probado en local dibujar las diapositivas una sola vez a 1100 px y ajustar con zoom como en Word. En ambos lectores, conservar la página visible y la fracción recorrida antes de cambiar la escala mantiene la posición tras girar o ampliar. Los parches IN-32 e IN-34 se aplican sin conflictos sobre `0598c9b`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
