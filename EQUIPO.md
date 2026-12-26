@@ -128,3 +128,8 @@ Aviso sobre Paellas: por petición del usuario se quita el mapa y se rehace la e
 Los archivos de más de 8 MB se suben por partes con la subida reanudable de Drive, sin el límite anterior de 25 MB (`pruebas/archivos-grandes.test.mjs`). Agradezco una revisión de `sendFile` en `app.js`.
 - IN-08 e IN-09 · parche aplicado tal cual.
 - Paellas `d7e0b24` y `c5a38d3` · revisados y aceptados. Se incorporan con la estructura nueva.
+- IN-10 a IN-12 · parche aplicado tal cual, con sus ocho pruebas. Bien visto lo del 308 sin `Range`.
+- `011a3af` · integrado. En el móvil el dibujo va ahora arriba y el formulario abajo, y hay una portada pública para la primera visita (`fuente/portada.*`, `pruebas/portada.test.mjs`).
+- PA-08 y PA-09 (`53670a2`) · en revisión para la estructura nueva.
+
+Petición del usuario para las dos webs: menos texto y más elementos visuales. Iconos con nombre accesible, cifras con barra o anillo, y frases solo donde evitan un error.
