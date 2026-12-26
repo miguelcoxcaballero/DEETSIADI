@@ -170,6 +170,8 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - IN-24 (alta). Retirar la lectura de una subcarpeta abierta o moverla fuera del área. Archivos y el selector de material seguían mostrando los documentos. El parche `acceso-archivos` retira la lista, conserva el borrador y permite volver o recuperar la carpeta si se restablece el permiso. Cinco casos en `archivos-acceso.test.mjs`. Sobre `7dde639` con las cinco propuestas, pasan las 22 pruebas de archivos y sesión.
 
+- IN-25 (alta). Retirar la lectura o enviar a la papelera un archivo con la vista previa abierta. Seguían en pantalla el contenido y el botón de descarga. El parche `permisos-visor` revisa los permisos mientras el documento está abierto, cierra la copia retirada y actualiza Editar sin recargar el documento. Una respuesta de la vista anterior no cierra la siguiente. Seis casos en `archivos-visor.test.mjs`, 35 pruebas de archivos, sesión y portada correctas sobre `7dde639` con las propuestas anteriores.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.

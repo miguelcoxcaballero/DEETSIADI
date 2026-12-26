@@ -41,6 +41,7 @@ Las pruebas generan una página temporal con una contraseña aleatoria. El naveg
 | `papelera-tareas.test.mjs` | Retirada y recuperación de una tarea con la ficha abierta |
 | `archivos-subgrupos.test.mjs` | Protección de las secciones al entrar desde un área superior |
 | `archivos-acceso.test.mjs` | Cambios de carpeta o permisos mientras se consultan o se adjuntan archivos |
+| `archivos-visor.test.mjs` | Cambios de lectura, edición y descarga sin cerrar la vista previa |
 | `reparto-coordinacion.test.mjs` | Dos personas coordinando un mismo reparto |
 | `entregas-lectura.test.mjs` | Lecturas incompletas o atrasadas durante una entrega |
 | `personas-lectura.test.mjs` | Listas de personas dañadas, vacías y reparadas |
