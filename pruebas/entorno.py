@@ -23,6 +23,8 @@ def instalacion(*, simple=False):
     with TemporaryDirectory() as work, sync_playwright() as pw:
         path = Path(work)
         shutil.copytree(ROOT / 'herramientas', path / 'herramientas')
+        if not simple and (ROOT / 'visor').is_dir():
+            shutil.copytree(ROOT / 'visor', path / 'visor')
         if simple:
             source = path / 'fuente'
             source.mkdir()
@@ -33,7 +35,7 @@ def instalacion(*, simple=False):
                 (source / name).touch()
         elif (ROOT / 'fuente/app.js').is_file():
             (path / 'fuente').mkdir()
-            for name in ['index.html', 'app.js', 'estilo.css', 'clase.js', 'clase.css']:
+            for name in ['index.html', 'app.js', 'estilo.css', 'clase.js', 'clase.css', 'zip.js', 'zip.css']:
                 if (ROOT / 'fuente' / name).is_file():
                     shutil.copyfile(ROOT / 'fuente' / name, path / 'fuente' / name)
         else:
