@@ -17,10 +17,13 @@ export const GENTE = {
   'direccion@example.com': 'Marta Soler', 'coordina@example.com': 'Diego Ferrer', 'ana@example.com': 'Ana Navarro', 'luis@example.com': 'Luis Ortega',
   'carla@example.com': 'Carla Ibáñez', 'nuria@example.com': 'Nuria Vidal', 'fuera@example.com': 'Pablo Reig'
 };
-export async function montar({ instancia = {}, preparar } = {}) {
+export async function montar({ instancia = {}, portada, preparar } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'intranet-'));
   cpSync(join(raiz, 'herramientas'), join(dir, 'herramientas'), { recursive: true });
   cpSync(join(raiz, 'fuente'), join(dir, 'fuente'), { recursive: true });
+  // La portada de la organización no entra en las pruebas, salvo la que se indique.
+  for (const n of ['portada.json', 'portada.svg']) rmSync(join(dir, 'fuente', n), { force: true });
+  if (portada) { writeFileSync(join(dir, 'fuente/portada.json'), JSON.stringify(portada.datos)); writeFileSync(join(dir, 'fuente/portada.svg'), portada.svg); }
   const llave = randomBytes(32);
   writeFileSync(join(dir, 'fuente/llave'), llave.toString('base64'));
   writeFileSync(join(dir, 'fuente/instancia.json'), JSON.stringify({ organizacion: 'Asociación Prueba', subtitulo: 'Espacio de trabajo', cliente: 'cliente-de-prueba',
