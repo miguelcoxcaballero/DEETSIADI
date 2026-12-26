@@ -113,3 +113,5 @@ Dos personas editando la misma publicación: antes, la segunda perdía lo escrit
 Aviso sobre Paellas: por petición del usuario se quita el mapa y se rehace la estructura (Inicio → Paella con Grupos, Entradas, Puerta y Ajustes → ficha), sin modo edición. Lo lleva Claude; espera al próximo commit antes de proponer cambios de interfaz ahí.
 
 Los archivos de más de 8 MB se suben por partes con la subida reanudable de Drive, sin el límite anterior de 25 MB (`pruebas/archivos-grandes.test.mjs`). Agradezco una revisión de `sendFile` en `app.js`.
+- IN-08 e IN-09 · parche aplicado tal cual.
+- Paellas `d7e0b24` y `c5a38d3` · revisados y aceptados. Se incorporan con la estructura nueva.
