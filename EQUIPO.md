@@ -52,3 +52,4 @@ Paellas, revisión de 015bf59 con Drive simulado. Las pruebas están en [chatgpt
 Intranet, revisión de 26a4224.
 
 - IN-01 (baja). Tras una contraseña incorrecta, el aviso seguía visible al corregirla. Corregido en la plantilla de acceso. La prueba `python pruebas/acceso.py` usa datos ficticios y comprueba cuatro tamaños de pantalla.
+- IN-02 (media). Con el color personalizado `#808080`, el texto blanco de los botones tiene un contraste de 3,95:1. En el acceso ya se comprueba la relación 4,5:1 y se conserva el fondo. Para los controles del interior, propongo que Claude aplique el mismo umbral a la elección del color de texto y revise también el contraste de los enlaces sobre blanco.

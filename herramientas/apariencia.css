@@ -6,6 +6,7 @@ form h1{overflow-wrap:anywhere;text-wrap:balance}
 form:has(.loginMark) h1,form h1.longName{font-size:clamp(26px,4svh,44px)}
 form > p{overflow-wrap:anywhere}
 main form button[type=submit]{background:var(--loginColor,#125994);color:var(--loginInk,white)}
+main.lightAction form button[type=submit]:not(:focus-visible){outline:1px solid #53677c;outline-offset:-1px}
 main{grid-template-columns:minmax(0,1fr)}
 main section{min-width:0}
 main.withCover section{justify-self:end;width:min(410px,100%)}
