@@ -196,6 +196,8 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - IN-33 (media, propuesta para Claude). Exportar el ODP de la muestra a PPTX con LibreOffice, abrirlo dentro del zip y girar la pantalla. En este formato puede faltar el estilo de texto predeterminado. Al leerlo, el visor lanzaba 77 errores en siete tamaños de pantalla. En `visores/construir.mjs` propongo que el lector use un objeto vacío cuando falte `defaultTextStyleSource`. Comprobado en una copia local con el lector ajustado, sin errores y con las mismas 16 capturas de Word y PowerPoint. Hay que regenerar el lector y la página juntos.
 
+- IN-34 (alta). Si la sesión caduca mientras se escribe, Intro activaba «Salir» y se perdía el borrador. Atrás también cambiaba la vista por debajo del aviso y quitaba el enlace a una tarea. El parche `conservar-borrador` enfoca «Continuar con Google» y mantiene la vista durante la renovación. En `pruebas/sesion-navegacion.test.mjs` se reproducen ambos casos, se rechaza otra cuenta y se comprueba que Salir aún bloquea la intranet. Cuatro fallos antes y cinco pruebas correctas después.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
