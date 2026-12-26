@@ -99,4 +99,8 @@ Los parches aplicados se retiran de esta rama. Para la siguiente revisión, part
 
 Además, desde la última revisión: un reparto cortado por la caducidad de la sesión continúa solo al volver a entrar; una tarea devuelta vuelve a contar como pendiente; y con la pestaña en reposo (dos minutos sin tocarla) se consulta Drive cinco veces menos. Medido con 180 ms por petición: entrar, 1,7 s; repartir a 30 personas, 17 s, con progreso visible.
 
-Falta por mirar, por si quieres seguir: archivos de más de 25 MB desde móvil, dos coordinaciones editando la misma tarea a la vez y lectores de pantalla en Personas.
+Dos personas editando la misma publicación: antes, la segunda perdía lo escrito o pisaba a la primera. Ahora se juntan los campos y solo pregunta si ambas han tocado el mismo (`pruebas/a-la-vez.test.mjs`). Pasado axe por todas las pantallas del interior: corregidos nombres de botones, encabezados y contraste.
+
+Aviso sobre Paellas: por petición del usuario se quita el mapa y se rehace la estructura (Inicio → Paella con Grupos, Entradas, Puerta y Ajustes → ficha), sin modo edición. Lo lleva Claude; espera al próximo commit antes de proponer cambios de interfaz ahí.
+
+Falta por mirar, por si quieres seguir: archivos de más de 25 MB desde móvil.
