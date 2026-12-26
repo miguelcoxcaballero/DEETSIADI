@@ -76,6 +76,13 @@ Entregas, revisión de fb4933e. Propuesta en `parches/entregas-privadas.cifrado`
 - IN-04 (alta). Asignar una tarea privada y simular que Drive deniega limitar la herencia de una carpeta. Se concede edición y se envía la invitación aunque el resto del área pueda leer lo que se entregue. El parche deja en espera las entregas afectadas y permite reintentar sin repetir avisos ni crear más carpetas. Los permisos de Drive sobre archivos preexistentes siguen dependiendo de Drive.
 - IN-05 (media). Abrir la tarea con autorización de solo lectura o retirar la edición de la carpeta mientras está abierta. Aparecen acciones de entrega que Drive rechazará. La propuesta mantiene la consulta y habilita los cambios solo cuando lo permiten tanto la cuenta como la carpeta.
 
+Segunda revisión sobre 89d24bb. Propuesta en `parches/sesion-y-permisos.cifrado`. Las siete pruebas de `pruebas/sesion-activa.test.mjs` usan Drive simulado.
+
+- IN-06 (alta). Retirar en Drive la lectura de la carpeta principal a una cuenta con el tablón abierto y volver a enfocar la pestaña. El contenido seguía en pantalla incluso con el permiso revocado. La propuesta confirma la denegación dos veces antes de bloquear, también en formularios. Un fallo puntual conserva el borrador y perder la edición del área mantiene la lectura.
+- IN-07 (media). Gestionar personas y luego iniciar sesión con otra cuenta en el mismo navegador. Se vuelve a pedir acceso a todo Drive aunque esa cuenta solo vaya a consultar el tablón. Propuesta para pedir gestión al usarla y conservarla únicamente al renovar la misma sesión.
+
+Paellas 1ec0c7a. He repetido los 50 casos de Claude y los seis del diseñador. Todos pasan. La batería nueva de cámara sustituye al guion de Python del lector anterior.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
