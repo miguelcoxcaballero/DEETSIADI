@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; connect-src 'self' https://www.googleapis.com https://accounts.google.com; media-src blob:; img-src data: blob: https://accounts.google.com; frame-src blob: https://accounts.google.com https://drive.google.com https://docs.google.com; base-uri 'none'; form-action 'none'">
-<title>Intranet · DEETSIADI</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; connect-src 'self' https://www.googleapis.com https://accounts.google.com; media-src blob:; font-src data:; img-src data: blob: https://accounts.google.com https://lh3.googleusercontent.com; frame-src blob: https://accounts.google.com https://drive.google.com https://docs.google.com; base-uri 'none'; form-action 'none'">
+<title>Intranet · {{ORGANIZACION}}</title>
 <script>
 // Antes de que llegue el formulario, incluso si el HTML se descarga por partes.
 try {
@@ -14,27 +14,27 @@ try {
     document.documentElement.dataset.resuming='1';
 } catch {}
 </script>
+<style id="fontStyle">@font-face{font-family:"Google Sans";font-weight:400 700;font-display:swap;src:url(data:font/woff2;base64,{{LETRA}}) format("woff2")}</style>
 <style id="passwordStyle">
 *{box-sizing:border-box}
-body{margin:0;color:#131d2b;background:#d6edf9;font:16px/1.45 "Trebuchet MS",Arial,sans-serif}
+body{margin:0;color:#1f1f1f;background:#f0f4f9;font:16px/1.45 "Google Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 main{width:min(1450px,100%);margin:auto;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:1fr;align-items:center;padding:clamp(20px,7svh,70px) 6%;gap:0}
-body:before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,#5284a51a 1px,transparent 1px),linear-gradient(#5284a51a 1px,transparent 1px);background-size:35px 35px;z-index:-1}
-section{position:relative;width:min(410px,93%);justify-self:center}
-form{padding:32px 38px 28px;border:1px solid #b8d5e5;border-radius:22px;box-shadow:0 10px 38px #204a6d14;background:white}
-h1{font:normal clamp(40px,4.2vw,64px)/1.04 Georgia,serif;letter-spacing:-.05em;margin:0 0 6px}
-p{margin:0 0 28px;color:#425669}
-label{display:block;font-weight:bold;font-size:14px;margin-bottom:8px}
-.campo{display:flex;border:1.5px solid #7d8f9e;border-radius:12px}
-.campo:focus-within{box-shadow:0 0 0 3px #a9d8f7;border-color:#1b3341}
+section{position:relative;width:min(448px,100%);justify-self:center}
+form{padding:40px 40px 36px;border-radius:28px;background:white}
+h1{font-weight:400;font-size:clamp(30px,2.8vw,36px);line-height:1.2;margin:0 0 6px}
+p{margin:0 0 28px;color:#444746}
+label{display:block;font-weight:500;font-size:14px;margin-bottom:8px}
+.campo{display:flex;border:1px solid #747775;border-radius:8px}
+.campo:focus-within{border-color:#0b57d0;box-shadow:inset 0 0 0 1px #0b57d0}
 input,button{font:inherit;color:inherit;border:0;background:none}
 input{width:100%;padding:14px 15px;outline:none}
-button{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:14px;font-weight:bold;padding:14px 15px}
-button[type=submit]{background:linear-gradient(110deg,#124d85,#1968a9);box-shadow:0 4px 12px #1259941c;color:white;border-radius:12px;margin-top:18px;width:100%}
-button[type=submit]:hover{box-shadow:0 6px 16px #12599433}
+button{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:14px;font-weight:500;padding:14px 15px}
+button[type=submit]{background:#0b57d0;color:white;border-radius:24px;margin-top:24px;width:100%;min-height:48px;padding-block:10px;font-size:15px}
+button[type=submit]:hover{box-shadow:0 1px 2px #0000004d,0 1px 3px 1px #00000026}
 button:disabled{cursor:wait}
 #ver{color:#53677c}
 #ver[aria-pressed=true] line{display:none}
-#aviso{color:#ac2437;font-size:14px;margin:12px 0 0}
+#aviso{color:#b3261e;font-size:14px;margin:12px 0 0}
 
 @media(max-width:760px) and (orientation:portrait){
  main{padding:4svh 18px}
@@ -76,21 +76,19 @@ button[type=submit]:disabled::after{content:"";width:15px;height:15px;border:2px
   button[type=submit]:hover svg{transform:translateX(4px)}
   button:active{transform:scale(.977)}
   button[type=submit]:disabled::after{animation:girar .7s linear infinite}
-  form:has(#aviso:not(:empty)) .campo{animation:error .3s ease-out;border-color:#ac2437}
+  form:has(#aviso:not(:empty)) .campo{animation:error .3s ease-out;border-color:#b3261e}
 }
 @media(max-width:760px) and (orientation:portrait){
   main{padding-inline:clamp(16px,5vw,36px)}
-  form{border-radius:20px;box-shadow:0 10px 24px #204a6d12}
+  form{border-radius:24px}
 }
 @media(max-height:600px) and (orientation:portrait){
   #aviso{font-size:12px}
 }
 input{min-width:0}
-form:has(#aviso:not(:empty)) .campo{border-color:#ac2437}
+form:has(#aviso:not(:empty)) .campo{border-color:#b3261e;box-shadow:inset 0 0 0 1px #b3261e}
 @media(max-width:760px){
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-  h1{font-family:inherit;font-weight:650;font-size:clamp(29px,4.6svh,40px);letter-spacing:-.045em}
-  .campo{background:#fcfdff}
+  h1{font-size:clamp(28px,4.2svh,36px)}
   #ver,button[type=submit]{min-height:44px}
   #clave{scroll-margin-bottom:84px}
 }
@@ -101,8 +99,8 @@ form:has(#aviso:not(:empty)) .campo{border-color:#ac2437}
 <section>
 <form>
 <h1>Intranet</h1>
-<p>Delegación de Estudiantes</p>
-<label for="clave">Contraseña de la delegación</label>
+<p>{{SUBTITULO}}</p>
+<label for="clave">Contraseña de acceso</label>
 <div class="campo"><input type="password" id="clave" aria-describedby="aviso" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
 <button type="button" id="ver" aria-label="Mostrar contraseña" aria-pressed="false">
 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><line x1="4" y1="4" x2="20" y2="20"/></svg>

@@ -38,7 +38,7 @@ class Drive:
         self.writes = []
         self.root = None
         self.folders = {
-            'curso-local': ('2025-2026 DEETSIADI', None),
+            'curso-local': ('2025-2026', None),
             'area-local': ('Área A', 'curso-local'),
             'tareas-local': ('Tareas', 'area-local'),
             'eventos-local': ('Calendario', 'area-local'),
@@ -50,6 +50,7 @@ class Drive:
         root = key == self.root
         write = self.owner or 'todo' in self.grants or key in self.grants
         return dict(id=key, name=name, mimeType=DIR, parents=[] if root else [parent or self.root],
+                    appProperties={'courseCatalog': 'local'} if key == 'curso-local' else {},
                     owners=[dict(permissionId='propietario')], ownedByMe=self.owner,
                     capabilities=dict(canListChildren=(not root or self.root_access),
                                       canAddChildren=write, canEdit=write, canShare=write, canTrash=write))

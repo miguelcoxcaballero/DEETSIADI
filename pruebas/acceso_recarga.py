@@ -45,7 +45,7 @@ with instalacion() as (browser, build, password):
     drive = Drive()
     page = login(browser, build, password, drive)
     page.locator('.tile').click()
-    page.locator('[data-tab="Tareas"]').click()
+    page.locator('#classHead [data-tab="Tareas"]').click()
     previous = build.read_bytes()
     publicar(build, password)
     assert previous != build.read_bytes()
@@ -113,6 +113,7 @@ with instalacion() as (browser, build, password):
                 Date.now = () => future;
             }''')
         if reason == 'bloqueo':
+            page.locator('#profile').click()
             page.locator('#lock').click()
             logged_out(page)
         if reason == 'navegación':

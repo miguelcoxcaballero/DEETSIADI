@@ -1,5 +1,7 @@
 """Compila una copia temporal y aísla las pruebas de la red y de las cuentas reales."""
 from contextlib import contextmanager
+import base64
+import json
 import os
 from pathlib import Path
 import secrets
@@ -31,13 +33,20 @@ def instalacion(*, simple=False):
                 (source / name).touch()
         elif (ROOT / 'fuente/app.js').is_file():
             (path / 'fuente').mkdir()
-            for name in ['index.html', 'app.js', 'estilo.css', 'llave']:
-                shutil.copyfile(ROOT / 'fuente' / name, path / 'fuente' / name)
+            for name in ['index.html', 'app.js', 'estilo.css', 'clase.js', 'clase.css']:
+                if (ROOT / 'fuente' / name).is_file():
+                    shutil.copyfile(ROOT / 'fuente' / name, path / 'fuente' / name)
         else:
             if not os.environ.get('DEETSIADI_CLAVE'):
                 raise SystemExit('Recupera fuente/ o configura DEETSIADI_CLAVE para esta prueba.')
             shutil.copyfile(ROOT / 'fuente.cifrado', path / 'fuente.cifrado')
             subprocess.run(['node', 'herramientas/descifrar.mjs'], cwd=path, check=True)
+        # La página efímera nunca contiene la configuración ni la llave de la organización.
+        (path / 'fuente/llave').write_bytes(base64.b64encode(secrets.token_bytes(32)))
+        (path / 'fuente/instancia.json').write_text(json.dumps({
+            'organizacion': 'Organización de prueba', 'subtitulo': 'Espacio de prueba',
+            'cliente': 'cliente-local', 'carpeta': 'raiz-de-pruebas', 'enlaces': []
+        }))
         password = secrets.token_urlsafe(24)
         subprocess.run(['node', 'herramientas/cifrar.mjs'], cwd=path, check=True,
                        env={**os.environ, 'DEETSIADI_CLAVE': password})

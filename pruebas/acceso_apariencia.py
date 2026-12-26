@@ -82,8 +82,8 @@ with instalacion() as (browser, build, password):
     expect(page.locator('#loginBackground img')).to_be_visible()
     assert page.evaluate('mediaURLs.size') == 1
     expect(page.locator('form h1')).to_have_text('Intranet')
-    expect(page.locator('form > p').first).to_have_text('Delegación de Estudiantes')
-    assert page.locator('[type=submit]').evaluate('b => getComputedStyle(b).backgroundColor') == 'rgb(18, 89, 148)'
+    expect(page.locator('form > p').first).to_have_text('Espacio de prueba')
+    assert page.locator('[type=submit]').evaluate('b => getComputedStyle(b).backgroundColor') == 'rgb(11, 87, 208)'
     assert not errors, errors
     print('Apariencia anterior incompleta OK')
     for accent, ink in [('#125994','#ffffff'), ('#808080','#ffffff'), ('#777777',None),

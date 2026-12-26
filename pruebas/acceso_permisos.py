@@ -44,7 +44,7 @@ with instalacion() as (browser, build, password):
         expect(page.locator(selector)).to_be_hidden()
     page.locator('.tile').click()
     expect(page.locator('#editGroup')).to_be_hidden()
-    expect(page.locator('#create')).to_be_hidden()
+    expect(page.locator('#create:visible, .createPill:visible')).to_have_count(0)
     assert not drive.writes
     page.close()
     print('Lector tras varios reintentos OK')
@@ -65,12 +65,14 @@ with instalacion() as (browser, build, password):
         page.locator('.tile').click()
         expect(page.locator('h1')).to_have_text('Área A')
         if mode == 'solo tareas':
-            page.locator('#create').click()
-            expect(page.locator('[data-new=Tarea]')).to_be_visible()
-            for selector in ['[data-new=Aviso]', '[data-new=Evento]', '#newSubgroup']:
+            expect(page.locator('.announce')).to_have_count(0)
+            page.locator('#classHead [data-tab="Tareas"]').click()
+            page.locator('#create:visible, .createPill:visible').first.click()
+            expect(page.locator('#composer [data-new=Tarea]')).to_be_visible()
+            for selector in ['#composer [data-new=Aviso]', '#composer [data-new=Evento]', '#newSubgroup']:
                 expect(page.locator(selector)).to_be_hidden()
         elif mode == 'sin escritura':
-            expect(page.locator('#create')).to_be_hidden()
+            expect(page.locator('#create:visible, .createPill:visible')).to_have_count(0)
         assert not drive.writes
         page.close()
         print(mode, 'OK')
