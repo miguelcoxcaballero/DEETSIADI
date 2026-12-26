@@ -214,13 +214,13 @@ form:has(#aviso:not(:empty)) .campo{border-color:#b3261e;box-shadow:inset 0 0 0 
       script.type='module';
       script.textContent=source.textContent;
       source.remove();
-      clearLogin?.();
+      const appearance=clearLogin?.();
       document.removeEventListener('visibilitychange',alCambiar);
       window.removeEventListener('pagehide',ocultar);
       document.getElementById('passwordStyle').replaceWith(gateStyle,appStyle);
       document.body.replaceChildren(...next.body.childNodes);
-      // Compartir la portada pública con el paso de Google sin depender de una escritura local.
-      window.deleResume={key,session,portada:builtLook};
+      // Compartir la portada y su lectura en curso solo hasta el paso de Google.
+      window.deleResume={key,session,portada:builtLook,appearance};
       document.body.append(script);
     } catch {
       salida?.cancel();

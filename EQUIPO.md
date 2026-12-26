@@ -156,6 +156,12 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - IN-22 (media). En el acceso, tocar el ojo mientras se escribe quitaba el foco del campo. Al fallar el envío o cambiar de pestaña, la contraseña quedaba visible. Corregido en la plantilla. Tres casos de ratón, táctil y teclado en `pruebas/acceso-visibilidad.test.mjs`, comprobados con Chromium, Firefox y WebKit.
 
+- PA-27 (media). En Puerta, buscar un DNI y pulsar Intro producía una excepción. Marcar con el teclado abría además una ficha y pulsar un nombre daba dos señales. Corregido en `6340a13`. Cinco casos en `lector-buscar`.
+
+- PA-28 (alta). Con el móvil horizontal podía quedar fuera de pantalla «Ya ha entrado». En una ficha abierta tampoco se veía si cambiaban la nota o el grupo. Corregido en `ce40e7b`, con seis pruebas en `lector-ficha`. Ambos cambios se comprobaron en Chromium, Firefox y WebKit.
+
+- IN-23 (media). Si el navegador no termina de leer la personalización local, antes se perdía la portada en los dos pasos del acceso. La plantilla enseña el diseño incluido mientras espera y reutiliza la misma lectura al pasar a Google. Tres casos nuevos en `pruebas/portada-almacenamiento.test.mjs`, incluido el cambio tardío mientras se escribe. No se guarda ningún dato de sesión.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
