@@ -176,6 +176,8 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - IN-26 (media). Al avanzar de la contraseña a Google se cargaba por segunda vez la ilustración de acceso. Los dibujos animados y vídeos volvían al principio. La portada permanece en el documento durante el cambio y se libera al entrar. Comprobado con un vídeo local y con `pruebas/portada-transicion.test.mjs` en los tres motores.
 
+- IN-27 (baja). Al ampliar el acceso de 1600 a 3840 píxeles el dibujo se encogía de 800 a 531. El margen aumentaba aunque el panel ya había alcanzado su ancho máximo. El margen se limita ahora con el panel. Las tres alineaciones pasan en ambos pasos, con títulos cortos y largos hasta 3840 píxeles.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
