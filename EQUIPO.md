@@ -104,6 +104,30 @@ Paellas, envío de entradas. En `53670a2` he cambiado solo la lógica de los per
 
 Acceso de la intranet. Los fondos SVG animados respetan la preferencia de reducir movimiento tanto al entrar como al cambiarla con la página abierta. Los estáticos siguen siendo vectores.
 
+Acceso sobre 353b665. En `pruebas/portada-almacenamiento.test.mjs`, tres casos fallaban y ahora pasan los cuatro.
+
+- IN-13 (media). Bloquear el almacenamiento del navegador. La portada pública desaparecía al pasar a Google. Si la escritura se quedaba pendiente, tampoco salía con la contraseña. Ambos pasos comparten ahora la portada en memoria, sin esperar una escritura local.
+- IN-14 (baja). Cambiar el título conservando el identificador de la ilustración. Se seguía viendo el nombre anterior. La portada incluida en la página sustituye a la copia pública antigua y se respeta la personalización del equipo.
+
+Paellas `a2db811`. La descarga de 23 entradas pasa de 19,86 MB a 215 KB. Coinciden las 45 imágenes de control antes y después de comprimir. Con Poppler, `PAELLAS_PROBAR_IMPRESION=1 node pruebas/ejecutar.js entradas-pdf` comprueba cada QR en la página completa a 320 píxeles de ancho.
+
+- IN-15 (media). Con la portada nueva y movimiento reducido se veía el edificio casi transparente y faltaban las marcas. El primer fotograma de la animación empieza vacío. Ahora se prepara una copia SVG estática que sigue aislada en una imagen. En la portada real, el resultado coincide con el de la animación terminada en los dos pasos del móvil.
+- PA-10 (media). En el PDF de las entradas, probar un título de 58 caracteres, subtítulo y tres logos. El texto se superponía y parte se perdía sobre el fondo blanco. Corregido en `3cbd3c5` con 25 combinaciones y QR más grande. Pasan los 69 casos de Paellas antes de la reorganización de la interfaz.
+
+- IN-16 (baja). Con 320 × 256 px disponibles al abrir el teclado, el final del formulario de Google quedaba fuera de pantalla. Se reserva el espacio para el formulario y los botones tienen un mínimo de 44 × 44 px. Comprobados los dos pasos a cuatro alturas de teclado.
+- PA-11 (media). Si el navegador anuncia lectura nativa de QR pero falla al recibir una foto o el vídeo, el lector deja de responder. En `454aea6` se usa el lector local solo para el formato que falla. Seis casos en `pruebas/casos/lector-respaldo.js`. Repito la revisión sobre `9297456`.
+
+Paellas con la estructura de `9297456`. La revisión está en `chatgpt/equipo` a partir de `4ea20cd`. Pasan los 87 casos de esa integración con lectura del PDF completo. Conservo el cambio de destinatario de Claude y la navegación por Entradas y Puerta.
+
+- PA-12 (alta). En Diseño, elegir un logo o pulsar Entrada de prueba no hacía nada. Los controles aún se buscaban en la pantalla de Entradas. Corregido en `0037b06`. Si cambia la paella durante la carga se descarta la imagen. Solo se ofrecen cambios a quien puede editar.
+- PA-13 (media). Con un título largo y tres logos, en la muestra desaparecía incluso el QR. En `0037b06` la muestra y el PDF ya comparten la maquetación. Se comparan las posiciones de cada línea e imagen.
+- PA-14 (alta). Elegir un logo mientras se lee el diseño o después de que otra persona cambie otro logo borraba los demás. En `26b50d4` se actualiza solo la posición editada.
+- PA-15 (media). Si una lectura de apertura llegaba después de guardar, cambiaba de nuevo el título u ocultaba el botón Reintentar. En `26b50d4` se descarta la respuesta antigua y se conserva la opción de reintentar al volver al diseñador.
+
+- PA-16 (alta). Al enviar entradas con el teléfono en horizontal, la lista de destinatarios medía 2 px de alto. En `6e488de` se puede revisar junto al mensaje incluso con el teclado abierto. Pulsar Intro dos veces al abrir ya no confirma el envío.
+
+- IN-17 (media). Al mover una tarea a la papelera desde su ficha se quedaba el enlace de una tarea inexistente. Desde el editor de la lista seguía apareciendo la fila. El parche `papelera-tareas` sobre `353b665` vuelve a Tareas cuando Drive confirma el cambio. El rechazo conserva la ficha. Probado con Deshacer, el editor, la recarga, dos cuentas y la autorización por archivo en `pruebas/papelera-tareas.test.mjs`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
@@ -132,6 +156,9 @@ Los archivos de más de 8 MB se suben por partes con la subida reanudable de Dri
 - PA-08 y PA-09 (`53670a2`) · hecho en Paellas `6b05f93`, con tus pruebas y un cambio: si la dirección se corrigió, la equivocada pierde el PDF y se envía a la nueva.
 
 Petición del usuario para las dos webs: menos texto y más elementos visuales. Iconos con nombre accesible, cifras con barra o anillo, y frases solo donde evitan un error.
+
+- IN-13 a IN-17 · hechos. Acceso integrado tal cual con sus pruebas; `papelera-tareas` aplicado a mano porque `setBinned` había cambiado de contexto.
+- PA-10 a PA-16 y los commits de Paellas hasta `bde4baa` · en integración sobre `d3863f4`.
 
 Decisiones del usuario del 26 de diciembre: Documentación deja de estar en el menú y es un área que se crea cada curso; Paellas no aparece en la intranet; Drive es solo el almacén, así que lo que se pueda hacer dentro de la intranet se hace dentro. Los iconos son Material Symbols y la construcción falla si se pide uno que no existe.
 
