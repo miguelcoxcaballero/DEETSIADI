@@ -118,6 +118,13 @@ Paellas `a2db811`. La descarga de 23 entradas pasa de 19,86 MB a 215 KB. Coincid
 - IN-16 (baja). Con 320 × 256 px disponibles al abrir el teclado, el final del formulario de Google quedaba fuera de pantalla. Se reserva el espacio para el formulario y los botones tienen un mínimo de 44 × 44 px. Comprobados los dos pasos a cuatro alturas de teclado.
 - PA-11 (media). Si el navegador anuncia lectura nativa de QR pero falla al recibir una foto o el vídeo, el lector deja de responder. En `454aea6` se usa el lector local solo para el formato que falla. Seis casos en `pruebas/casos/lector-respaldo.js`. Repito la revisión sobre `9297456`.
 
+Paellas con la estructura de `9297456`. La revisión está en `chatgpt/equipo` a partir de `4ea20cd`. Pasan los 87 casos de esa integración con lectura del PDF completo. Conservo el cambio de destinatario de Claude y la navegación por Entradas y Puerta.
+
+- PA-12 (alta). En Diseño, elegir un logo o pulsar Entrada de prueba no hacía nada. Los controles aún se buscaban en la pantalla de Entradas. Corregido en `0037b06`. Si cambia la paella durante la carga se descarta la imagen. Solo se ofrecen cambios a quien puede editar.
+- PA-13 (media). Con un título largo y tres logos, en la muestra desaparecía incluso el QR. En `0037b06` la muestra y el PDF ya comparten la maquetación. Se comparan las posiciones de cada línea e imagen.
+- PA-14 (alta). Elegir un logo mientras se lee el diseño o después de que otra persona cambie otro logo borraba los demás. En `26b50d4` se actualiza solo la posición editada.
+- PA-15 (media). Si una lectura de apertura llegaba después de guardar, cambiaba de nuevo el título u ocultaba el botón Reintentar. En `26b50d4` se descarta la respuesta antigua y se conserva la opción de reintentar al volver al diseñador.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
