@@ -244,6 +244,14 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - PA-50 (alta, `48e08d0`). Cambiar el correo, el código o la carpeta mientras Drive tarda en confirmar la retirada de un permiso. La espera repetía la consulta del PDF pero mantenía el destinatario anterior. Ahora se revisan juntos en cada intento. Seis casos nuevos de `entradas-revision.js` pasan en los tres motores, tanto en Mi unidad como en unidades compartidas.
 
+- PA-51 (alta, `e9bea67`). Mover, sustituir o enviar a la papelera el diseño mientras se edita una paella. Se leía y se podía escribir sobre el archivo anterior. Se comprueban la carpeta, la hoja y la revisión, y se conserva el borrador si cambian durante la descarga. La confirmación de sustitución solo sirve para la versión dañada que se acaba de ver. Doce casos de `entradas-ubicacion.js` pasan en Chromium, Firefox y WebKit.
+
+- PA-52 (media, `8f94024`). Dos cuentas crean a la vez el diseño de la misma paella. Si Drive devuelve ambas copias, la segunda comprueba permisos, ubicación y revisión, mueve a la papelera solo su propio duplicado intacto y aplica sus campos al primero. Si hay copias previas se conservan. Siete casos de `entradas-coedicion.js` pasan en los tres motores. Drive no garantiza una transacción entre equipos.
+
+- PA-53 (alta, `f8a6f06`, sobre `7e80edd`). Entrar por Ajustes, Archivos y una hoja de otra tanda en una subcarpeta. El diseño abría la plantilla de la raíz y el envío podía seguir la hoja si se movía antes de confirmar. Ambos usan la carpeta desde la que se abrió la hoja. Tres casos nuevos en los tres motores y trece comprobaciones de envío en Chromium.
+
+- IN-43 (media, parche `botones-en-uso`, sobre `7f86ed2`). Recibir una actualización de la tarea entre pulsar Crear u Opciones y soltar el botón o Espacio. La vista sustituía el control y se perdía el clic. Se aplaza el repintado hasta completar el gesto, con salida al cancelar o perder el foco. La comprobación de acceso a la raíz sigue activa. Cuatro fallos reproducidos, seis casos de `pulsaciones.test.mjs` en los tres motores y 21 pruebas relacionadas en Chromium.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
