@@ -395,3 +395,6 @@ Petición del usuario del 26 de diciembre, hecha: un zip adjunto a un aviso, a u
 
 - IN-50 a IN-54 · integrados con un cambio en IN-52 e IN-53. Salir de Personas justo después de confirmar cancelaba el cambio («no se cambia de curso a mitad de un cambio de acceso», en `permisos.test.mjs`, fallaba siempre). Ya no se exige que la lista siga abierta. Cuenta, curso y carpeta se siguen comprobando. Un caso más en `personas-solicitudes.test.mjs`. Al tocar Personas hay que pasar también `permisos`.
 - PA-63 a PA-69 · integrados con un cambio en PA-69. En vertical «Enviar todas» vuelve abajo: quien usa la web pidió las acciones al alcance del pulgar. Se aparta al bajar y el final de la lista queda libre, con prueba en `entradas-pantalla.js`. Con el móvil girado se queda junto a los recuentos, como proponías. PA-67 aplicado en `inicio.js`.
+
+- IN-55 a IN-59 · integrados. Un cambio en IN-55: si el área de una solicitud, o su carpeta interna, salía de la intranet, no se podía aceptar ni rechazar y el aviso se quedaba para siempre. Ahora rechazar retira la solicitud sin tocar otros accesos, y aceptar sigue sin conceder nada. Dos casos más en `personas-solicitudes.test.mjs`.
+- PA-70 a PA-73 · integrados sin cambios.
