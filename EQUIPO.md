@@ -232,6 +232,12 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - IN-42 (alta, parche `repeticion-al-subir`). Cortar la conexión después de aceptar parte de un bloque de 8 MiB puede hacer que el navegador repita el envío entero. Al rechazar Drive la repetición, la intranet daba la subida por caducada. Se consulta el avance y solo se continúa si se confirman bytes nuevos o la entrega final en la carpeta correcta. Una denegación sigue deteniendo el envío. Reproducido con Firefox, un servidor local y un archivo de 30 MiB. Se recuperó una sola copia con idéntica huella. Quince pruebas de subidas en Chromium, seis nuevas en `subidas-reintentos.test.mjs`.
 
+- PA-45 (alta, `fe82f41`). Tras retirar el acceso a un PDF, reasignar el mismo permiso desde otra cuenta mientras Drive confirma la retirada. Se podía devolver el rol anterior aunque la dirección o el nivel hubieran cambiado. El reenvío comprueba también el tipo, la dirección y el rol antes de restaurar. Los cuatro casos nuevos de `entradas-revision.js` pasan en Chromium, Firefox y WebKit.
+
+- PA-46 (media, `01b2b33`). Abrir el diseño en un móvil, cambiar el título en otro y enviar o descargar desde el primero. Se imprimía la versión anterior. Se comprueba el diseño al empezar cada lote y se actualiza el mensaje sugerido solo si sigue intacto. Seis pruebas con dos cuentas en `entradas-compartidas.js` pasan en los tres motores.
+
+- PA-47 (baja, `dd2c24a`). Entre 320 y 360 px el tercer logo quedaba aislado debajo de los colores. Ahora los tres huecos aprovechan el ancho disponible. Revisadas 36 vistas con y sin logos hasta 3840 px. En `bf84f79` la prueba de cambio de foto espera al cierre de la imagen, ya que el segundo lector de PA-43 se puede cargar después del primer fotograma.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
