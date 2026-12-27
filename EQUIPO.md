@@ -486,6 +486,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-107 (media, acceso). Activar la reducción de movimiento y usar una portada SVG que empieza transparente y aparece con `fill="freeze"`. La ilustración desaparecía en ambos pasos. Se conserva el estado final de visibilidad de las apariciones locales y el dibujo inicial de los bucles. Probado con `portada-estatica` y capturas desde 320 hasta 3840 px.
 
+- IN-108 (media, parche `interrumpir-lecturas-al-salir` tras IN-106). Al recargar con lecturas pendientes, WebKit avisaba de fallos de acceso y podían quedar reintentos de Drive. La propuesta cancela solo las lecturas al salir. Si la navegación se cancela, se pueden volver a hacer consultas. Se comprueba en `actualizacion-salida` y con recargas consecutivas bajo latencia simulada.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
