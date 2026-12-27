@@ -29,7 +29,19 @@ async function stillSVG(file){
   const xml=new DOMParser().parseFromString(text,'image/svg+xml');
   const svg=xml.documentElement;
   if(svg.localName!=='svg'||svg.namespaceURI!=='http://www.w3.org/2000/svg')return file;
-  for(const node of svg.querySelectorAll('animate,animateMotion,animateTransform,animateColor,set,discard'))node.remove();
+  const visibility=['opacity','visibility','display','fill-opacity','stroke-opacity'];
+  for(const node of svg.querySelectorAll('animate,animateMotion,animateTransform,animateColor,set,discard')){
+    // Una entrada SVG puede partir de opacity="0". Conservar el estado final
+    // de las apariciones locales, y el dibujo original si la animación se repite sin fin.
+    const attribute=node.getAttribute('attributeName');
+    if(visibility.includes(attribute)&&node.matches('animate[fill=freeze],set[fill=freeze]')&&
+      !node.hasAttribute('href')&&!node.hasAttribute('xlink:href')&&
+      !node.matches('[repeatCount=indefinite],[repeatDur=indefinite],[begin=indefinite]')){
+      const end=node.getAttribute('values')?.split(';').filter(s=>s.trim()).at(-1)||node.getAttribute('to');
+      if(end)node.parentElement.style?.setProperty(attribute,end);
+    }
+    node.remove();
+  }
   const style=xml.createElementNS(svg.namespaceURI,'style');
   style.textContent=':root,:root *{animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}';
   svg.append(style);
