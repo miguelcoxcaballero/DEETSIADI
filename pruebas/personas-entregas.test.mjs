@@ -69,16 +69,21 @@ for (const general of [false, true]) {
   }
 }
 
+function masEntregas(d, entrega, titular, admin, total) {
+  const tarea = d.archivos.get(entrega.parents[0]), entregas = [entrega];
+  for (let i = 1; i < total; i++) {
+    const padre = d.crear(admin, 'Informe ' + i, tarea.parents[0], { appProperties: { ...tarea.appProperties } });
+    const id = d.crear(admin, entrega.name, padre, { limitada: true, app: new Set([admin]), appProperties: { ...entrega.appProperties } });
+    d.dar(id, titular, 'writer');
+    entregas.push(d.archivos.get(id));
+  }
+  return entregas;
+}
+
 test('al perder la coordinación durante un reparto no se vuelven a abrir las entregas pendientes',
   { skip: !hayFuente }, async t => {
     const { p, d, carpeta, entrega, email, titular, admin } = await promocion(t, false);
-    const tarea = d.archivos.get(entrega.parents[0]), entregas = [entrega];
-    for (let i = 1; i < 7; i++) {
-      const padre = d.crear(admin, 'Informe ' + i, tarea.parents[0], { appProperties: { ...tarea.appProperties } });
-      const id = d.crear(admin, entrega.name, padre, { limitada: true, app: new Set([admin]), appProperties: { ...entrega.appProperties } });
-      d.dar(id, titular, 'writer');
-      entregas.push(d.archivos.get(id));
-    }
+    const entregas = masEntregas(d, entrega, titular, admin, 7);
     const atender = d.atender.bind(d);
     let compartidas = 0, retirada = false;
     d.atender = pet => {
@@ -224,3 +229,37 @@ test('un cambio de cuenta con el mismo correo durante la invitación no da acces
     assert.equal(d.rol(entrega, email), undefined);
     sinErrores(p);
   });
+
+for (const general of [false, true]) {
+  for (const invitar of [false, true]) {
+    const modo = (invitar ? 'invitar a ' : 'promover para ') + (general ? 'administrar' : 'coordinar');
+    test('al ' + modo + ' se reintenta solo la entrega pendiente al volver de Google',
+      { skip: !hayFuente }, async t => {
+        const { p, d, carpeta, entrega, email, titular, admin } = await promocion(t, general, invitar);
+        const entregas = masEntregas(d, entrega, titular, admin, 3);
+        entregas[2].app.delete(admin);
+        const desde = d.registro.length;
+        await p.click(invitar ? '#invitePanel [type=submit]' : '#ask .primary');
+        await p.waitForSelector('#manageAccess[open]', { timeout: 18000 });
+        const limite = Date.now() + 8000;
+        while (!entregas.slice(0, 2).every(f => d.rol(f, email) === 'writer')) {
+          assert.ok(Date.now() < limite, 'compartir las dos primeras entregas');
+          await p.waitForTimeout(50);
+        }
+        assert.equal(d.rol(entregas[2], email), undefined);
+        const correos = d.correos.length;
+        // La otra coordinación acaba de cambiar la primera entrega a solo lectura.
+        d.dar(entrega.id, email, 'reader');
+        d.tocar(entrega);
+        await aceptarGestion(p);
+        await aviso(p, invitar ? 'ya está dentro' : general ? 'ya administra' : 'ya coordina', 20000);
+        assert.equal(d.rol(carpeta, email), 'writer');
+        assert.deepEqual(entregas.map(f => d.rol(f, email)), ['reader', 'writer', 'writer']);
+        const envios = d.registro.slice(desde).filter(r => r.method === 'POST');
+        assert.deepEqual(entregas.map(f => envios.filter(r => r.ruta === '/files/' + f.id + '/permissions').length), [1, 1, 2]);
+        assert.equal(d.correos.length, correos);
+        assert.ok(entregas.every(f => d.rol(f, titular) === 'writer'));
+        sinErrores(p);
+      });
+  }
+}

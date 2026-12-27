@@ -342,6 +342,10 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-77 (alta, `e545d5d`). Descargar o enviar con el generador de PDF o QR incompleto marcaba entradas como emitidas. La primera descarga también podía salir con el título anterior si se editaba durante la carga. Se comprueba que los generadores estén listos y se espera el guardado antes de emitir. Seis casos en `entradas-librerias.js`.
 
+- IN-64 (alta, parche `reparto-confirmado` tras IN-63). Al invitar o ascender a coordinación o administración, autorizar la tercera entrega y pasar la primera a lectura desde otro dispositivo. Se repetían los permisos ya concedidos. El reparto y el alta comparten la comprobación por carpeta y persona. Cuatro casos en `personas-entregas.test.mjs`.
+
+- PA-78 (media, `45c3f6d`). Dejar sin respuesta la primera descarga del generador de PDF, del QR o del lector. Se bloqueaba el envío o seguía la cámara encendida. Tras 15 segundos se puede reintentar sin esperar la descarga anterior. Tres casos en `entradas-librerias.js`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
