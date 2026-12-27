@@ -130,3 +130,43 @@ for (const conTarea of [false, true]) {
       sinErrores(p);
     });
 }
+
+// Drive puede no enviar la revisión a quien solo tiene lectura.
+for (const accion of ['papelera', 'edición']) {
+  test('quien solo puede leer también respeta la ' + accion + ' si no recibe la revisión', { skip: !hayFuente }, async t => {
+    const m = await montar();
+    t.after(() => m.cerrar());
+    const d = m.drive, original = d.archivos.get(d.ids.tareaVieja), area = d.archivos.get(d.ids.comu);
+    const coordina = area.permisos.find(x => x.role === 'writer').email;
+    const lee = d.archivos.get(d.ids.raiz).permisos.find(x => x.role === 'reader' && d.rol(area, x.email) === 'reader').email;
+    const atender = d.atender.bind(d);
+    d.atender = pet => {
+      const datos = atender(pet);
+      if (pet.method === 'GET' && new URL(pet.url).searchParams.get('fields')?.includes('headRevisionId') && d.fichas.get(pet.token).email === coordina)
+        for (const f of datos.files || [datos]) if (f.id === original.id) f.headRevisionId = 'primera';
+      return datos;
+    };
+    const c = await m.entrar(coordina);
+    await abrirArea(c, 'comu', 'Tareas');
+    await abrirTarea(c, titulo);
+    await c.click('#task [data-options]');
+    if (accion === 'papelera') {
+      await c.click('#commands [data-bin]');
+      await aviso(c, 'En la papelera');
+    } else {
+      await c.click('#commands [data-edit]');
+      await c.fill('#entry [name=title]', nuevo);
+      await c.click('#entry [type=submit]');
+      await c.waitForSelector('#task h1:has-text("' + nuevo + '")');
+    }
+    const marca = [...d.archivos.values()].find(f => f.appProperties.post === original.id && (f.appProperties.deleBin || f.appProperties.deleEdit));
+    assert.equal(marca.appProperties.postRevision, 'primera');
+    original.version++;
+    const p = await m.entrar(lee);
+    await abrirArea(p, 'comu', 'Tareas');
+    await p.waitForSelector('body[data-view=Tareas] main:not(.loading)');
+    assert.equal(await p.locator(fila).count(), 0);
+    if (accion === 'edición') await p.waitForSelector('.row-card:has-text("' + nuevo + '")');
+    sinErrores(c, p);
+  });
+}
