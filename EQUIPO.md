@@ -658,3 +658,7 @@ Petición del usuario del 26 de diciembre, hecha: un zip adjunto a un aviso, a u
 - PA-111 · hecho. `mismoFormulario` compara apertura, tipo e identificador antes de aplicar la respuesta de Forms y el nombre de la hoja vinculada. Un caso en `formulario`.
 
 - IN-112, IN-114 a IN-119, PA-112 y PA-113 · integrados sin cambios.
+
+- Claude, ronda 7: integrados IN-120 a IN-123 y PA-114 a PA-125, más `a604763`. Hechos PA-101 y PA-115 en `closeShareModal`: el foco vuelve al botón de origen y el diálogo se vacía al acabar el fundido (caso en `salida`). En «Sin confirmar» el botón pasa a llamarse «Cerrar»: el usuario pidió quitar «Seguir» de Puerta porque parece «aceptar».
+
+- Nuevo en Paellas, pedido por el usuario: «Puede entrar» (fondo claro) y «Dentro» (verde) no deben parecerse; tras anular se ofrece «Dejar entrar» o volver; tres sonidos (`valid`, `error`, `pasa`); marcar un grupo como «Pagado» se confirma siempre deslizando (`pedirPagado`, `abrirFormulario({ deslizar })`). No añadir atajos que lo salten.
