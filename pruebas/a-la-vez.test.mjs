@@ -83,3 +83,86 @@ test('si otra persona la ha llevado a la papelera, lo dice y no borra lo escrito
   assert.equal(await j.inputValue('#entry [name=text]'), 'casi listo');
   sinErrores(c, j);
 });
+
+// El segundo guardado ya parte del primero. No son dos ediciones a la vez.
+const consulta = p => p.waitForResponse(r => new URL(r.url()).searchParams.get('q')?.includes('deleItem'));
+const esperarAvisoAnterior = p => p.waitForFunction(() => !document.querySelector('#toast').matches(':popover-open'));
+const tareaActual = m => [...m.drive.archivos.values()].find(f => /Doble/.test(f.name) && f.appProperties?.deleItem === '1');
+const dosConsultas = async p => { await consulta(p); await consulta(p); };
+test('retirar una asignación recién hecha no debe dar acceso de nuevo', { skip: !hayFuente }, async t => {
+  const { m, c, j } = await dos(t);
+  await editar(c);
+  await c.fill('#entry [name=title]', 'Doble revisada');
+  await c.click('#assignOpen');
+  await c.check(`.pickList input[value="${L}"]`);
+  await c.click('#assignPanel .primary');
+  await esperarAvisoAnterior(c);
+  await guardar(c);
+  await titulo(j, 'Doble revisada');
+  await aviso(c, 'Tarea asignada');
+  const propia = personales(m.drive, 'Doble revisada').carpetas.find(f => f.appProperties.persona === L);
+  assert.equal(m.drive.rol(propia, L), 'writer');
+  await editar(j);
+  assert.equal(await j.inputValue('#entry [name=title]'), 'Doble revisada');
+  await j.fill('#entry [name=title]', 'Doble');
+  await j.click('#assignOpen');
+  const persona = j.locator(`.pickList input[value="${L}"]`);
+  assert.ok(await persona.isChecked());
+  await persona.uncheck();
+  await j.click('#assignPanel .primary');
+  await guardar(j);
+  await aviso(j, 'Tarea asignada');
+  await dosConsultas(c);
+  assert.ok(!guardado(m).includes(L), 'se volvió a asignar la tarea');
+  assert.match(guardado(m), /^Tarea: Doble\n/);
+  const carpetas = [...m.drive.archivos.values()].filter(f => f.appProperties.persona === L);
+  assert.ok(carpetas.length);
+  assert.ok(carpetas.every(f => !f.permisos.some(p => p.email === L)), 'se devolvió el permiso en Drive');
+  await titulo(c, 'Doble');
+  sinErrores(c, j);
+});
+
+test('una corrección manual en Drive justo después de guardar tampoco se deshace', { skip: !hayFuente }, async t => {
+  const { m, c } = await dos(t);
+  const original = guardado(m);
+  await editar(c);
+  await c.fill('#entry [name=text]', 'cambio temporal');
+  await esperarAvisoAnterior(c);
+  await guardar(c);
+  await aviso(c, 'Tarea asignada');
+  assert.match(guardado(m), /cambio temporal/);
+  const f = tareaActual(m);
+  f.contenido = Buffer.from(original);
+  m.drive.tocar(f);
+  const version = f.version;
+  await dosConsultas(c);
+  assert.equal(guardado(m), original);
+  assert.equal(f.version, version);
+  sinErrores(c);
+});
+
+test('una tarea antigua puede volver al título anterior sin crear una tercera edición', { skip: !hayFuente }, async t => {
+  const m = await montar();
+  t.after(() => m.cerrar());
+  const anterior = 'Cartel de la jornada', nuevo = 'Cartel para redes';
+  const [c, j] = await Promise.all([C, J].map(async e => {
+    const p = await seguro(await m.entrar(e));
+    await abrirArea(p, 'comu', 'Tareas');
+    await abrirTarea(p, anterior);
+    return p;
+  }));
+  await editar(c);
+  await c.fill('#entry [name=title]', nuevo);
+  await guardar(c);
+  await titulo(j, nuevo);
+  await editar(j);
+  assert.equal(await j.inputValue('#entry [name=title]'), nuevo);
+  await j.fill('#entry [name=title]', anterior);
+  await guardar(j);
+  await titulo(j, anterior);
+  await dosConsultas(c);
+  const versiones = [...m.drive.archivos.values()].filter(f => f.appProperties.deleEdit && f.appProperties.post === m.drive.ids.tareaVieja);
+  assert.equal(versiones.length, 2);
+  await titulo(c, anterior);
+  sinErrores(c, j);
+});

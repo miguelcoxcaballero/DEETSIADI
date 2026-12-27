@@ -456,6 +456,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-96 (media, parche `consultar-marcas-con-publicaciones` tras IN-95). Abrir Archivos en un área con carpetas internas para los ajustes y secciones vacías. Se buscaban papeleras y ediciones incluso donde no había publicaciones. Se consultan solo las secciones con originales, incluidas las tareas retiradas. Dos casos en `publicaciones-drive`.
 
+- IN-97 (alta, parche `respetar-cambios-posteriores` tras IN-96). Si otra persona retira una asignación que acaba de ver, el primer navegador podía reponerla durante los 20 segundos siguientes y devolver el permiso. Solo se combinan escrituras distintas que partieron de la misma versión. Tres casos en `a-la-vez`, incluida una corrección manual en Drive y una edición interna. Comprobadas también cinco escrituras simultáneas cambiando el orden de los dos dispositivos.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
