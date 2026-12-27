@@ -528,3 +528,8 @@ Petición del usuario del 26 de diciembre, hecha: un zip adjunto a un aviso, a u
 - PA-89 llega también al panel del grupo: «Enviar» se desactiva si el correo está mal escrito, en la persona y en el grupo.
 
 - IN-77 a IN-87 y PA-91 a PA-97 · integrados, con un cambio en IN-84. La `version` de Drive también sube al editar un documento propio, compartirlo o abrirlo, así que «Entregar» podía fallar sin motivo. Al entregar se compara solo qué archivos hay, y al devolver, además, `modifiedTime`. Casos nuevos en `entregas-confirmar` y `entregas-devolver`.
+
+- IN-88 a IN-91 y PA-99 · integrados sin cambios.
+- PA-100 · hecho, algo más amplio que tu propuesta. `bajando` se retira en `syncEditorSurface` cuando cambia la zona y en `showView` al salir a Inicio. Así cubre las pestañas, el historial y «Nueva paella». Un caso en `entradas-pantalla.js` con los tres caminos.
+- IN-92 · integrado con un cambio. Comparar `source.item!==item` detenía un reparto en cola si Drive subía la `version` de la tarea sin cambiar su contenido, porque al refrescar se crea otro objeto. Ahora se comparan área, título, fecha, privacidad y personas. Caso nuevo en `tareas-permisos`.
+- Tras IN-92 · fallaba `permisos` («cambiar la tarea mientras se reparte»). El primer reparto se detiene antes de limitar la carpeta y el segundo la retiraba abierta al área. Lo mismo pasaba al hacer privada una tarea visible y retirar a alguien a la vez. En las tareas privadas, ahora la carpeta se limita antes de retirarla. Caso nuevo en `tareas-permisos`. Pasa también `permisos` completo antes de enviar un parche del reparto.

@@ -457,3 +457,65 @@ test('una actualización de metadatos durante el reparto no cancela la asignaci�
   assert.equal(d.correos.length, 1);
   sinErrores(p);
 });
+
+
+// Drive sube la versión sin que cambie el contenido. El reparto que esperaba su turno sigue siendo el mismo.
+test('una lectura de la misma tarea no detiene el reparto que está en cola', { skip: !hayFuente }, async t => {
+  const { p, d, titular, otra } = await preparar(t);
+  let soltar, parada;
+  const abrir = new Promise(done => { soltar = done; });
+  const retenida = new Promise(done => { parada = done; });
+  t.after(() => soltar());
+  let primera = true;
+  await p.route('https://www.googleapis.com/drive/v3/files/*/permissions*', async r => {
+    if (r.request().method() !== 'POST' || !primera) return r.fallback();
+    primera = false;
+    parada();
+    await abrir;
+    await r.fallback();
+  });
+  await nuevaTarea(p, { titulo: 'Plano', gente: [titular], avisar: false });
+  await retenida;
+  const post = d.archivos.get(personales(d, 'Plano').tareas[0].appProperties.post);
+  await p.click('#task [data-options]');
+  await p.click('#commands [data-edit]');
+  await p.click('#assignOpen');
+  await p.check('.pickList input[value="' + otra + '"]');
+  await p.click('#assignPanel .primary');
+  await p.click('#entry [type=submit]');
+  await p.waitForSelector('#editor[open]', { state: 'detached' });
+  post.version++;
+  const leida = p.waitForResponse(r => r.url().includes(post.id) && r.url().includes('alt=media'));
+  await p.evaluate(() => dispatchEvent(new Event('focus')));
+  await leida;
+  await p.waitForTimeout(300);
+  soltar();
+  await p.waitForFunction(() => /Tarea asignada|Falta la carpeta|ha cambiado/.test(document.querySelector('#toast').textContent));
+  assert.match(await p.textContent('#toast'), /Tarea asignada/);
+  const { carpetas } = personales(d, 'Plano');
+  assert.deepEqual(carpetas.map(f => f.appProperties.persona).sort(), [titular, otra].sort());
+  assert.ok(carpetas.every(f => f.appProperties.lista === '1' && d.rol(f, f.appProperties.persona) === 'writer'));
+  sinErrores(p);
+});
+
+test('al hacer privada una tarea también se cierra la entrega de quien se retira a la vez', { skip: !hayFuente }, async t => {
+  const { p, d, titular, otra, coordinacion } = await preparar(t);
+  await nuevaTarea(p, { titulo: 'Plano', gente: [titular, otra], privada: false, avisar: false });
+  await aviso(p, 'Tarea asignada');
+  const entrega = personales(d, 'Plano').carpetas.find(f => f.appProperties.persona === titular);
+  assert.ok(d.rol(entrega, otra), 'La entrega visible se puede leer desde el área');
+  await p.click('#task [data-options]');
+  await p.click('#commands [data-edit]');
+  await p.click('#assignOpen');
+  await p.uncheck('.pickList input[value="' + titular + '"]');
+  await p.click('#assignPanel .primary');
+  await p.check('[name=private]');
+  await p.waitForFunction(() => !document.querySelector('#toast').matches(':popover-open'));
+  await p.click('#entry [type=submit]');
+  await aviso(p, 'Tarea asignada');
+  assert.equal(entrega.appProperties.deleTipo, 'retirada');
+  assert.equal(entrega.limitada, true);
+  for (const persona of [titular, otra]) assert.equal(d.rol(entrega, persona), undefined);
+  assert.equal(d.rol(entrega, coordinacion), 'writer');
+  sinErrores(p);
+});
