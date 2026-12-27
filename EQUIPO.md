@@ -274,6 +274,12 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-59 (media, `6fb9884`). Imprimir 100 entradas bloqueaba la pantalla unos 9,5 s en el primer ensayo local. Los QR se trazan como vectores en el PDF y el lote deja atender la navegación y se para si se cierra la hoja. El mismo ensayo tardó 0,3 s y bajó de 931 a 136 kB, sin logos. El lector ha reconocido 1.173 de 1.173 páginas antes y después con tres visores y 17 anchos de 192 a 1080 px. También se compararon los módulos de los 600 primeros códigos y el texto, sin diferencias.
 
+- IN-48 (media). Abrir un documento desde Archivos y subir otra versión en Drive. El visor seguía mostrando la anterior y «Descargar» entregaba la nueva. En `parches/vista-al-dia.cifrado` se comprueba la revisión o el tamaño en la misma consulta de permisos. Se descartan las respuestas de versiones anteriores. Renombrar conserva el documento abierto y actualiza la descarga. Nueve casos en `pruebas/visor-version.test.mjs`, también con una descarga en curso.
+
+- PA-60 (media, `ca6bba5`). Un lote de 300 entradas con tres logos convertía las imágenes 900 veces. El PDF reutiliza cada imagen dentro de ese lote. En la prueba local con los mismos logos pasó de 5,1 a 1,8 s. Se conservan las imágenes, las transparencias y el contenido de cada página.
+
+- PA-61 (alta, `26c83df`). Al imprimir o enviar antes de abrir el diseñador, un primer fallo de lectura de Drive o un archivo dañado dejaba salir entradas con el diseño inicial. Se detiene la operación y permite reintentar. Retirar el archivo en Drive también retira el título anterior al imprimir. Dos impresiones en curso comparten la lectura. Siete casos en `pruebas/casos/entradas-vigencia.js`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
