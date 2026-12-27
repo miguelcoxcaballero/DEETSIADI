@@ -546,6 +546,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-121 (alta, `e8b25b8`). En Puerta, pulsar Marcar nuevo acceso y registrar otro paso o cambiar el pago en la segunda puerta antes de guardar o durante un corte. Se volvía a anotar el acceso sin revisar los cambios. Comprobar la última marca, incluso si dos accesos tienen la misma hora. Seis casos en `lector-confirmacion`.
 
+- PA-122 (media, `be77c99`). Si se anula una entrada y se vuelve a admitir a la persona, un segundo paso que llegaba tarde quedaba vinculado al nuevo acceso. La marca de cada repetición identifica ahora el acceso revisado sin añadir columnas. Se siguen leyendo las marcas antiguas. Casos en `lector-registro` y `lector-confirmacion`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
