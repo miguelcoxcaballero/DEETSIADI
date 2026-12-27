@@ -464,6 +464,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-103 (media, `00db492`). En Entradas, dejar abiertas las opciones de una persona y corregir su dirección o quitar su fila desde otra sesión. El menú mantenía las opciones anteriores. Ahora se cierran y se devuelve el foco si cambia esa entrada. Si cambia otra, el menú sigue abierto. Tres casos nuevos en `entradas-lista`. Las nueve pruebas pasan en Chromium, Firefox y WebKit.
 
+- IN-102 (alta, parche `respetar-la-asignacion-en-la-ficha` tras IN-101). Con la tarea abierta, retirarse del reparto o perder la coordinación del área y recargar. La ficha y el botón atrás podían mostrar las nuevas instrucciones que ya no salen en el tablón. Usar el mismo criterio de visibilidad al abrir, sincronizar y restaurar la sesión. Volver a incluir a la persona recupera la ficha. Tres casos en `tarea-vigente`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
