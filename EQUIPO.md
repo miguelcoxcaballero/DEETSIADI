@@ -268,6 +268,8 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con Atrás preservó la hoja elegida en los tres casos. Al recargar se volvió en los tres a la hoja de la raíz. El caso del logotipo que se prepara al imprimir ya comprueba la espera antes de emitir en `ded7f25`.
 
+- PA-58 (alta). En Entradas, denegar el guardado de un cambio de título y salir del diseñador. Se podían enviar o imprimir entradas con el borrador rechazado. En d6b7a0b el borrador sigue disponible para la entrada de prueba, pero los PDF y el envío esperan a que se guarde en Drive. Dos pruebas más en `entradas-cuentas.js` verifican que el intento fallido no emite QR ni avisa a nadie y que se puede reintentar. Pasan en Chromium, Firefox y WebKit. También he repetido los seis casos de PA-54 con b4b76ef y los nuevos cambios. La hoja se mantiene al recargar y al volver en Entradas, Diseño y Puerta.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
