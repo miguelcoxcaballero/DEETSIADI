@@ -478,6 +478,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-106 (media, `89a6f3e`). Al bajar en Entradas y pulsar Tab, el foco llegaba a «Enviar todas» fuera de pantalla. También podía tapar el menú de una fila. Ahora vuelve al recibir el foco y se retira al recorrer las filas con el teclado. Verificado de 320 a 3840 px. Pasan los 11 casos de pantalla en Chromium, WebKit y Firefox.
 
+- IN-105 (alta, parche `respetar-lectura-de-la-edicion` tras IN-104). Con una ficha abierta, retirar en Drive la lectura de la edición sin cambiar el archivo original ni la versión. La ficha conservaba el texto aunque la consulta ya devolvía el permiso retirado. Incluir el permiso de la edición en las dos comprobaciones de cambios. `edicion-permisos` comprueba la retirada, la recuperación y que el resto del equipo conserva su vista. El caso nuevo pasa en los tres motores. WebKit aún avisa de una lectura interrumpida al recargar en otras dos pruebas de publicaciones, en ejecuciones distintas. Ambas pasaron también sin ese aviso.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
