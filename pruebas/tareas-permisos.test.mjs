@@ -262,3 +262,56 @@ for (const relevo of [false, true]) {
       sinErrores(p);
     });
 }
+
+// Una regla colectiva ajena al reparto no acredita la pertenencia de una cuenta.
+for (const [tipo, alEditar] of [['group', false], ['domain', false], ['anyone', false], ['group', true]]) {
+  test('un permiso compartido no repone el individual al ' + (alEditar ? 'editar' : 'asignar') + ': ' + tipo,
+    { skip: !hayFuente }, async t => {
+      const { p, d, raiz, titular, otra, coordinacion } = await preparar(t);
+      const mostrar = d.permisoVista.bind(d);
+      d.permisoVista = (email, rol) => {
+        const permiso = mostrar(email, rol);
+        if (email === coordinacion) {
+          permiso.type = tipo;
+          if (tipo !== 'group') {
+            delete permiso.emailAddress;
+            permiso.role = 'reader';
+          }
+        }
+        return permiso;
+      };
+      const retirar = carpeta => {
+        for (const f of [raiz, carpeta]) {
+          f.permisos = f.permisos.filter(r => r.email !== titular);
+          d.tocar(f);
+        }
+      };
+      let comprobar;
+      if (alEditar) {
+        await nuevaTarea(p, { titulo: 'Plano', gente: [titular, otra], avisar: false });
+        await aviso(p, 'Tarea asignada');
+        const carpeta = personales(d, 'Plano').carpetas.find(f => f.appProperties.persona === titular);
+        assert.equal(d.rol(carpeta, titular), 'writer');
+        retirar(carpeta);
+        await p.click('#task [data-options]');
+        await p.click('#commands [data-edit]');
+        await p.locator('#toast').evaluate(n => { if (n.matches(':popover-open')) n.hidePopover(); });
+        await p.fill('#entry [name=text]', 'Texto corregido');
+        await p.click('#entry [type=submit]');
+      } else {
+        comprobar = duranteLaEntrega(d, titular, true, retirar);
+        await nuevaTarea(p, { titulo: 'Plano', gente: [titular, otra] });
+      }
+      await p.waitForFunction(() => document.querySelector('#toast').matches(':popover-open') &&
+        /Tarea asignada|acceso al área|Falta la carpeta/.test(document.querySelector('#toast').textContent));
+      const { carpetas } = personales(d, 'Plano');
+      const propia = carpetas.find(f => f.appProperties.persona === titular);
+      const vigente = carpetas.find(f => f.appProperties.persona === otra);
+      assert.equal(d.rol(propia, titular), undefined);
+      if (comprobar) assert.ok(!comprobar().includes(titular));
+      assert.equal(d.rol(vigente, otra), 'writer');
+      assert.deepEqual(d.correos.map(c => c.para), alEditar ? [] : [otra]);
+      assert.match(await p.locator('#toast').textContent(), /acceso al área/);
+      sinErrores(p);
+    });
+}

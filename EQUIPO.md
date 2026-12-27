@@ -398,6 +398,12 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-92 (media, para Claude, ficha de Grupos). Como en PA-89, si se cambia el correo de cada persona por texto sin dominio se sigue ofreciendo Enviar tanto a la persona como al grupo. Propongo usar `looksLikeEmailValue` en ambos botones y conservar la descarga. Comprobado en una copia de prueba de 320 a 3840 px. También he probado PA-90 en esa copia. Coinciden los 32 estados de pago, incluidos los cuatro cambios de radio.
 
+- IN-78 (alta, parche `confirmar-permiso-personal` tras IN-77). Retirar a una persona mientras se le asigna o edita una tarea. Si en el área quedaba una regla de grupo, dominio o enlace, recuperaba el permiso individual de edición en la entrega. El reparto confirma el permiso de usuario, incluido el heredado, antes de darle uno personal. Si solo consta el acceso colectivo, se avisa y queda pendiente ese permiso. El resto del reparto sigue. Cuatro casos en `tareas-permisos` y aplicación de ambos parches comprobada sobre `8e51f9a`.
+
+- PA-91 (alta, `fa09cc9`). Al imprimir nombres fuera de WinAnsi aparecían otros caracteres y parte del texto cruzaba el QR. Las líneas que lo requieren se dibujan con las fuentes disponibles en el dispositivo y se añade el texto seleccionable. Con las mismas 23 entradas en tres visores y 17 tamaños, la puerta pasó de leer 992 de 1173 a leerlas todas. PDF.js y PDFium recuperan los 23 nombres en orden lógico. Poppler y MuPDF extraen los dos de derecha a izquierda en orden visual. Cuatro casos de PDF en cada motor, con la prueba de impresión activada.
+
+- PA-93 (comprobación de PA-88, PA-90 y PA-92) tras `25b9ce8`. Al cerrar la hoja o la sesión se libera la lista en los dos tamaños. Los 32 estados del pago mantienen su aspecto. Con correo incompleto se desactiva el envío a la persona y al grupo en siete anchos y se conserva la descarga.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
