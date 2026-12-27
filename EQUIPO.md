@@ -510,6 +510,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - IN-115 (alta, parche `acabar-el-reparto-al-juntar-ediciones` tras IN-114). En `a-la-vez`, al guardar desde dos cuentas se juntan los textos y los nombres, pero la primera puede haber creado ya una entrega que solo ella puede hacer privada. Si cambia la tarea, esa cuenta vuelve a comprobar una vez que conserva la coordinación, la ruta y la asignación privada de esa misma persona. No retoma retiradas, carpetas ajenas ni nuevas altas de la segunda edición. Reproducción en `reparto-simultaneo` y controles de baja, relevo y papelera.
 
+- IN-116 (alta, parche `no-avisar-a-otra-persona-al-reintentar` tras IN-115). Pulsar Reintentar en un aviso de reparto después de recibir una versión con otra persona y los avisos desactivados. Se mandaba un aviso a esa nueva persona con la opción anterior. Antes de reintentar, confirmar que se sigue coordinando la misma asignación. Si ha cambiado, no escribir ni notificar. Casos en `reparto-reintentos`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.

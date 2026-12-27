@@ -63,3 +63,42 @@ for (const avisar of [false, true]) test('reabrir y reintentar respeta el envío
   revisar(avisar);
   sinErrores(otra);
 });
+
+// El aviso de error pertenece al reparto anterior. Mientras tanto se puede haber
+// recibido otra versión, con una lista diferente y otra preferencia de avisos.
+test('Reintentar no reutiliza la autorización de avisos con otra persona', { skip: !hayFuente }, async t => {
+  const { drive, titulo, p, repartir } = await escenario(t);
+  drive.fallos.push({ cuando: limitar, status: 403, reason: 'insufficientFilePermissions', veces: 1 });
+  await repartir(true);
+  await aviso(p, 'no ha permitido');
+  const { tareas: [carpeta], carpetas: [primera] } = personales(drive, titulo);
+  const post = drive.archivos.get(carpeta.appProperties.post);
+  const persona = primera.appProperties.persona;
+  const area = drive.archivos.get(drive.ids.comu);
+  const otra = [...drive.efectivos(area)].find(([e, r]) => r.role === 'reader' && e !== persona)[0];
+  post.contenido = Buffer.from(post.contenido.toString().replace(titulo, 'Visita de tarde').replace(persona, otra));
+  drive.tocar(post);
+  carpeta.appProperties.avisar = '0';
+  drive.tocar(carpeta);
+  await p.evaluate(() => window.dispatchEvent(new Event('focus')));
+  await p.waitForSelector('#task :is(h1,h2):text-is("Visita de tarde")');
+  const inicio = drive.registro.length;
+  await p.click('#toast button:has-text("Reintentar")');
+  await p.waitForFunction(() => /Tarea asignada|ha cambiado|Falta la carpeta/.test(document.querySelector('#toast').textContent));
+  assert.equal(drive.correos.length, 0);
+  assert.equal(carpeta.appProperties.avisar, '0');
+  assert.equal(drive.registro.slice(inicio).filter(r => r.method !== 'GET').length, 0);
+  assert.match(await p.textContent('#toast'), /ha cambiado/);
+  sinErrores(p);
+});
+
+for (const avisar of [true, false]) test('el aviso del reparto vigente conserva la opción de avisar ' + (avisar ? 'activa' : 'inactiva'), { skip: !hayFuente }, async t => {
+  const { drive, p, repartir, revisar } = await escenario(t);
+  drive.fallos.push({ cuando: limitar, status: 403, reason: 'insufficientFilePermissions', veces: 1 });
+  await repartir(avisar);
+  await aviso(p, 'no ha permitido');
+  await p.click('#toast button:has-text("Reintentar")');
+  await aviso(p, 'Tarea asignada');
+  revisar(avisar);
+  sinErrores(p);
+});
