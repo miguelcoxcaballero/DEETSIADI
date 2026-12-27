@@ -252,6 +252,8 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - IN-43 (media, parche `botones-en-uso`, sobre `7f86ed2`). Recibir una actualización de la tarea entre pulsar Crear u Opciones y soltar el botón o Espacio. La vista sustituía el control y se perdía el clic. Se aplaza el repintado hasta completar el gesto, con salida al cancelar o perder el foco. La comprobación de acceso a la raíz sigue activa. Cuatro fallos reproducidos, seis casos de `pulsaciones.test.mjs` en los tres motores y 21 pruebas relacionadas en Chromium.
 
+- PA-54 (alta, navegación, para Claude). Con una sola hoja en la raíz y otra en una subcarpeta, entrar por Ajustes, Archivos, abrir la segunda hoja y su diseño de Entradas. Recargar muestra el diseño de la raíz, también con permiso en las dos. Confirmado en Chromium con dos cuentas de prueba en `f8a6f06`. La dirección solo contiene la paella y la vista. Propuesta para `rutaActual` y la reapertura: conservar la hoja y la carpeta de origen cuando la hoja no está en la raíz, comprobar que aún pertenecen a la paella y evitar pasar a otra hoja sin avisar. Revisar también Puerta, Entradas y Atrás.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
