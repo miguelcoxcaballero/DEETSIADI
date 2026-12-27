@@ -578,6 +578,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-107 (media, `bf537f3`). Al consultar Entradas o la lista de envío en el móvil, la dirección se cortaba en mitad del dominio. Permitir que baje entero sin alterar el correo ni repetir la validación del listado. En `entradas-lista` se comprueba la lectura y la selección del texto a 320 px. En 960 direcciones de prueba por motor los dominios partidos pasan de 128 a 20 sin ocupar líneas extra.
 
+- PA-131 (media, `204338c`). Al dar paso o repetirlo, interrumpir la consulta del recibo y duplicar o retirar el código. Comprobar cerraba la ficha sin avisar. Mantener el aviso correspondiente hasta que se pulse Cerrar. Cuatro casos en `lector-confirmacion`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
