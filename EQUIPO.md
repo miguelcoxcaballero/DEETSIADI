@@ -312,6 +312,10 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-70 (media, `97d6bb2`). Incluir dos veces un grupo en un lote duplicaba sus entradas. Una descarga de 600 grupos pasaba por 1050 grupos y preparaba 4502 fichas. Se visita cada grupo una vez por lectura, se respeta el orden pedido y se comprueban los códigos de toda la hoja, incluidos los que todavía no se pueden emitir. Cuatro casos en `entradas-lote.js`.
 
+- IN-56 (alta, parche `roles-antes-de-confirmar` después de IN-55). Cambiar un rol desde otro dispositivo mientras Google pide permiso. La pantalla antigua podía volver a dar de alta a quien acababa de salir, quitar a alguien recién ascendido o repetir el primer cambio al continuar con sus carpetas de tareas. Se vuelve a comprobar la identidad, el rol y, para coordinar un área, la pertenencia a su lista. Once casos de `personas-roles.test.mjs` en los tres motores.
+
+- PA-71 (media, `d519c22`). Al girar un móvil de 320 por 568, la barra inferior de Entradas cortaba el nombre del grupo. Los recuentos comparten fila con los grupos por aceptar, y la búsqueda con el envío. Ahora se ve la primera persona y sus controles. Dos casos nuevos en `entradas-pantalla.js`, también en lectura y con teclado.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
