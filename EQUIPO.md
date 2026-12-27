@@ -470,6 +470,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-103 (alta, parche `respetar-destinatarios-en-papelera` tras IN-98). Mandar a la papelera una tarea asignada. Desde otra cuenta del área que no la tenía asignada aparecían el contador, el título y el enunciado. Aplicar el filtro del tablón antes de contar y mostrar. La coordinación y las personas asignadas la siguen viendo. Caso en `papelera-destinatarios`.
 
+- IN-104 (alta, parche `revisar-ajustes-tras-subir-fondo` tras IN-103). Subir un fondo y guardar desde otra sesión mientras aún se está transfiriendo. El primer navegador podía sobrescribir el nombre nuevo con el anterior. Comprobar de nuevo la última versión de Ajustes después de subir el archivo y conservar el formulario si hubo otro cambio. Caso en `acceso-portada`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.

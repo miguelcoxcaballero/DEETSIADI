@@ -64,3 +64,43 @@ test('al guardar el fondo o cambiar el nombre se escribe una sola copia de la po
   }, segunda);
   sinErrores(p);
 });
+
+// Guardar un fondo puede tardar varios segundos. No sobreescribir los ajustes hechos entre tanto.
+test('si cambia el nombre al subir el fondo, se conserva lo guardado desde el otro dispositivo', { skip: !hayFuente }, async t => {
+  const m = await montar();
+  t.after(() => m.cerrar());
+  const d = m.drive, cuenta = d.archivos.get(d.ids.raiz).permisos.find(x => x.role === 'owner').email;
+  d.crear(cuenta, 'Ajustes', d.ids.raiz);
+  const [p, q] = await Promise.all([m.entrar(cuenta), m.entrar(cuenta)]);
+  await Promise.all([p.click('#account'), q.click('#account')]);
+  const fondo = '<svg xmlns="http://www.w3.org/2000/svg" width="56" height="22"><rect width="56" height="22" fill="#222222"/></svg>';
+  await p.setInputFiles('#coverFile', { name: 'Fondo.svg', mimeType: 'image/svg+xml', buffer: Buffer.from(fondo) });
+  await q.fill('#brandName', 'Organización en curso');
+  await p.evaluate(() => {
+    const subir = window.fetch;
+    window.fetch = async (...args) => {
+      if (args[1]?.method === 'POST' && String(args[0]).includes('uploadType=multipart')) {
+        window.fetch = subir;
+        await new Promise(resolve => { window.seguirFondo = resolve; });
+      }
+      return subir(...args);
+    };
+  });
+  await p.click('#saveSettings:enabled');
+  await p.waitForFunction(() => !!window.seguirFondo);
+  try {
+    await q.click('#saveSettings:enabled');
+    await q.waitForSelector('#saveSettings:enabled, #settingsStatus:has-text("Cambios guardados")');
+    assert.match(await q.innerText('#settingsStatus'), /Cambios guardados/);
+  } finally { await p.evaluate(() => window.seguirFondo()); }
+  await p.waitForSelector('#saveSettings:enabled, #settingsStatus:has-text("Cambios guardados")');
+  assert.match(await p.innerText('#settingsStatus'), /Otra persona ha guardado cambios/);
+  assert.ok(await p.isEnabled('#saveSettings'), 'el archivo seleccionado se conserva');
+  await q.reload();
+  await q.waitForSelector('#brandName');
+  assert.equal(await q.inputValue('#brandName'), 'Organización en curso');
+  await q.click('#home');
+  await q.waitForSelector('main:not(.loading) .tile[data-area=comu]');
+  assert.equal(await q.innerText('#context'), 'Organización en curso');
+  sinErrores(p, q);
+});
