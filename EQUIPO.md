@@ -380,6 +380,12 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-85 (media, `10052b8`). Al marcar una entrada se recalculaba el estilo de toda la lista por una regla del diálogo de diseño. Se acota la regla a la cabecera y las acciones. Con 1802 personas en la prueba local, la mediana al marcar una casilla bajó de 445 a 100 ms. Las 40 capturas del diálogo coinciden y pasan los diez casos de conflictos en los tres motores.
 
+- PA-86 (media, `4f8d9be`). Marcar una entrada entre 1802 volvía a buscar casillas 3605 veces. Se preparan una vez al abrir y se usan sus referencias mientras dura el envío. Cero búsquedas al marcar, 64 vistas idénticas y 11 casos de selección en cada motor, más 80 de envíos y reintentos.
+
+- PA-87 (media, `ce7ec94`). Al cerrar el envío seguían en el diálogo oculto los destinatarios y el borrador. Se liberan al terminar el cierre, también con movimiento reducido y sin borrar un envío recién abierto. Verificadas las 1802 filas y el mensaje, 13 casos en cada motor y 38 de envíos, paradas y preparación.
+
+- PA-88 (media, para Claude, `limpiarDocumento`). Abrir Entradas, volver a Grupos, ir a Inicio y salir de la cuenta. Tanto a 390 como a 1280 px se conservan en la lista oculta las 23 fichas de prueba completas, aunque ya no haya sesión. La confirmación ya se vacía en PA-87. Falta vaciar `entradasLista` al limpiar la hoja, junto a `entradasBuscar`. Después del cambio reviso también el relevo de cuenta.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
