@@ -30,9 +30,14 @@ function registrar(estado) {
   });
 }
 const historial = () => [...d.archivos.values()].filter(f => f.parents.includes(carpeta.id) && f.appProperties.estado).map(f => f.appProperties.estado);
-async function abrir(t, anular = false) {
+const adjuntar = () => d.crear(titular, 'Lista.txt', carpeta.id, {
+  mimeType: 'text/plain', contenido: Buffer.from('Versión revisada')
+});
+
+async function abrir(t, anular = false, conArchivo = false) {
   const ids = new Set(d.archivos.keys()), padres = tarea.parents;
   if (anular) registrar('entregada');
+  if (conArchivo) adjuntar();
   const a = await m.entrar(titular, { hash: '#tarea=' + carpeta.appProperties.post });
   t.after(async () => {
     await a.context().close();
@@ -41,6 +46,7 @@ async function abrir(t, anular = false) {
     for (const id of d.archivos.keys()) if (!ids.has(id)) d.archivos.delete(id);
   });
   a.setDefaultTimeout(15000);
+  if (conArchivo) await a.waitForSelector('.panel [data-file]');
   await a.click('[data-deliver="' + (anular ? 'anulada' : 'entregada') + '"]');
   await a.waitForSelector('#ask[open]');
   return a;
@@ -96,3 +102,18 @@ test('la marca provisional se ve al confirmar aunque la lista se haya actualizad
   assert.deepEqual(historial(), ['entregada', 'anulada']);
   sinErrores(a);
 });
+
+for (const cambio of ['añadido', 'sustituido', 'editado', 'sin cambios', 'editado al anular']) {
+  test('el archivo que se confirma coincide con el revisado: ' + cambio, { skip: !hayFuente }, async t => {
+    const anular = cambio === 'editado al anular';
+    const a = await abrir(t, anular, cambio !== 'añadido');
+    const id = cambio === 'añadido' ? null : await a.getAttribute('.panel [data-file]', 'data-file');
+    if (cambio === 'sustituido') d.archivos.get(id).trashed = true;
+    if (cambio === 'añadido' || cambio === 'sustituido') adjuntar();
+    if (cambio === 'editado' || anular) d.tocar(d.archivos.get(id));
+    await a.click('#ask .primary');
+    await a.waitForFunction(() => /Entregada\.|Entrega anulada|ha cambiado/i.test(document.querySelector('#toast:popover-open')?.textContent || ''));
+    assert.deepEqual(historial(), anular ? ['entregada', 'anulada'] : cambio === 'sin cambios' ? ['entregada'] : []);
+    sinErrores(a);
+  });
+}

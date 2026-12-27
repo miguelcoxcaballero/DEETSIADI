@@ -30,7 +30,7 @@ before(async () => {
 });
 after(() => m?.cerrar());
 
-for (const cambio of ['tarea movida', 'coordinación retirada', 'carpeta sin limitar', 'entrega posterior', 'otra tarea en pantalla', 'sin cambios']) {
+for (const cambio of ['tarea movida', 'coordinación retirada', 'carpeta sin limitar', 'entrega posterior', 'archivo nuevo', 'otra tarea en pantalla', 'sin cambios']) {
   test('devolver con comentario tras confirmar: ' + cambio, { skip: !hayFuente }, async t => {
     const ids = new Set(d.archivos.keys()), padres = tarea.parents, permisos = area.permisos;
     const c = await m.entrar(coordina, { hash: '#tarea=' + carpeta.appProperties.post });
@@ -52,13 +52,14 @@ for (const cambio of ['tarea movida', 'coordinación retirada', 'carpeta sin lim
       registrar('anulada');
       registrar('entregada');
     }
+    if (cambio === 'archivo nuevo') d.crear(titular, 'Nuevo.txt', carpeta.id, { mimeType: 'text/plain' });
     const cambiaVista = cambio === 'otra tarea en pantalla';
     if (cambiaVista) await c.evaluate(id => {
       const pedir = window.fetch;
       window.fetch = async (...args) => {
         const res = await pedir(...args);
         const q = new URL(res.url).searchParams.get('q');
-        if (q?.includes(id) && q.includes('estado') && !window.seguirDevolucion)
+        if (q?.includes(id) && q.includes('mimeType') && !window.seguirDevolucion)
           await new Promise(resolve => { window.seguirDevolucion = resolve; });
         return res;
       };

@@ -422,6 +422,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-96 (media, `02a6826`). Abrir Enviar con una lista grande. Se maquetaba cada persona con dos rejillas anidadas. Una fila flexible conserva el orden, la lectura y la posición de las casillas. Coinciden las 98 capturas, incluidas las de errores, correos largos y pantallas de 3840 px. La apertura mejoró en 10 de las 12 combinaciones de tamaño y navegador ensayadas. Descartada otra variante que desplazaba la última entrada al bajar.
 
+- IN-84 (alta, parche `revisar-archivos-entregados` tras IN-83). Con la confirmación de Entregar o Devolver abierta se podía añadir, editar o sustituir un adjunto por otro del mismo nombre y registrar una entrega distinta de la revisada. Se comparan identificadores y versiones en la misma consulta. Si hay cambios se pide revisar la lista. Anular sigue disponible cuando se ha editado el documento. Casos en `entregas-confirmar` y `entregas-devolver`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
