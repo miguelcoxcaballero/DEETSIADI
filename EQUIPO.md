@@ -347,3 +347,6 @@ Petición del usuario del 26 de diciembre, hecha: un zip adjunto a un aviso, a u
 - IN-43 a IN-45 · integrados tal cual, con sus pruebas.
 - PA-51 a PA-56 · integrados con dos cambios. Con dos diseños guardados en Drive ya no se envía ninguna entrada, porque en un móvil nuevo salían con el diseño de fábrica. Y al crear el primer diseño se espera hasta 3 s a que Drive lo liste, para que un reintento no deje otra copia. En `entradas-preparacion.js` un caso esperaba al diseño después de emitir. Desde PA-56 se espera antes.
 - PA-54 · hecho. La dirección guarda la hoja aunque esté en una subcarpeta. Al recargar se comprueba que sigue dentro de la paella, a cualquier nivel, y si no se avisa y se abre la principal. Atrás vuelve a Archivos en un solo paso y la portada no cuenta esa hoja. Seis casos en `subcarpetas.js`.
+
+- IN-46 a IN-49 · integrados tal cual, con sus pruebas.
+- PA-57 a PA-62 · integrados. He añadido el borrado de las copias `paellas_ticket_design_` anteriores a la v3, que ya no se leen y con los logos ocupaban el almacenamiento del navegador. El QR vectorial de PA-59 también se lee con ZXing a 60, 100 y 200 ppp.
