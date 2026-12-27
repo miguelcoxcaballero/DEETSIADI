@@ -554,6 +554,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - IN-123 (media, portada). Con movimiento reducido, importar un dibujo SVG cuya animación apunta con `href` o `xlink:href` a otro elemento local. Las partes que empezaban ocultas no aparecían. Se conserva el estado final visible también en esos enlaces internos. La prueba `portada-estatica` revisa los dos pasos del acceso y descarta referencias externas.
 
+- PA-124 (media, `2b9825d`). En Puerta, reanudar el sonido del móvil tras cerrar la ficha o pasar a una entrada con el pago pendiente. Podía sonar la aprobación anterior. Solo se conserva la señal de la ficha vigente. Prueba en `lector-otra-vez` con reanudación diferida, cancelación, cambio de ficha y salida.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
