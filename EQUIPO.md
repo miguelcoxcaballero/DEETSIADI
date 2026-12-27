@@ -444,6 +444,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-92 (alta, parche `revisar-el-reparto-vigente` tras IN-91). Cambiar la asignación o mandar la tarea a la papelera mientras se reparten las carpetas. Se podía dar acceso y avisar al destinatario anterior o retirar la edición a quien acababa de volver. Contrastar la publicación que inició el reparto antes de cambiar permisos, también al consultar una carpeta que aún no figura en la lista. Nueve casos en `tareas-permisos`.
 
+- PA-98 (media, `0bffc35`). Al borrar una búsqueda sin resultados se volvía a interpretar el HTML de cada fila y grupo. Entradas y Puerta clonan la estructura vacía y resuelven los clics en la lista, sin guardar fichas ocultas. Con 935 entradas y 1.401 personas en Puerta, las escrituras de `innerHTML` en filas y secciones bajaron de 1.167 y 1.711 a cero. Misma altura y aspecto, 27 casos por motor entre Chromium, Firefox y WebKit. Confirmado también PA-100 a 320, 375 y 390 px en los tres motores.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
