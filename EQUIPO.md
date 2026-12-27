@@ -230,6 +230,8 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - IN-41 (alta, parche `reintentar-acceso` sobre `a6afbdf`). Al recargar, bloquear la respuesta de Google dejaba la pantalla esperando. Un corte borraba la sesión y un reintento podía reutilizar permisos antiguos. También se aceptaba una autorización de gestión llegada después de cancelar. El parche limita la espera tras elegir cuenta, comprueba de nuevo la identidad y la carpeta, y descarta las respuestas tardías. Un rechazo real sigue cerrando el acceso. Catorce casos en `pruebas/acceso-reintento.test.mjs`, incluidos cancelar, cambiar de cuenta y renovar sin perder el área.
 
+- IN-42 (alta, parche `repeticion-al-subir`). Cortar la conexión después de aceptar parte de un bloque de 8 MiB puede hacer que el navegador repita el envío entero. Al rechazar Drive la repetición, la intranet daba la subida por caducada. Se consulta el avance y solo se continúa si se confirman bytes nuevos o la entrega final en la carpeta correcta. Una denegación sigue deteniendo el envío. Reproducido con Firefox, un servidor local y un archivo de 30 MiB. Se recuperó una sola copia con idéntica huella. Quince pruebas de subidas en Chromium, seis nuevas en `subidas-reintentos.test.mjs`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.

@@ -1,6 +1,9 @@
 // Archivos sintéticos y respuestas de Drive en memoria, también para los errores de transporte.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
 import { montar, hayFuente } from './montaje.mjs';
 import { abrirArea, abrirTarea, nuevaTarea, seguro, aviso, sinErrores } from './ayuda.mjs';
 
@@ -10,6 +13,8 @@ const nombre = 'material.bin';
 async function preparar(t) {
   const m = await montar();
   t.after(() => m.cerrar());
+  const dir = mkdtempSync(join(tmpdir(), 'entrega-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
   const { drive } = m;
   const area = drive.archivos.get(drive.ids.comu);
   const coordina = area.permisos.find(p => p.role === 'writer').email;
@@ -35,7 +40,10 @@ async function preparar(t) {
     };
     const datos = Buffer.alloc(longitud, 41);
     if (longitud > bloque) datos.fill(57, bloque);
-    await p.setInputFiles('#taskUpload', { name: nombre, mimeType: 'application/octet-stream', buffer: datos });
+    // Igual que al seleccionar un archivo en el dispositivo. Evita transferirlo entero al navegador en base64.
+    const ruta = join(dir, nombre);
+    writeFileSync(ruta, datos);
+    await p.setInputFiles('#taskUpload', ruta);
     await p.waitForSelector('.attach:not(.loadingFile):has-text("' + nombre + '"), #toast:popover-open:has-text("' + nombre + '")', { timeout: 24000 });
     await p.waitForSelector('.loadingFile', { state: 'hidden', timeout: 24000 });
     return datos;
@@ -49,7 +57,7 @@ async function preparar(t) {
     assert.deepEqual(drive.correos, []);
     sinErrores(p);
   };
-  return { p, subir, correcto, rangos };
+  return { p, drive, subir, correcto, rangos };
 }
 
 test('un 308 sin rango no salta el primer bloque del archivo', { skip: !hayFuente }, async t => {
@@ -126,4 +134,58 @@ test('un archivo de exactamente 8 MiB se conserva y no necesita partes', { skip:
   const { subir, correcto, rangos } = await preparar(t);
   await correcto(await subir((_, avanzar) => avanzar(), bloque));
   assert.deepEqual(rangos, []);
+});
+
+for (const parte of [1, 2]) {
+  test('si el navegador repite el bloque ' + parte + ' tras una aceptación parcial, se retoma desde el byte confirmado', { skip: !hayFuente }, async t => {
+    const { drive, subir, correcto, rangos } = await preparar(t);
+    drive.cortes = [parte];
+    const datos = await subir((_, avanzar) => {
+      const respuesta = avanzar();
+      if (respuesta !== 'corte') return respuesta;
+      // Tras perder la conexión, Firefox puede repetir el mismo PUT antes de devolver el resultado a fetch.
+      const segundo = avanzar();
+      assert.equal(segundo.status, 400);
+      return segundo;
+    }, bloque * parte + 73);
+    await correcto(datos);
+    assert.match(rangos[parte], /^bytes \*\//);
+    assert.ok(rangos[parte + 1].startsWith('bytes ' + ((parte - 1) * bloque + 256 * 1024) + '-'));
+    assert.equal(drive.sesiones.size, 1);
+  });
+}
+
+test('repetir el último bloque ya guardado recupera el recibo sin subir otra copia', { skip: !hayFuente }, async t => {
+  const { drive, subir, correcto, rangos } = await preparar(t);
+  const datos = await subir((_, avanzar) => {
+    const respuesta = avanzar();
+    if (rangos.length !== 2) return respuesta;
+    assert.equal(respuesta.status, 200);
+    return avanzar();
+  });
+  await correcto(datos);
+  assert.equal(drive.sesiones.size, 1);
+  assert.equal(rangos.length, 3);
+  assert.match(rangos[2], /^bytes \*\//);
+});
+
+for (const falloConsulta of [false, true]) {
+  test('un bloque rechazado no se vuelve a enviar si ' + (falloConsulta ? 'también se rechaza la consulta' : 'no hay avance'), { skip: !hayFuente }, async t => {
+    const { p, drive, subir, rangos } = await preparar(t);
+    await subir((rango, avanzar) => !falloConsulta && rango.includes('*') ? avanzar() : { status: 400, body: '{}' });
+    await aviso(p, 'no se ha subido', 4000);
+    assert.equal(rangos.length, 2);
+    assert.match(rangos[1], /^bytes \*\//);
+    assert.equal(drive.sesiones.size, 1);
+    assert.ok(![...drive.archivos.values()].some(f => f.name === nombre));
+    sinErrores(p);
+  });
+}
+
+test('una denegación de acceso interrumpe la subida sin volver a consultar la sesión', { skip: !hayFuente }, async t => {
+  const { p, subir, rangos } = await preparar(t);
+  await subir(() => ({ status: 403, body: '{}' }));
+  await aviso(p, 'no se ha subido', 4000);
+  assert.equal(rangos.length, 1);
+  sinErrores(p);
 });
