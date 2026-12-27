@@ -452,6 +452,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-95 (alta, parche `adjuntar-al-mismo-enunciado` tras IN-94). Si cambia el enunciado mientras se elige un adjunto, el archivo podía subir a una versión que la persona aún no había visto. En `entregas-subir` se detiene la subida en ese caso y se acepta cuando solo cambia la versión de Drive por los metadatos. Pasa `permisos` completo en Chromium. También pasan las comprobaciones de IN-93 a IN-95 en Chromium, Firefox y WebKit con Drive simulado.
 
+- IN-99 (alta, parche `proteger-entregas-retiradas` tras IN-95). Retirar a alguien en una tarea visible y pasarla a privada en una edición posterior dejaba su carpeta abierta al área. También se daba por cerrado el acceso si Drive lo rechazaba. Limitar esas carpetas al hacerla privada y permitir reintentar sin devolver permisos ni enviar avisos. Identificar a la cuenta propietaria por el ID de permiso que sí devuelve la consulta. Tres casos en `entregas-retiradas`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
