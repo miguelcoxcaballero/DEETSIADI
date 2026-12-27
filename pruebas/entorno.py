@@ -17,6 +17,36 @@ ORIGIN = "https://prueba.invalid/"
 GOOGLE = "https://accounts.google.com/gsi/client"
 
 
+class WebKitTemporal:
+    """WebKit necesita un perfil por página para conservar la portada al recargar."""
+
+    def __init__(self, webkit, path):
+        self.webkit = webkit
+        self.path = path
+        self.contexts = []
+
+    def new_page(self, **options):
+        profile = self.path / f'perfil-{len(self.contexts)}'
+        context = self.webkit.launch_persistent_context(profile, **options)
+        self.contexts.append(context)
+        return context.pages[0] if context.pages else context.new_page()
+
+    def close(self):
+        for context in self.contexts:
+            context.close()
+
+
+def navegador(pw, path):
+    motor = os.environ.get('DEETSIADI_NAVEGADOR', 'chromium')
+    if motor == 'chromium':
+        return pw.chromium.launch(executable_path=shutil.which('chromium'))
+    if motor == 'firefox':
+        return pw.firefox.launch()
+    if motor == 'webkit':
+        return WebKitTemporal(pw.webkit, path)
+    raise ValueError('DEETSIADI_NAVEGADOR debe ser chromium, firefox o webkit.')
+
+
 @contextmanager
 def instalacion(*, simple=False):
     """Usa una segunda pantalla ficticia o recupera la aplicación en privado."""
@@ -52,7 +82,7 @@ def instalacion(*, simple=False):
         password = secrets.token_urlsafe(24)
         subprocess.run(['node', 'herramientas/cifrar.mjs'], cwd=path, check=True,
                        env={**os.environ, 'DEETSIADI_CLAVE': password})
-        browser = pw.chromium.launch(executable_path=shutil.which('chromium'))
+        browser = navegador(pw, path)
         try:
             yield browser, path / 'index.html', password
         finally:
@@ -66,6 +96,9 @@ def pagina(browser, build, *, oauth=None, drive=None, **options):
 
     def serve(route):
         url = route.request.url
+        # WebKit también pasa por aquí las imágenes que crea la propia página.
+        if url.startswith('blob:' + ORIGIN):
+            return route.continue_()
         if url == ORIGIN:
             return route.fulfill(path=build, content_type='text/html')
         if url == GOOGLE and oauth:

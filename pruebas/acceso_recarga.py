@@ -1,4 +1,4 @@
-"""Verifica en Chromium que la sesión no se transfiere fuera de una recarga autorizada."""
+"""Verifica que la sesión no se transfiere fuera de una recarga autorizada."""
 import os
 import secrets
 import subprocess

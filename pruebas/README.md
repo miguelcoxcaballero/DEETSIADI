@@ -17,6 +17,13 @@ python -B pruebas/acceso_permisos.py
 python -B pruebas/acceso_recarga.py
 ```
 
+Las seis pruebas de Python usan Chromium por defecto. Con los motores de Playwright instalados también puedes ejecutar cualquiera en Firefox o WebKit.
+
+```sh
+DEETSIADI_NAVEGADOR=firefox python -B pruebas/acceso_recarga.py
+DEETSIADI_NAVEGADOR=webkit python -B pruebas/acceso_apariencia.py
+```
+
 Las pruebas generan una página temporal con una contraseña aleatoria. El navegador intercepta las solicitudes a Google, usa datos ficticios y bloquea la salida a la red. Estas pruebas no requieren una cuenta, no envían invitaciones ni modifican Drive. Los tiempos y permisos de una cuenta real pueden variar.
 
 | Archivo | Qué comprueba |

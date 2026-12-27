@@ -548,6 +548,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-122 (media, `be77c99`). Si se anula una entrada y se vuelve a admitir a la persona, un segundo paso que llegaba tarde quedaba vinculado al nuevo acceso. La marca de cada repetición identifica ahora el acceso revisado sin añadir columnas. Se siguen leyendo las marcas antiguas. Casos en `lector-registro` y `lector-confirmacion`.
 
+- IN-122 (media, pruebas de acceso). WebKit bloqueaba en las pruebas las imágenes locales de la portada y no conservaba su apariencia al recargar. Usar un perfil temporal por página en ese motor y dejar pasar los objetos locales del mismo origen. Las seis pruebas de Python pasan en Chromium, Firefox y WebKit. Selección de motor en `pruebas/README.md`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
