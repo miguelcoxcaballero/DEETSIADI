@@ -330,6 +330,10 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-74 (media, db817de). En Puerta, con cientos de asistentes el recuento cruzaba el anillo y se salía de la cámara. Desde cien personas se lee en dos líneas y se conserva el anuncio del lector de pantalla. Dos casos en `lector-pantallas.js` con y sin cámara, teclado y giro.
 
+- IN-61 (alta, parche `reabrir-entregas` tras IN-60). En Miembros o Personas, volver a dar de alta a alguien con tareas antiguas y retirar su acceso desde otro dispositivo mientras se leen las entregas. Se podía devolver la edición de las carpetas privadas tras la baja. Se comprueba el permiso en la carpeta de origen antes de cada tanda de hasta tres. Siete casos en `personas-regreso.test.mjs`, incluida una retirada durante un reparto. Probado sobre 44680bf con IN-60.
+
+- PA-75 (media, 337cd30). En Puerta, apagar la cámara en horizontal desplazaba Buscar y escondía la primera fila tras el menú. Cámara y recuento comparten el mismo espacio, el acceso a la foto queda junto a Buscar y en vertical se ha ajustado el contador para pantallas bajas. Prueba táctil en `lector-pantallas.js`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
