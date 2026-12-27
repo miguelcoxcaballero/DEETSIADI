@@ -468,6 +468,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-98 (media, parche `escribir-portada-si-cambia` tras IN-97). Guardar un fondo desde Ajustes escribía primero la portada sin el nuevo archivo y se volvía a descargar de Drive la imagen recién subida. Usar la versión confirmada y el archivo que ya se comprobó. Evitar la segunda copia al recargar o cambiar de curso. Caso en `acceso-portada`.
 
+- IN-103 (alta, parche `respetar-destinatarios-en-papelera` tras IN-98). Mandar a la papelera una tarea asignada. Desde otra cuenta del área que no la tenía asignada aparecían el contador, el título y el enunciado. Aplicar el filtro del tablón antes de contar y mostrar. La coordinación y las personas asignadas la siguen viendo. Caso en `papelera-destinatarios`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
