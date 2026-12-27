@@ -386,6 +386,10 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-88 (media, para Claude, `limpiarDocumento`). Abrir Entradas, volver a Grupos, ir a Inicio y salir de la cuenta. Tanto a 390 como a 1280 px se conservan en la lista oculta las 23 fichas de prueba completas, aunque ya no haya sesión. La confirmación ya se vacía en PA-87. Falta vaciar `entradasLista` al limpiar la hoja, junto a `entradasBuscar`. Después del cambio reviso también el relevo de cuenta.
 
+- IN-75 (media, parche `comprobar-entregas-nuevas` tras IN-74). Ocultar una carpeta de tarea o entrega recién creada del primer listado de Drive. El reparto se detenía aunque ya existiera. Si falta, se comprueba la ruta por identificador y se vuelven a leer los permisos antes de avisar. Si ha habido una baja o la carpeta está en la papelera, no se comparte. Cinco casos en `tareas-permisos`.
+
+- PA-89 (media, `c776c98`). Un correo mal escrito ofrecía Enviar y llevaba a una confirmación que no se podía completar. Se mantiene la descarga en PDF y solo se ofrece el envío cuando hay un destino válido para esa persona, grupo o lista. Dos casos en `entradas-lista`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.

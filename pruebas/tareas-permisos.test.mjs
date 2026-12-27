@@ -174,3 +174,59 @@ for (const quitar of [false, true]) {
       sinErrores(p);
     });
 }
+
+// El listado de Drive puede tardar en incluir una carpeta recién creada.
+// Su ficha y sus permisos ya existen y se pueden consultar por identificador.
+for (const caso of ['tarea', 'entrega', 'dos entregas', 'sin acceso', 'en la papelera']) {
+  test('el reparto comprueba una carpeta que aún no figura en el listado: ' + caso,
+    { skip: !hayFuente }, async t => {
+      const { p, d, titular, otra, raiz } = await preparar(t);
+      const atender = d.atender.bind(d);
+      const asignados = caso === 'dos entregas' ? [titular, otra] : [titular];
+      let omitidas = 0, consultada = false;
+      d.atender = pet => {
+        const url = new URL(pet.url), respuesta = atender(pet);
+        if (pet.method !== 'GET') return respuesta;
+        const { tareas, carpetas } = personales(d, 'Plano');
+        const ausentes = caso === 'tarea' ? tareas : carpetas;
+        if (respuesta.files && url.searchParams.get('q')?.includes(' in parents or ')) {
+          respuesta.files = respuesta.files.filter(f => {
+            if (!ausentes.some(c => c.id === f.id)) return true;
+            omitidas++;
+            return false;
+          });
+        }
+        if (!consultada && ausentes.some(c => url.pathname.endsWith('/files/' + c.id))) {
+          consultada = true;
+          if (caso === 'sin acceso') {
+            raiz.permisos = raiz.permisos.filter(r => r.email !== titular);
+            d.tocar(raiz);
+          }
+          if (caso === 'en la papelera') {
+            ausentes[0].trashed = true;
+            d.tocar(ausentes[0]);
+            respuesta.trashed = true;
+          }
+        }
+        return respuesta;
+      };
+      await nuevaTarea(p, { titulo: 'Plano', gente: asignados });
+      await p.waitForFunction(() => /Tarea asignada|acceso al área|Falta la carpeta|ha cambiado/.test(document.querySelector('#toast').textContent));
+      assert.ok(omitidas > 0);
+      assert.ok(consultada, 'Falta verificar la carpeta directamente en Drive');
+      const detiene = caso === 'en la papelera' || caso === 'sin acceso';
+      const { tareas, carpetas } = personales(d, 'Plano');
+      assert.equal(tareas.length, 1);
+      assert.equal(carpetas.length, asignados.length);
+      assert.deepEqual(d.correos.map(c => c.para).sort(), detiene ? [] : [...asignados].sort());
+      for (const dir of carpetas) {
+        const email = dir.appProperties.persona;
+        assert.equal(dir.appProperties.lista === '1', !detiene);
+        if (!detiene) {
+          assert.equal(dir.limitada, true);
+          assert.equal(d.rol(dir, email), 'writer');
+        } else assert.ok(!dir.permisos.some(r => r.email === email));
+      }
+      sinErrores(p);
+    });
+}
