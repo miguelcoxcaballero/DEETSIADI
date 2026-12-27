@@ -576,6 +576,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - IN-127 (alta, parche `conservar-duplicadas-con-contenido` tras IN-126). Al coincidir dos altas del mismo subgrupo, añadir un acta desde Drive en el duplicado o en una de sus secciones. Su carpeta se movía a la papelera junto con el acta. Comprobar la carpeta y todo lo que contiene antes de retirar una copia vacía. Conservarla si ya tiene actividad o se ha confirmado. Seis casos en `altas-duplicadas`.
 
+- PA-107 (media, `bf537f3`). Al consultar Entradas o la lista de envío en el móvil, la dirección se cortaba en mitad del dominio. Permitir que baje entero sin alterar el correo ni repetir la validación del listado. En `entradas-lista` se comprueba la lectura y la selección del texto a 320 px. En 960 direcciones de prueba por motor los dominios partidos pasan de 128 a 20 sin ocupar líneas extra.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
