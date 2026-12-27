@@ -494,6 +494,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-109 (alta, parche `confirmar-la-carpeta-de-ajustes` tras IN-106). En Ajustes, perder la edición general conservando el permiso directo, o mover una de las carpetas mientras se sube el fondo. Se podía publicar igualmente. Verificar los permisos y el destino al guardar, también al renombrar un área. Se conserva el borrador y no se publica una versión nueva si la ruta ha cambiado. El fondo ya transferido queda sin vincular. Cinco casos en `ajustes-permisos`.
 
+- PA-109 (media, `2d5f9c7`). Al entrar en el diseño en lectura con móvil o portátil, Probar y Reintentar podían quedar bajo la barra inferior. La muestra reserva espacio para las acciones incluso al girar la pantalla y aprovecha la altura disponible en escritorio. Caso en `entradas-pantalla`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
