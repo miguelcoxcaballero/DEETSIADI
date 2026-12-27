@@ -390,6 +390,10 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-89 (media, `c776c98`). Un correo mal escrito ofrecía Enviar y llevaba a una confirmación que no se podía completar. Se mantiene la descarga en PDF y solo se ofrece el envío cuando hay un destino válido para esa persona, grupo o lista. Dos casos en `entradas-lista`.
 
+- IN-76 (baja, pruebas). Para medir cambios de permisos, `personas-entregas` repetía la creación completa de la tarea en pantalla. El Drive simulado prepara la entrega salvo en los cuatro casos de vuelta de Google. Se mantienen los 32 casos y un entorno aislado para cada uno. En Chromium han pasado de 302 a 242 s con pruebas en paralelo. También pasan en WebKit y Firefox. Conviene mantener el margen de tiempo.
+
+- PA-90 (media, para Claude, opciones de pago en Grupos). Enviar a 1802 personas en Chromium. Al cambiar una sola casilla se recalculaba el estilo de toda la lista por tres selectores de pago con `:has(:checked)`. En una copia de prueba, usar una clase en la etiqueta al actualizar el radio bajó el cambio de la casilla de 94 a 0,3 ms y la pulsación completa de 100 a 41 ms. Propongo alternar la clase junto a `radio.checked` y dar color al icono de Pagado con el selector de hermano adyacente.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.

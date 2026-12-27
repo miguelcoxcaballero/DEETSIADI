@@ -4,7 +4,24 @@ import assert from 'node:assert/strict';
 import { montar, hayFuente } from './montaje.mjs';
 import { abrirArea, aceptarGestion, aviso, nuevaTarea, personales, sinErrores } from './ayuda.mjs';
 
-async function promocion(t, general, invitar = false) {
+// En los casos de ida y vuelta por Google se crea la tarea desde la interfaz.
+// Para los demás cambios de permisos partimos de una entrega ya preparada en el Drive simulado.
+function entregaAnterior(d, admin, titular) {
+  const base = { deleCurso: d.ids.curso, post: d.ids.tareaVieja };
+  const padre = d.crear(admin, 'Informe', d.ids.comuTareas, {
+    app: new Set([admin]), appProperties: { ...base, deleTipo: 'tarea', avisar: '0' }
+  });
+  const id = d.crear(admin, d.cuentas.get(titular).nombre, padre, {
+    limitada: true, app: new Set([admin]), appProperties: { ...base, deleTipo: 'persona', persona: titular, lista: '1' }
+  });
+  d.dar(id, titular, 'writer');
+  for (const { email } of d.archivos.get(d.ids.raiz).permisos) {
+    if (d.rol(d.archivos.get(d.ids.comu), email) === 'writer') d.dar(id, email, 'writer');
+  }
+  return d.archivos.get(id);
+}
+
+async function promocion(t, general, invitar = false, nueva = false) {
   const m = await montar();
   t.after(() => m.cerrar());
   const d = m.drive, raiz = d.archivos.get(d.ids.raiz), area = d.archivos.get(d.ids.comu);
@@ -12,11 +29,14 @@ async function promocion(t, general, invitar = false) {
   const [email, titular] = raiz.permisos.filter(r => r.role === 'reader' && d.rol(area, r.email) === 'reader').map(r => r.email);
   const carpeta = general ? raiz : area;
   carpeta.app.add(admin);
+  let entrega = nueva ? null : entregaAnterior(d, admin, titular);
   const p = await m.entrar(admin);
-  await abrirArea(p, 'comu', 'Tareas');
-  await nuevaTarea(p, { titulo: 'Informe', gente: [titular], avisar: false });
-  await aviso(p, 'Tarea asignada');
-  const entrega = personales(d, 'Informe').carpetas[0];
+  if (nueva) {
+    await abrirArea(p, 'comu', 'Tareas');
+    await nuevaTarea(p, { titulo: 'Informe', gente: [titular], avisar: false });
+    await aviso(p, 'Tarea asignada');
+    entrega = personales(d, 'Informe').carpetas[0];
+  } else if (!general) await abrirArea(p, 'comu');
   assert.ok(entrega.limitada);
   assert.equal(d.rol(entrega, email), undefined);
   entrega.app.add(admin);
@@ -235,7 +255,7 @@ for (const general of [false, true]) {
     const modo = (invitar ? 'invitar a ' : 'promover para ') + (general ? 'administrar' : 'coordinar');
     test('al ' + modo + ' se reintenta solo la entrega pendiente al volver de Google',
       { skip: !hayFuente }, async t => {
-        const { p, d, carpeta, entrega, email, titular, admin } = await promocion(t, general, invitar);
+        const { p, d, carpeta, entrega, email, titular, admin } = await promocion(t, general, invitar, true);
         const entregas = masEntregas(d, entrega, titular, admin, 3);
         entregas[2].app.delete(admin);
         const desde = d.registro.length;
@@ -273,12 +293,10 @@ async function retirada(t, general) {
   const origen = general ? raiz : area;
   origen.app.add(admin);
   d.dar(origen.id, email, 'writer');
-  const p = await m.entrar(admin);
-  await abrirArea(p, 'comu', 'Tareas');
-  await nuevaTarea(p, { titulo: 'Revisión', gente: [titular], avisar: false });
-  await aviso(p, 'Tarea asignada');
-  const entregas = masEntregas(d, personales(d, 'Revisión').carpetas[0], titular, admin, 7);
+  const entregas = masEntregas(d, entregaAnterior(d, admin, titular), titular, admin, 7);
   for (const f of entregas) d.dar(f.id, email, 'writer');
+  const p = await m.entrar(admin);
+  if (!general) await abrirArea(p, 'comu');
   if (general) await p.click('#membersLink');
   else await p.click('#classHead [data-tab=Personas]');
   await p.click('[data-person="' + email + '"][data-leader="1"]');
