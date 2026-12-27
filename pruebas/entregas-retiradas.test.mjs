@@ -88,3 +88,37 @@ test('no se pide compartir con el propietario aunque Drive no incluya su correo 
   assert.equal(redundantes, 0);
   comprobar();
 });
+
+test('si la entrega retirada sigue abierta, se puede reintentar después de recargar', { skip: !hayFuente }, async t => {
+  const { p, d, entrega, sale, editar, comprobar } = await escenario(t);
+  d.fallos.push({ cuando: r => r.method === 'PATCH' && r.ruta === '/files/' + entrega.id &&
+    r.body.includes('inheritedPermissionsDisabled'), status: 403, reason: 'insufficientFilePermissions', veces: 9 });
+  await editar();
+  assert.equal(entrega.limitada, false);
+  assert.notEqual(d.rol(entrega, sale), 'writer');
+  // Abrir la ficha antes de que llegue la consulta de entregas.
+  let continuar;
+  const lectura = new Promise(resolve => { continuar = resolve; });
+  t.after(() => continuar());
+  await p.route('https://www.googleapis.com/drive/v3/files?*', async r => {
+    if (new URL(r.request().url()).searchParams.get('q')?.includes('deleCurso')) await lectura;
+    await r.fallback();
+  });
+  await p.reload();
+  await p.click('[data-task-tab=info]');
+  const personas = p.locator('.taskPeople');
+  try {
+    assert.match(await personas.innerText(), /Comprobando permisos/);
+  } finally { continuar(); }
+  await p.waitForSelector('.taskPeople:has-text("aún no son privadas")');
+  await p.click('[data-task-tab=work]');
+  assert.equal(await p.locator('.works .work').count(), 1);
+  assert.match(await p.locator('#task .notice-bar').innerText(), /retirada/);
+  d.fallos = [];
+  await p.click('#task [data-prepare]:has-text("Reintentar")');
+  await aviso(p, 'Tarea asignada');
+  await p.waitForSelector('#task [data-prepare]', { state: 'detached' });
+  await p.click('[data-task-tab=info]');
+  assert.match(await personas.innerText(), /Carpetas privadas/);
+  comprobar();
+});

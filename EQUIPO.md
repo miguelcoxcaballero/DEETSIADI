@@ -458,6 +458,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-97 (alta, parche `respetar-cambios-posteriores` tras IN-96). Si otra persona retira una asignación que acaba de ver, el primer navegador podía reponerla durante los 20 segundos siguientes y devolver el permiso. Solo se combinan escrituras distintas que partieron de la misma versión. Tres casos en `a-la-vez`, incluida una corrección manual en Drive y una edición interna. Comprobadas también cinco escrituras simultáneas cambiando el orden de los dos dispositivos.
 
+- IN-100 (alta, parche `reintentar-tras-recargar` tras IN-99). Si Drive no dejaba cerrar una carpeta retirada, al recargar se indicaba que todas eran privadas y desaparecía el reintento. Esperar al índice de Drive y mantener Reintentar en la tarea si falta el cierre, sin mostrar datos de quien se retiró. Prueba con la consulta retenida en `entregas-retiradas`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
