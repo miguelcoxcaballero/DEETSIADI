@@ -502,6 +502,10 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-113 (alta, parche `confirmar-el-destino-de-la-apariencia` tras IN-111). Mover Archivos internos o la apariencia del subgrupo en Drive mientras se guarda un icono. Un permiso directo permitía escribir fuera del subgrupo o después de pasar a lectura. Verificar la ubicación, la versión y los permisos justo antes de escribir, también cuando Drive obliga a crear otra copia. Cinco casos más en `apariencia-subgrupos`.
 
+- PA-112 (alta, `f3b68db`). Al volver a Puerta con el acceso retirado se pedía la cámara antes de leer la lista. Cada vuelta espera su propia lectura. Parar, salir y los fallos de red cancelan la reanudación. El aviso deja libres el recuento y el botón incluso con teclado. Ocho casos en `lector-permisos`.
+
+Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, borrador y respuestas tardías pasan en Chromium, WebKit y Firefox.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
