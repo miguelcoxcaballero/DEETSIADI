@@ -336,6 +336,12 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-62 (alta, parche `retomar-alta` tras IN-61). En Miembros, aprobar el regreso de alguien con tareas antiguas y aceptar el permiso de Google durante la recuperación de una entrega. Como el alta ya estaba resuelta, la entrega quedaba sin abrir. Ahora se comprueban el identificador y el rol y se continúa sin mandar otro correo. Si Drive deniega una carpeta, se avisa. Tres casos más en `personas-regreso.test.mjs`.
 
+- IN-63 (alta, parche `completar-pendientes` tras IN-62). Al volver de Google se repetían los permisos de las entregas ya confirmadas, incluso si se habían retirado mientras tanto. Con tres carpetas, autorizar la tercera y quitar la primera desde otro dispositivo. Se continúa solo con la pendiente. Tres casos de invitación y alta en `personas-regreso.test.mjs`, 34 de 34 con permisos y altas.
+
+- PA-76 (alta, `b7f5ca4`). Si el detector del navegador deja pendiente una consulta de formatos, vídeo o foto, Puerta se quedaba sin leer códigos. Tras tres segundos se pasa al lector local. La respuesta tardía se descarta. Tres casos en `lector-espera.js`.
+
+- PA-77 (alta, `e545d5d`). Descargar o enviar con el generador de PDF o QR incompleto marcaba entradas como emitidas. La primera descarga también podía salir con el título anterior si se editaba durante la carga. Se comprueba que los generadores estén listos y se espera el guardado antes de emitir. Seis casos en `entradas-librerias.js`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.

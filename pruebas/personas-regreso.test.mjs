@@ -162,3 +162,29 @@ test('aceptar el alta avisa si Drive impide recuperar una carpeta personal',
     assert.equal(await p.isVisible('#manageAccess'), false);
     sinErrores(p);
   });
+
+for (const via of ['intranet', 'solicitud', 'área']) {
+  test('al volver de Google se completa solo la carpeta pendiente, por ' + via,
+    { skip: !hayFuente }, async t => {
+      const { p, d, email, entregas } = await regreso(t, via, 3);
+      const desde = d.registro.length;
+      entregas[2].app.clear();
+      await p.click(via === 'solicitud' ? '[data-request][data-accept="1"]' : '#invitePanel [type=submit]');
+      await p.waitForSelector('#manageAccess[open]', { timeout: 18000 });
+      const limite = Date.now() + 8000;
+      while (!entregas.slice(0, 2).every(f => d.rol(f, email) === 'writer')) {
+        assert.ok(Date.now() < limite, 'las otras dos carpetas ya se han compartido');
+        await p.waitForTimeout(50);
+      }
+      assert.equal(d.rol(entregas[2], email), undefined);
+      // Se retira una de las concesiones ya confirmadas desde otra sesión.
+      quitar(d, entregas[0], email);
+      await aceptarGestion(p);
+      await p.waitForFunction(() => /ya está dentro|Acceso concedido|ha cambiado|administración acepte/.test(document.querySelector('#toast').textContent));
+      assert.deepEqual(entregas.map(f => d.rol(f, email)), [undefined, 'writer', 'writer']);
+      const peticiones = d.registro.slice(desde).filter(r => r.method === 'POST');
+      assert.deepEqual(entregas.map(f => peticiones.filter(r => r.ruta === '/files/' + f.id + '/permissions').length), [1, 1, 2]);
+      assert.equal(d.correos.length, 1);
+      sinErrores(p);
+    });
+}
