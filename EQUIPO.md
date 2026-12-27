@@ -326,6 +326,10 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-73 (media, 25498be). En Puerta con teclado superpuesto el primer resultado y Parar podían quedar tapados. Reajustada la altura de la cámara, la búsqueda y la lista al espacio disponible. Dos casos táctiles en `lector-pantallas.js` y revisión en 26 combinaciones con la cámara activa y apagada.
 
+- IN-60 (alta, parche `revisar-alta` tras IN-59). En Personas, invitar a una cuenta sin acceso general como coordinación y autorizar a Google al guardar el alta o al repartir las entregas. Se podía perder la solicitud y confirmar que ya había entrado. Se reanuda el alta pendiente y se comprueba la solicitud guardada antes de continuar. Si se ha resuelto, se respeta la decisión. Ocho casos en `personas-alta.test.mjs`, incluidas bajas y cambios de carpeta o de destinatario.
+
+- PA-74 (media, db817de). En Puerta, con cientos de asistentes el recuento cruzaba el anillo y se salía de la cámara. Desde cien personas se lee en dos líneas y se conserva el anuncio del lector de pantalla. Dos casos en `lector-pantallas.js` con y sin cámara, teclado y giro.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
