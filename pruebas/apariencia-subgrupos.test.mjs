@@ -155,3 +155,70 @@ test('la edición directa del archivo no sustituye al permiso en el subgrupo', {
   assert.equal(versiones().length, 1);
   sinErrores(p);
 });
+
+// Las tres respuestas llegan tarde. El archivo sigue siendo editable de forma directa.
+for (const caso of ['se mueve Archivos internos', 'se mueve la apariencia', 'se retira la edición del subgrupo']) {
+  test('el icono no se sobrescribe si ' + caso + ' mientras se guarda', { skip: !hayFuente }, async t => {
+    const { p, d, anterior, local, datos, sub, internos, versiones } = await escenario(t);
+    await cambiarIcono(p);
+    d.dar(internos, local, 'writer');
+    d.dar(anterior.id, local, 'writer');
+    const atender = d.atender.bind(d);
+    let cambiado = false;
+    d.atender = peticion => {
+      const respuesta = atender(peticion);
+      if (!cambiado && peticion.method === 'GET' && new URL(peticion.url).searchParams.get('q')?.includes('childStyle')) {
+        cambiado = true;
+        if (caso === 'se retira la edición del subgrupo') d.dar(sub, local, 'reader');
+        else {
+          const archivo = caso === 'se mueve la apariencia' ? anterior : d.archivos.get(internos);
+          archivo.parents = [d.ids.comu];
+          d.tocar(archivo);
+        }
+      }
+      return respuesta;
+    };
+    const mensaje = await guardar(p);
+    assert.ok(cambiado);
+    assert.equal(d.rol(anterior, local), 'writer');
+    assert.deepEqual(JSON.parse(anterior.contenido), datos);
+    assert.equal(versiones().length, 1);
+    assert.match(mensaje, /movido|permiso|cambiado/);
+    assert.ok(await p.isVisible('#resetMascot'));
+    sinErrores(p);
+  });
+}
+
+for (const mover of [false, true]) {
+  test('si Drive pide crear otra apariencia, ' + (mover ? 'se detecta el traslado de la carpeta' : 'se respeta la original'), { skip: !hayFuente }, async t => {
+    const { p, d, anterior, local, datos, internos, versiones } = await escenario(t);
+    await p.fill('#groupColor', cambio);
+    d.dar(internos, local, 'writer');
+    let rechazado = false;
+    d.fallos.push({
+      cuando: r => {
+        if (r.method !== 'PATCH' || r.ruta !== '/files/' + anterior.id) return false;
+        rechazado = true;
+        if (mover) {
+          const carpeta = d.archivos.get(internos);
+          carpeta.parents = [d.ids.comu];
+          d.tocar(carpeta);
+        }
+        return true;
+      },
+      status: 403, reason: 'appNotAuthorizedToFile', veces: 1
+    });
+    const mensaje = await guardar(p);
+    assert.ok(rechazado);
+    assert.deepEqual(JSON.parse(anterior.contenido), datos);
+    if (mover) {
+      assert.match(mensaje, /movido|cambiado/i);
+      assert.equal(versiones().length, 1);
+    } else {
+      assert.equal(mensaje, '');
+      assert.equal(versiones().length, 2);
+      assert.equal(JSON.parse(versiones().at(-1).contenido).color, cambio);
+    }
+    sinErrores(p);
+  });
+}

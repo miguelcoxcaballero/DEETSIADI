@@ -500,6 +500,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-111 (media, parche `respetar-la-apariencia-del-subgrupo` tras IN-110). Al compartir el archivo de apariencia de un subgrupo mientras se cambia la foto, el cambio de versión se confundía con otro diseño. Comprobar la foto y el color si cambia la ficha. Si un archivo dañado sigue siendo ilegible al segundo intento con acceso, se crea otro conservando el original. Una denegación de lectura o un cambio ajeno detiene el guardado. Siete casos en `apariencia-subgrupos`.
 
+- IN-113 (alta, parche `confirmar-el-destino-de-la-apariencia` tras IN-111). Mover Archivos internos o la apariencia del subgrupo en Drive mientras se guarda un icono. Un permiso directo permitía escribir fuera del subgrupo o después de pasar a lectura. Verificar la ubicación, la versión y los permisos justo antes de escribir, también cuando Drive obliga a crear otra copia. Cinco casos más en `apariencia-subgrupos`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
