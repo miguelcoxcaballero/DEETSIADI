@@ -370,6 +370,12 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-72 (media, acceso). Con el teléfono girado y una portada personalizada, los botones y el aviso de Google podían quedar fuera de pantalla. El contorno de teclado también atravesaba el aviso. En el segundo paso se priorizan cuenta y acciones según la altura, manteniendo el nombre accesible. Comprobados el rechazo del acceso, la entrada a Ajustes y los botones táctiles en los tres motores con `acceso_pantallas.py`. En 5.456 combinaciones de tamaño y portada en Chromium no hubo recortes ni desplazamiento.
 
+- PA-83 (media, `ba2d632`). Al abrir Enviar entradas, retroceder con Mayús y Tab saltaba detrás del diálogo. Además se describían cero personas sin correo como un error. Se mantiene el foco en el diálogo, se identifica Seleccionar todas y solo se anuncian incidencias reales. Cuatro casos en `entradas-envio.js`.
+
+- PA-84 (media, `75c7fc5`). A 510 px de ancho, con el móvil girado y más de mil entradas, el texto de Enviar salía del botón. Se reparte el espacio entre las dos columnas sin mover las acciones al parar. Comprobados 40 tamaños con cinco recuentos, diez casos de envío en cada motor y nueve dobles pulsaciones sin envíos nuevos.
+
+- IN-73 (alta, parche `revisar-asignaciones` tras IN-71). Dar de baja a alguien o cambiar la coordinación durante el reparto de una tarea seguía compartiendo la entrega con quien había salido. Ahora se comprueban los permisos antes de compartir, se respeta el relevo de coordinación y se evita el correo a quien perdió el acceso. Las entregas en paralelo comparten solo la lectura en curso. Siete casos en `tareas-permisos.test.mjs`, 61 más con permisos, tareas y entregas.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
