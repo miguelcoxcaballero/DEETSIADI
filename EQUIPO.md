@@ -516,6 +516,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - IN-118 (media, parche `pestana-legible-al-girar-el-movil` tras IN-117). Al girar el móvil o abrir el teclado en una pantalla de hasta 760 px de ancho, con 540 px de alto o menos la marca azul ocultaba el nombre de la pestaña activa. Reservar la pastilla para los iconos en la barra inferior y usar el subrayado de escritorio con el texto en la superior. Prueba en `pestanas-area`.
 
+- PA-113 (alta, `1ec4d27`). Al perder edición entre la entrada y el recibo, se podía quedar sin actualizar la fila o constar el acceso de otro titular. Conservar la marca mientras solo se pueda leer. Al recuperar edición, revisar la persona y la última entrada antes de escribir. Cinco casos en `lector-confirmacion`, incluidos el cambio de orden y una anulación desde otra puerta.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
