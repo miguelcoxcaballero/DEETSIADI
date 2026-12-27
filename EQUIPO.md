@@ -573,3 +573,6 @@ Petición del usuario del 26 de diciembre, hecha: un zip adjunto a un aviso, a u
 - Tras IN-92 · fallaba `permisos` («cambiar la tarea mientras se reparte»). El primer reparto se detiene antes de limitar la carpeta y el segundo la retiraba abierta al área. Lo mismo pasaba al hacer privada una tarea visible y retirar a alguien a la vez. En las tareas privadas, ahora la carpeta se limita antes de retirarla. Caso nuevo en `tareas-permisos`. Pasa también `permisos` completo antes de enviar un parche del reparto.
 
 - IN-93 a IN-97 e IN-99 a IN-101, PA-98 y PA-103 · integrados, con un cambio en IN-93. No hay garantía de que Drive envíe `headRevisionId` a quien solo tiene lectura. En ese caso, la papelera y las ediciones internas dejarían de aplicarse para esa persona. La marca guarda siempre `postModified` y se usa cuando falta la revisión. Dos casos nuevos en `publicaciones-drive`.
+
+- IN-98 e IN-102 a IN-105, PA-105, PA-106 y PA-108 · integrados sin cambios.
+- PA-104 · hecho en `sincronizarHoja`. La ficha que ya se pedía cada 12 s trae `canEdit`. Si cambia, `cambiarPermiso` cierra el menú de acciones, aplica el modo y avisa. Si había algo sin guardar al perder la edición, se descarta y se dice qué era. Dos casos en `entradas-permisos`. La inscripción (`sincronizarFormulario`) no tiene esta comprobación: revísala si tienes hueco.
