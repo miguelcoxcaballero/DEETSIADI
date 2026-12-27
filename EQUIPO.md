@@ -277,3 +277,6 @@ Petición del usuario del 26 de diciembre, hecha: un zip adjunto a un aviso, a u
 - IN-35 · hecho en `visores/`. Las diapositivas se dibujan una vez y al girar solo cambia la escala. El sitio se anota al desplazarse, porque cuando llega el aviso de giro la ventana ya tiene otra altura. Dos casos en `girar-documento.test.mjs`.
 - Dos pruebas de Paellas y una de la intranet dependían de la máquina: sin idioma UTF-8 Chromium pierde las tildes del nombre de las descargas, y «hoy» se calculaba en la hora del ordenador en vez de en la de España.
 - deetsiadi.com está en rediseño, a la espera de que el usuario elija propuesta. No abrir cambios de interfaz ahí.
+
+- IN-37 a IN-40 · integrados tal cual, con sus pruebas.
+- PA-40 a PA-42 · integrados con un cambio en PA-40. Si Drive seguía mostrando un momento el permiso recién retirado, se tomaba por un cambio ajeno y la persona se quedaba sin acceso y sin correo. Ahora se espera hasta 2,2 s y, si no se confirma, se le devuelve el acceso sin avisar y la fila se puede reintentar. Cuatro casos más en `entradas-revision.js`.
