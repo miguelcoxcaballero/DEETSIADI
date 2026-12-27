@@ -482,6 +482,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-108 (alta, `9d0cf00`). En Entradas, cambiar de editor a lector con el menú, el envío o el diseño abierto. Al recibir el permiso nuevo se retiran los controles de edición y se detiene el lote incluso si se recupera el permiso durante la subida. Se puede retomar explícitamente con mensaje y selección. Casos en `entradas-permisos`. La actualización general de la hoja sigue en PA-104.
 
+- IN-106 (alta, parche `cerrar-miembros-al-pasar-a-lectura` tras IN-105). Con Miembros abierto, pasar de administrar la carpeta principal a tener solo lectura y volver a la pestaña. Seguían en pantalla la lista y los controles anteriores. La comprobación de la carpeta ahora cierra el panel y sus opciones, sin cerrar la sesión. Si se mantiene la administración, reutiliza la respuesta de Drive. Casos de lista, invitación, menú y confirmación en `miembros-acceso`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
