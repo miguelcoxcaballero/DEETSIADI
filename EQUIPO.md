@@ -536,6 +536,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-116 (alta, `903f0ec`). Si Drive devuelve un 404 al refrescar Ajustes después de abrir Enviar, la lista de destinatarios y el mensaje quedaban visibles en Inicio. Al cerrar la hoja se retira el diálogo y se detiene el lote. Las respuestas pendientes no afectan a otra apertura de la misma paella. Tres casos en `entradas-parar` con borrador, lectura y subida de PDF.
 
+- PA-117 (media, `2d90747`). Enviar tres entradas y corregir el segundo correo desde otra sesión. Se omitía esa entrada, pero la última seguía indicando «2 de 3». El contador usa la posición en la selección. La prueba de `entradas-destino` comprueba también el texto al enviar primero y tercero.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
