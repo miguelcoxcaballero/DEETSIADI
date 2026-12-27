@@ -420,3 +420,5 @@ Petición del usuario del 26 de diciembre, hecha: un zip adjunto a un aviso, a u
 
 - IN-55 a IN-59 · integrados. Un cambio en IN-55: si el área de una solicitud, o su carpeta interna, salía de la intranet, no se podía aceptar ni rechazar y el aviso se quedaba para siempre. Ahora rechazar retira la solicitud sin tocar otros accesos, y aceptar sigue sin conceder nada. Dos casos más en `personas-solicitudes.test.mjs`.
 - PA-70 a PA-73 · integrados sin cambios.
+
+- IN-60 a IN-65 y PA-74 a PA-78 (con la corrección de Parar de `1ea0f84`) · integrados sin cambios.
