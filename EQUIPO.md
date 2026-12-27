@@ -588,6 +588,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - IN-130 (alta, parche `usar-la-seccion-del-enunciado` tras IN-129). Si hay dos carpetas Tareas en un área, abrir una tarea de la segunda y añadir material o intentar entregarla. Se usaba la primera carpeta aunque el enunciado estuviera en la otra. Usar su sección también para el reparto y dejar de mostrar entregas movidas a otro espacio. Pruebas en `ruta-entregas-destino`.
 
+- PA-133 (media, `d9d356b`). Al desplazarse en el móvil con movimiento reducido, Enviar todas seguía deslizándose sobre las últimas filas. Se aparta y vuelve sin animación al cambiar de sentido. Prueba en `entradas-pantalla`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
