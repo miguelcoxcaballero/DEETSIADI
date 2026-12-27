@@ -258,6 +258,10 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - IN-44 (media, parche `visor-estable`, sobre `7f86ed2` con IN-43). Abrir un documento y pulsar Descargar o Cerrar mientras llega la vista previa. El botón se apartaba del dedo y un nombre largo podía tapar la descarga en horizontal. Se reserva el espacio, se mantienen accesibles las acciones y el texto se desplaza dentro del visor. Las notas cortas siguen compactas. Cinco casos de `visor-estable.test.mjs`, 126 combinaciones de pantalla y archivo. En `pulsaciones.test.mjs` se espera a la fila antes de simular la pulsación.
 
+- PA-56 (media, `1978023` y `dde1a9c`). Dos cuentas abren el diseño ya guardado y modifican el mismo texto, color o logo. La segunda podía sobrescribir el cambio sin verlo. Revisar permite comparar ambas versiones y escoger sin perder los demás campos. Si vuelve a cambiar la versión de Drive, se revisa de nuevo. Hasta resolverlo no se emiten códigos, PDF ni avisos. Diez casos en `entradas-conflictos.js`. El caso de descarga durante el guardado en `entradas-compartidas.js` comprueba la espera antes de emitir.
+
+- IN-45 (media, parche `entregas-al-cerrar`, sobre `7f86ed2` con IN-43 e IN-44). Desplegar una tarea, abrir Crear y recibir una entrega. Tras dos consultas que ya ven la entrega, cerrar Crear. El contador seguía a cero hasta otro cambio. La lista se actualiza al cerrar el último diálogo con el recuento ya recibido, también si se retiró la entrega, sin perder el borrador ni volver a pedir datos. Cinco casos en `entregas-abiertas.test.mjs`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
