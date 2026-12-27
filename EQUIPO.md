@@ -496,6 +496,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-109 (media, `2d5f9c7`). Al entrar en el diseño en lectura con móvil o portátil, Probar y Reintentar podían quedar bajo la barra inferior. La muestra reserva espacio para las acciones incluso al girar la pantalla y aprovecha la altura disponible en escritorio. Caso en `entradas-pantalla`.
 
+- IN-110 (media, parche `avisar-de-lectura-en-ajustes` tras IN-109). Al volver a Ajustes o a la edición de un área tras pasar a lector, Guardar seguía disponible. Aplicar a ese botón el permiso de la consulta que ya se hace, explicar el cambio y conservar el borrador si vuelve la edición. El color y la foto de un subgrupo siguen dependiendo de su propia carpeta. Tres casos en `ajustes-edicion`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
