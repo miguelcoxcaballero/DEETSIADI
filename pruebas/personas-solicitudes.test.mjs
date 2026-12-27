@@ -89,3 +89,17 @@ for (const aceptar of [true, false]) {
     sinErrores(p);
   });
 }
+
+test('aceptar una solicitud y salir de Personas no cancela el acceso', { skip: !hayFuente }, async t => {
+  const { p, d, inicial, email, raiz } = await solicitud(t);
+  await p.click('[data-request][data-accept="1"]');
+  d.retraso = 200;
+  await aceptarGestion(p);
+  await p.click('#home');
+  await aviso(p, 'Acceso concedido', 25000);
+  d.retraso = 0;
+  assert.equal(d.rol(raiz, email), 'reader');
+  assert.equal(d.correos.length, 1);
+  assert.ok(inicial.trashed || !inicial.appProperties.deleTipo);
+  sinErrores(p);
+});
