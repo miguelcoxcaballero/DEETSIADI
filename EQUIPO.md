@@ -298,6 +298,10 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-66 (alta, `2bc2b40`). Mover la hoja o cambiar la carpeta o el diseño de las entradas mientras se descargan los logos permitía emitir con datos anteriores. Se validan los tres antes de emitir el lote y se comprueba la carpeta antes de subir o compartir. Pasan los 33 casos de `entradas-carpetas.js` y `entradas-vigencia.js` en los tres motores.
 
+- IN-53 (alta, parche `confirmar-solicitud-vigente` después de IN-52). Aceptar o rechazar una solicitud mientras otra persona la resuelve, la cambia o la reemplaza. Se podía volver a dar acceso, duplicar el aviso o quitar accesos ya aprobados. Se contrastan las autorizaciones y los archivos de la fila al confirmar y al volver de Google. Nueve casos en `personas-solicitudes.test.mjs`, incluidos dos de solicitudes agrupadas. No hay transacción conjunta en Drive si las dos personas escriben en el mismo instante.
+
+- PA-67 (baja, propuesta para Claude). En `pruebas/casos/inicio.js`, «cada sección se queda al recargar» puede recargar antes de terminar la lectura de la hoja. WebKit registra la cancelación como error de red, reproducible también en una página mínima. En la espera de la sección, comprobar además `hojaLeida()` ha pasado tres veces seguidas en WebKit sin quitar comprobaciones. Solo se ha probado en una copia.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
