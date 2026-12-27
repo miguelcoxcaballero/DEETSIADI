@@ -570,6 +570,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - IN-126 (alta, parche `revalidar-el-area-en-cada-retirada` tras IN-125). En Subgrupos eliminados, enviar varias carpetas antiguas a la papelera y cambiar de sitio el área o el curso o retirar la coordinación tras la primera. Se seguía enviando el resto con los permisos anteriores. Volver a comprobar el área en cada envío. Cinco casos en `papelera-subgrupos`.
 
+- PA-129 (media, `0a5d6db`). En Puerta, leer una entrada ya usada en horizontal a 460 × 290 o 480 × 272. Los tres botones quedaban cortados. Repartir el ancho para que Cancelar se lea entero y ajustar el icono y el espacio en pantallas bajas. Dos medidas y una comprobación de texto en `lector-ficha`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
