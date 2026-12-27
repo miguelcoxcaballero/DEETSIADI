@@ -122,3 +122,30 @@ test('si la entrega retirada sigue abierta, se puede reintentar después de reca
   assert.match(await personas.innerText(), /Carpetas privadas/);
   comprobar();
 });
+
+test('si cambia la coordinación mientras se limita una entrega retirada, solo conserva acceso la nueva', { skip: !hayFuente }, async t => {
+  const { p, d, entrega, admin, sale, editar } = await escenario(t);
+  const area = d.archivos.get(d.ids.comu), raiz = d.archivos.get(d.ids.raiz);
+  const anterior = raiz.permisos.find(r => r.role === 'reader' && d.rol(area, r.email) === 'writer').email;
+  const nueva = raiz.permisos.filter(r => r.role === 'reader' && d.rol(area, r.email) === 'reader').at(-1).email;
+  assert.notEqual(nueva, sale);
+  const atender = d.atender.bind(d);
+  let cambió = false;
+  d.atender = pet => {
+    const respuesta = atender(pet);
+    if (!cambió && pet.method === 'PATCH' && new URL(pet.url).pathname.endsWith('/' + entrega.id) && entrega.limitada) {
+      d.dar(area.id, anterior, 'reader');
+      d.dar(area.id, nueva, 'writer');
+      cambió = true;
+    }
+    return respuesta;
+  };
+  assert.match(await editar(), /Tarea asignada/);
+  assert.ok(cambió);
+  assert.equal(d.rol(entrega, admin), 'owner');
+  assert.equal(d.rol(entrega, sale), undefined);
+  assert.equal(d.rol(entrega, anterior), undefined, 'la coordinación anterior ha conservado el permiso personal');
+  assert.equal(d.rol(entrega, nueva), 'writer');
+  assert.equal(d.correos.length, 0);
+  sinErrores(p);
+});

@@ -460,6 +460,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-100 (alta, parche `reintentar-tras-recargar` tras IN-99). Si Drive no dejaba cerrar una carpeta retirada, al recargar se indicaba que todas eran privadas y desaparecía el reintento. Esperar al índice de Drive y mantener Reintentar en la tarea si falta el cierre, sin mostrar datos de quien se retiró. Prueba con la consulta retenida en `entregas-retiradas`.
 
+- IN-101 (alta, parche `actualizar-permisos-al-retirar` tras IN-100). Cambiar la coordinación del área mientras se cierra una entrega retirada. La coordinación anterior podía conservar el permiso directo. Al terminar el cierre se revisan de nuevo los roles y se ajustan solo los permisos que se acaban de copiar. Caso en `entregas-retiradas`. Las 56 pruebas de permisos y reparto pasan junto a los cinco casos de retirada.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
