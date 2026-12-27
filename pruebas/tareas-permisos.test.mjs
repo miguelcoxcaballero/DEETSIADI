@@ -177,11 +177,12 @@ for (const quitar of [false, true]) {
 
 // El listado de Drive puede tardar en incluir una carpeta recién creada.
 // Su ficha y sus permisos ya existen y se pueden consultar por identificador.
-for (const caso of ['tarea', 'entrega', 'dos entregas', 'sin acceso', 'en la papelera']) {
+for (const caso of ['tarea', 'entrega', 'dos entregas', 'sin acceso', 'en la papelera', 'nueva asignación', 'publicación retirada']) {
   test('el reparto comprueba una carpeta que aún no figura en el listado: ' + caso,
     { skip: !hayFuente }, async t => {
-      const { p, d, titular, otra, raiz } = await preparar(t);
+      const { p, d, titular, otra, raiz, admin } = await preparar(t);
       const atender = d.atender.bind(d);
+      const revisada = caso === 'nueva asignación' || caso === 'publicación retirada';
       const asignados = caso === 'dos entregas' ? [titular, otra] : [titular];
       let omitidas = 0, consultada = false;
       d.atender = pet => {
@@ -196,11 +197,25 @@ for (const caso of ['tarea', 'entrega', 'dos entregas', 'sin acceso', 'en la pap
             return false;
           });
         }
-        if (!consultada && ausentes.some(c => url.pathname.endsWith('/files/' + c.id))) {
+        if (!consultada && ausentes.some(c => (!revisada || c.limitada) && url.pathname.endsWith('/files/' + c.id))) {
           consultada = true;
           if (caso === 'sin acceso') {
             raiz.permisos = raiz.permisos.filter(r => r.email !== titular);
             d.tocar(raiz);
+          }
+          if (revisada) {
+            // Mientras llega la ficha que faltaba, otra sesión cambia la publicación.
+            const post = d.archivos.get(ausentes[0].appProperties.post);
+            if (caso === 'nueva asignación') {
+              post.contenido = Buffer.from(post.contenido.toString().replace(titular, otra));
+              d.tocar(post);
+            } else {
+              const interna = d.crear(admin, 'Archivos internos', post.parents[0], { appProperties: { intranetData: 'v1' } });
+              d.crear(admin, 'Papelera.json', interna, {
+                mimeType: 'application/json',
+                appProperties: { deleBin: '1', post: post.id, postVersion: String(post.version), binAction: 'trash' }
+              });
+            }
           }
           if (caso === 'en la papelera') {
             ausentes[0].trashed = true;
@@ -214,7 +229,7 @@ for (const caso of ['tarea', 'entrega', 'dos entregas', 'sin acceso', 'en la pap
       await p.waitForFunction(() => /Tarea asignada|acceso al área|Falta la carpeta|ha cambiado/.test(document.querySelector('#toast').textContent));
       assert.ok(omitidas > 0);
       assert.ok(consultada, 'Falta verificar la carpeta directamente en Drive');
-      const detiene = caso === 'en la papelera' || caso === 'sin acceso';
+      const detiene = revisada || caso === 'en la papelera' || caso === 'sin acceso';
       const { tareas, carpetas } = personales(d, 'Plano');
       assert.equal(tareas.length, 1);
       assert.equal(carpetas.length, asignados.length);
@@ -315,3 +330,130 @@ for (const [tipo, alEditar] of [['group', false], ['domain', false], ['anyone', 
       sinErrores(p);
     });
 }
+
+
+// El área y todas las carpetas pueden estar intactas aunque otra sesión
+// haya retirado la publicación o cambiado a quién se asigna.
+for (const caso of ['otra asignación', 'papelera', 'papelera interna', 'sin cambios']) {
+  test('el reparto revisa el enunciado antes de conceder acceso: ' + caso, { skip: !hayFuente }, async t => {
+    const { p, d, titular, otra, admin } = await preparar(t);
+    const permisos = duranteLaEntrega(d, titular, true, propia => {
+      const post = d.archivos.get(propia.appProperties.post);
+      if (caso === 'otra asignación') {
+        const previo = post.contenido.toString();
+        post.contenido = Buffer.from(previo.replace(titular, otra));
+        assert.notEqual(post.contenido.toString(), previo);
+        d.tocar(post);
+      } else if (caso === 'papelera') {
+        post.appProperties.binSection = post.parents[0];
+        d.tocar(post);
+      } else if (caso === 'papelera interna') {
+        const carpeta = d.crear(admin, 'Archivos internos', post.parents[0], { appProperties: { intranetData: 'v1' } });
+        d.crear(admin, 'Papelera.json', carpeta, {
+          mimeType: 'application/json',
+          appProperties: { deleBin: '1', post: post.id, postVersion: String(post.version), binAction: 'trash' }
+        });
+      } else post.version++;
+    });
+    await nuevaTarea(p, { titulo: 'Plano', gente: [titular] });
+    await p.waitForFunction(() => /Tarea asignada|Falta la carpeta|ha cambiado/.test(document.querySelector('#toast').textContent));
+    const activa = caso === 'sin cambios';
+    const dir = personales(d, 'Plano').carpetas[0];
+    assert.equal(permisos().includes(titular), activa);
+    assert.equal(d.rol(dir, titular) === 'writer', activa);
+    assert.equal(dir.appProperties.lista === '1', activa);
+    assert.equal(d.correos.length, activa ? 1 : 0);
+    if (!activa) assert.match(await p.locator('#toast').textContent(), /ha cambiado/);
+    sinErrores(p);
+  });
+}
+
+
+test('una asignación posterior conserva la entrega de quien se había retirado', { skip: !hayFuente }, async t => {
+  const { p, d, titular, otra } = await preparar(t);
+  await nuevaTarea(p, { titulo: 'Plano', gente: [titular, otra], avisar: false });
+  await aviso(p, 'Tarea asignada');
+  const id = personales(d, 'Plano').tareas[0].appProperties.post;
+  const post = d.archivos.get(id), primero = post.contenido;
+  await p.click('#task [data-options]');
+  await p.click('#commands [data-edit]');
+  await p.click('#assignOpen');
+  await p.uncheck('.pickList input[value="' + titular + '"]');
+  await p.click('#assignPanel .primary');
+  await p.waitForFunction(() => !document.querySelector('#toast').matches(':popover-open'));
+  let entrega;
+  const permisos = duranteLaEntrega(d, titular, true, propia => {
+    entrega = propia;
+    post.contenido = primero;
+    d.tocar(post);
+  });
+  await p.click('#entry [type=submit]');
+  await p.waitForFunction(() => document.querySelector('#toast').matches(':popover-open') &&
+    /Tarea asignada|Falta la carpeta|ha cambiado/.test(document.querySelector('#toast').textContent));
+  assert.deepEqual(permisos(), []);
+  assert.equal(d.rol(entrega, titular), 'writer');
+  assert.equal(entrega.appProperties.deleTipo, 'persona');
+  assert.equal(entrega.appProperties.lista, '1');
+  assert.match(await p.locator('#toast').textContent(), /ha cambiado/);
+  sinErrores(p);
+});
+
+test('la publicación recién creada se comprueba por su ficha si aún no sale en la lista', { skip: !hayFuente }, async t => {
+  const { p, d, titular } = await preparar(t);
+  const atender = d.atender.bind(d);
+  let omitida = false, leida = false;
+  d.atender = pet => {
+    const url = new URL(pet.url), resultado = atender(pet);
+    const id = personales(d, 'Plano').tareas[0]?.appProperties.post;
+    if (id && pet.method === 'GET') {
+      if (resultado.files && url.searchParams.get('q')?.includes(' in parents or ') &&
+          url.searchParams.get('q').includes('mimeType') && resultado.files.some(f => f.id === id)) {
+        omitida = true;
+        resultado.files = resultado.files.filter(f => f.id !== id);
+      }
+      if (url.pathname.endsWith('/files/' + id)) leida = true;
+    }
+    return resultado;
+  };
+  await nuevaTarea(p, { titulo: 'Plano', gente: [titular] });
+  await aviso(p, 'Tarea asignada');
+  assert.ok(omitida && leida);
+  const dir = personales(d, 'Plano').carpetas[0];
+  assert.equal(d.rol(dir, titular), 'writer');
+  assert.equal(d.correos.length, 1);
+  sinErrores(p);
+});
+
+
+test('una actualización de metadatos durante el reparto no cancela la asignación', { skip: !hayFuente }, async t => {
+  const { p, d, titular } = await preparar(t);
+  let post;
+  const permisos = duranteLaEntrega(d, titular, true, propia => {
+    post = d.archivos.get(propia.appProperties.post);
+    post.version++;
+  });
+  // Mientras la entrega espera su lista de permisos, la pantalla lee otra vez el mismo texto.
+  await p.exposeFunction('pausarReparto', () => post?.id || '');
+  await p.evaluate(() => {
+    const pedir = window.fetch;
+    window.fetch = async (...args) => {
+      const respuesta = await pedir(...args);
+      const url = new URL(respuesta.url);
+      if (url.pathname.endsWith('/permissions') && !window.reanudar && await window.pausarReparto())
+        await new Promise(resolve => { window.reanudar = resolve; });
+      if (window.reanudar && url.searchParams.get('alt') === 'media' && url.pathname.endsWith('/' + await window.pausarReparto()))
+        window.actualizada = true;
+      return respuesta;
+    };
+  });
+  await nuevaTarea(p, { titulo: 'Plano', gente: [titular] });
+  await p.waitForFunction(() => window.actualizada, null, { timeout: 16000 });
+  await p.evaluate(() => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(() => {
+    window.reanudar();
+    ok();
+  }))));
+  await p.waitForFunction(() => /Tarea asignada|Falta la carpeta|ha cambiado/.test(document.querySelector('#toast').textContent));
+  assert.equal(permisos().includes(titular), true);
+  assert.equal(d.correos.length, 1);
+  sinErrores(p);
+});

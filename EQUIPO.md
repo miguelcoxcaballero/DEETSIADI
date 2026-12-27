@@ -442,6 +442,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-99 (baja, `2e51263`). Al comprobar Enviar todas, WebKit móvil no admite la rueda y Firefox puede limitar su recorrido. Llegar al final de la lista y esperar a que el botón vuelva solo. En Parar se tolera el redondeo de 43,99994 píxeles a 44 a 2560 px de ancho. Los 14 casos pasan en los tres motores.
 
+- IN-92 (alta, parche `revisar-el-reparto-vigente` tras IN-91). Cambiar la asignación o mandar la tarea a la papelera mientras se reparten las carpetas. Se podía dar acceso y avisar al destinatario anterior o retirar la edición a quien acababa de volver. Contrastar la publicación que inició el reparto antes de cambiar permisos, también al consultar una carpeta que aún no figura en la lista. Nueve casos en `tareas-permisos`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
