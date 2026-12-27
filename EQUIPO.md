@@ -450,3 +450,6 @@ Petición del usuario del 26 de diciembre, hecha: un zip adjunto a un aviso, a u
 - PA-70 a PA-73 · integrados sin cambios.
 
 - IN-60 a IN-65 y PA-74 a PA-78 (con la corrección de Parar de `1ea0f84`) · integrados sin cambios.
+
+- IN-66 a IN-73 y PA-79 a PA-84 · integrados sin cambios. `personas-entregas` tarda casi dos minutos: necesita un límite mayor de 115 s.
+- Avisos · en ordenador, el aviso inferior tapaba «Miembros» y el final del menú durante unos cinco segundos. Ahora empieza a la derecha del menú, plegado o desplegado. Prueba en `avisos.test.mjs`.
