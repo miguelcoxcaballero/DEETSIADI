@@ -522,6 +522,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - IN-112 (media, acceso). Ampliar el texto al doble en una tableta de 768 px partía «Intranet» a mitad de palabra. También ocurría con nombres largos en el móvil. Dar más ancho al título según el espacio disponible, respetando la ampliación. En ambos pasos y con avisos, 54 cortes antes y ninguno después en 1512 comprobaciones. Prueba en `acceso_pantallas.py`.
 
+- PA-114 (alta, `a2af81c`). En Puerta, cambiar el titular durante la entrada y cortar la conexión al rectificar. El nuevo titular aparecía dentro y se perdía la comprobación. Mostrar «Sin confirmar» y conservar la marca original para corregir solo ese acceso al recuperar la edición. Ocho casos en `lector-confirmacion`, incluida otra puerta con un acceso posterior.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
