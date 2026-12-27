@@ -230,3 +230,35 @@ for (const caso of ['tarea', 'entrega', 'dos entregas', 'sin acceso', 'en la pap
       sinErrores(p);
     });
 }
+
+// Drive también deja coordinar mediante un grupo de Google.
+for (const relevo of [false, true]) {
+  test('el grupo de Google ' + (relevo ? 'que deja de coordinar pierde' : 'que sigue coordinando conserva') +
+    ' el acceso al cerrar la entrega privada', { skip: !hayFuente }, async t => {
+      const { p, d, area, titular, coordinacion, otra } = await preparar(t);
+      const mostrar = d.permisoVista.bind(d);
+      d.permisoVista = (email, rol) => {
+        const permiso = mostrar(email, rol);
+        if (email === coordinacion) permiso.type = 'group';
+        return permiso;
+      };
+      const permisos = duranteLaEntrega(d, titular, true, carpeta => {
+        assert.equal(d.rol(carpeta, coordinacion), 'writer');
+        if (relevo) {
+          d.dar(area.id, coordinacion, 'reader');
+          d.dar(area.id, otra, 'writer');
+          d.tocar(area);
+        }
+      });
+      await nuevaTarea(p, { titulo: 'Plano', gente: [titular] });
+      await aviso(p, 'Tarea asignada');
+      const propia = personales(d, 'Plano').carpetas[0];
+      assert.ok(propia.limitada);
+      assert.ok(!permisos().includes(coordinacion));
+      assert.equal(d.rol(propia, coordinacion), relevo ? undefined : 'writer');
+      assert.equal(d.rol(propia, otra), relevo ? 'writer' : undefined);
+      assert.equal(d.rol(propia, titular), 'writer');
+      assert.deepEqual(d.correos.map(c => c.para), [titular]);
+      sinErrores(p);
+    });
+}

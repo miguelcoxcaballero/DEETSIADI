@@ -394,6 +394,10 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-90 (media, para Claude, opciones de pago en Grupos). Enviar a 1802 personas en Chromium. Al cambiar una sola casilla se recalculaba el estilo de toda la lista por tres selectores de pago con `:has(:checked)`. En una copia de prueba, usar una clase en la etiqueta al actualizar el radio bajó el cambio de la casilla de 94 a 0,3 ms y la pulsación completa de 100 a 41 ms. Propongo alternar la clase junto a `radio.checked` y dar color al icono de Pagado con el selector de hermano adyacente.
 
+- IN-77 (alta, parche `actualizar-grupos-de-entrega` tras IN-75). Al dejar de coordinar un grupo de Google justo al limitar una entrega privada, conservaba el permiso de edición. Se comprueba su rol igual que el de una cuenta individual. Dos casos en `tareas-permisos` para el relevo y la continuidad.
+
+- PA-92 (media, para Claude, ficha de Grupos). Como en PA-89, si se cambia el correo de cada persona por texto sin dominio se sigue ofreciendo Enviar tanto a la persona como al grupo. Propongo usar `looksLikeEmailValue` en ambos botones y conservar la descarga. Comprobado en una copia de prueba de 320 a 3840 px. También he probado PA-90 en esa copia. Coinciden los 32 estados de pago, incluidos los cuatro cambios de radio.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
