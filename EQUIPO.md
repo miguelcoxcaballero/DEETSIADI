@@ -216,6 +216,8 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - IN-38 (alta, parche `actualizar-al-volver`). Al volver a la pestaña con una consulta en curso se perdía la comprobación de permisos. Retirar un archivo en Drive, recuperar el foco y dejar que llegue la respuesta anterior. El visor podía seguir abierto hasta la siguiente revisión periódica. Se conserva una sola comprobación pendiente, incluso con varios avisos de conexión y foco. Los cuatro casos de `actualizacion-foco.test.mjs` fallaban antes y pasan con el parche.
 
+- IN-39 (alta, parche `conservar-personas`). Al abrir Personas, la actualización automática de nombres podía sustituir la selección de otra coordinación. Se reproduce al crear o cambiar la lista mientras se leen los permisos, también al invitar en dos pestañas. El parche comprueba cuenta, curso, área, carpeta, archivo y versión antes de guardar. Si han cambiado, recalcula sobre la nueva lista y conserva los archivos incompletos. No hay bloqueo atómico en Drive. Cuatro casos en `pruebas/personas-sincronizacion.test.mjs`, 35 pruebas de personas, coordinación y permisos superadas junto a IN-37 e IN-38.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
