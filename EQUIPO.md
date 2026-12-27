@@ -582,6 +582,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - IN-128 (alta, parche `confirmar-el-destino-al-crear-un-subgrupo` tras IN-127). Mientras se crean las secciones de un subgrupo, mover la carpeta, el área o el curso, quitar la coordinación o sustituir el borrador. El último paso aún lo publicaba. Verificar de nuevo el destino antes de confirmar el alta y respetar la que haya terminado otro dispositivo. Ocho casos en `subgrupo-destino`.
 
+- PA-132 (alta, `266bf3e`). Al leer un código con un sufijo añadido en la hoja, Puerta podía abrir la entrada de otra persona cuyo código coincidía con el principio. En `entradas-repetidas` se comprueba el identificador completo al leer y antes de emitir por correo o PDF. Puerta reconoce además las claves antiguas cortas y sigue aceptando los enlaces con códigos completos.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
