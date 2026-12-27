@@ -556,6 +556,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-124 (media, `2b9825d`). En Puerta, reanudar el sonido del móvil tras cerrar la ficha o pasar a una entrada con el pago pendiente. Podía sonar la aprobación anterior. Solo se conserva la señal de la ficha vigente. Prueba en `lector-otra-vez` con reanudación diferida, cancelación, cambio de ficha y salida.
 
+- PA-125 (alta, `1a702b1`). En Puerta, cambiar el titular, retirar el código o duplicarlo mientras se confirma la anulación. Quedaba disponible Dejar entrar para otra persona o con el código ya retirado. Comprobar el último recibo también al recuperar la respuesta. Diez casos en `lector-confirmacion`, incluido reordenar la hoja sin cambiar a la persona.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
