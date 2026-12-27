@@ -512,6 +512,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - IN-116 (alta, parche `no-avisar-a-otra-persona-al-reintentar` tras IN-115). Pulsar Reintentar en un aviso de reparto después de recibir una versión con otra persona y los avisos desactivados. Se mandaba un aviso a esa nueva persona con la opción anterior. Antes de reintentar, confirmar que se sigue coordinando la misma asignación. Si ha cambiado, no escribir ni notificar. Casos en `reparto-reintentos`.
 
+- IN-117 (media, parche `mantener-proximas-entregas-al-dia` tras IN-116). En Próximas entregas, una tarea vencida hoy ocupaba el sitio de otra futura. También se perdía el foco o el clic al recibir una publicación y al cambiar de pestaña quedaban títulos ocultos. Aplicar la misma hora límite de la ficha, actualizar con la consulta habitual, distinguir eventos del mismo día y vaciar el panel al salir. Casos en `tablon-agenda` y `pulsaciones`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.

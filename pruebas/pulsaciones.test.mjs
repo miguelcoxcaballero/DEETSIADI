@@ -7,16 +7,16 @@ import { abrirArea, abrirTarea, seguro, sinErrores } from './ayuda.mjs';
 const titulo = 'Cartel de la jornada';
 const cambio = 'Versión revisada para la imprenta.';
 
-async function escenario(t, ficha, movil = false) {
+async function escenario(t, ficha, movil = false, tablon = false) {
   const m = await montar();
   t.after(() => m.cerrar());
   const d = m.drive, original = d.archivos.get(d.ids.tareaVieja);
   const coordina = d.archivos.get(d.ids.comu).permisos.find(x => x.role === 'writer').email;
   const p = await seguro(await m.entrar(coordina, movil ? { movil, ancho: 390, alto: 844 } : {}));
-  await abrirArea(p, 'comu', 'Tareas');
+  await abrirArea(p, 'comu', tablon ? '' : 'Tareas');
   if (ficha) await abrirTarea(p, titulo);
   else await p.locator('.row-card').filter({ hasText: titulo }).waitFor({ state: 'visible' });
-  const boton = p.locator(ficha ? '#task [data-options]' : '.createPill:visible').first();
+  const boton = p.locator(tablon ? '#soon [data-task]' : ficha ? '#task [data-options]' : '.createPill:visible').first();
   await boton.waitFor({ state: 'visible' });
   await p.evaluate(id => {
     const pedir = window.fetch;
@@ -92,5 +92,17 @@ test('la retirada del acceso principal se comprueba incluso si se mantiene el bo
   await p.mouse.up();
   assert.equal(await p.locator('#sidebar').count(), 0);
   assert.equal(await p.evaluate(() => sessionStorage.length), 0);
+  sinErrores(p);
+});
+
+test('una actualización durante la pulsación permite abrir una entrega desde el tablón', { skip: !hayFuente }, async t => {
+  const { p, boton } = await escenario(t, false, false, true);
+  await pulsar(p, boton);
+  await p.evaluate(() => window.soltar());
+  await p.waitForTimeout(140);
+  await p.mouse.up();
+  await p.waitForSelector('#task h1', { timeout: 5000 });
+  assert.ok((await p.textContent('#task h1')).includes(titulo));
+  await p.waitForFunction(texto => document.querySelector('#task')?.textContent.includes(texto), cambio, { timeout: 5000 });
   sinErrores(p);
 });
