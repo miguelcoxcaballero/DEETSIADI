@@ -572,6 +572,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-129 (media, `0a5d6db`). En Puerta, leer una entrada ya usada en horizontal a 460 × 290 o 480 × 272. Los tres botones quedaban cortados. Repartir el ancho para que Cancelar se lea entero y ajustar el icono y el espacio en pantallas bajas. Dos medidas y una comprobación de texto en `lector-ficha`.
 
+- PA-130 (alta, para Claude, peticiones comunes de Paellas). En Puerta, volver a Inicio y abrir otra paella durante la espera tras una cuota 429 al preparar la hoja o mientras se renueva la sesión al registrar el acceso. Quedaba una escritura en la hoja anterior. Probado en una copia local con tres navegadores. En `pedirUnaVez` separar la opción `comprobarDestino` de las de `fetch` y llamarla tras `ensureAccessToken`, justo antes de enviar en cada intento. Pasarle `este.vigente` en `lotesLector`, `escribirLector` y `apuntarEnRegistro`. Cero escrituras tardías al salir y un solo acceso si se sigue dentro.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
