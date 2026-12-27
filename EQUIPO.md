@@ -566,6 +566,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - IN-125 (alta, parche `revisar-la-carpeta-al-renombrar` tras IN-124). Renombrar un área y, mientras se guarda el catálogo, mover su carpeta o el curso, cambiar el nombre desde Drive, crear otra igual o retirar la edición general. El segundo paso aún modificaba la carpeta original. Volver a comprobar su ubicación, nombre y permisos, advertir si han cambiado y omitir la escritura si ya tiene el nombre elegido. Siete casos en `ajustes-permisos`.
 
+- PA-128 (alta, `63528eb`). Al marcar o deshacer una entrada, volver a Inicio y abrir otra paella mientras tarda la consulta. La respuesta antigua aún podía crear columnas y registrar accesos en la paella cerrada. Comprobar la cuenta y la apertura de la hoja antes de continuar. Cambiar de sección dentro de la misma paella conserva el marcado. Cuatro casos en `lector-interrupciones`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
