@@ -598,6 +598,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - IN-133 (alta, parche `confirmar-el-destino-de-los-adjuntos` tras IN-132). Redactar un aviso con un adjunto. Mover el curso, el área o la sección, o retirar Material mientras se consulta Drive. Se llegaba a subir el archivo antes de rechazar la publicación. Confirmar la ubicación y el permiso antes de crear la carpeta o enviar los archivos. Conservar el formulario si cambia el destino. Pruebas en `material-destino`.
 
+- IN-134 (alta, parche `revisar-material-tras-una-subida-parcial` tras IN-133). Con dos adjuntos y un fallo en el segundo, trasladar el primero en Drive y cambiar de área al reintentar. Podía volver a moverse ese archivo o publicarse un enlace a material retirado. Revisar solo lo ya subido en ese formulario y conservar el borrador. Casos en `material-reintento`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
