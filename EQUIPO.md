@@ -434,6 +434,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-89 (media, parche `esperar-lista-de-entrega` tras IN-88). Abrir una tarea con red lenta. Antes de recibir la lista se ofrecía Marcar como completada como si no hubiera adjuntos. Devolver también se podía pulsar demasiado pronto. Ambos controles esperan la lectura de la carpeta, sin confundirla con una carpeta vacía. Tres casos en `entregas-subir`.
 
+- IN-90 (alta, parche `revisar-enunciado-al-entregar` tras IN-89). Mientras una persona confirma la entrega, cerrar la tarea o pasarla a la papelera desde otra sesión. Aún se registraba la entrega porque las carpetas seguían en su sitio. La consulta incluye el enunciado y resuelve las versiones internas. Abrir la publicación sin editarla sigue permitiendo entregar. Seis casos en `entregas-confirmar`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.

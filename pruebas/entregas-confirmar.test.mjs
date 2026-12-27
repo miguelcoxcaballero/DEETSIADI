@@ -117,3 +117,58 @@ for (const cambio of ['añadido', 'sustituido', 'editado por su dueño', 'sin ca
     sinErrores(a);
   });
 }
+
+
+// El archivo del enunciado y la carpeta de entregas son independientes en Drive.
+for (const accion of ['cerrar', 'retirar']) for (const directa of [true, false]) {
+  test('al ' + accion + ' la tarea mientras se confirma no se entrega (' + (directa ? 'original' : 'versión interna') + ')', { skip: !hayFuente }, async t => {
+    const id = carpeta.appProperties.post;
+    const original = d.archivos.get(id);
+    const copia = { ...original, appProperties: { ...original.appProperties }, app: new Set(original.app) };
+    t.after(() => d.archivos.set(id, copia));
+    if (!directa) original.app.delete(coordina);
+    const c = await m.entrar(coordina, { hash: '#tarea=' + id });
+    t.after(() => c.context().close());
+    await c.click('#task [data-options]');
+    const a = await abrir(t);
+    const cerrar = accion === 'cerrar';
+    await c.click(cerrar ? '#commands [data-toggle]' : '#commands [data-bin]');
+    await aviso(c, cerrar ? 'Tarea cerrada' : 'En la papelera');
+    assert.equal(original.version !== copia.version, directa);
+    await a.click('#ask .primary');
+    await a.waitForFunction(() => /Entregada\.|ha cambiado/i.test(document.querySelector('#toast:popover-open')?.textContent || ''));
+    assert.deepEqual(historial(), []);
+    sinErrores(a, c);
+  });
+}
+
+
+test('abrir el enunciado sin editarlo no impide entregar', { skip: !hayFuente }, async t => {
+  const post = d.archivos.get(carpeta.appProperties.post);
+  const a = await abrir(t);
+  const version = post.version;
+  t.after(() => { post.version = version; });
+  post.version++;
+  await a.click('#ask .primary');
+  await aviso(a, 'Entregada.');
+  assert.deepEqual(historial(), ['entregada']);
+  sinErrores(a);
+});
+
+test('la versión interna que se ha revisado admite entregas', { skip: !hayFuente }, async t => {
+  const id = carpeta.appProperties.post;
+  const post = d.archivos.get(id);
+  const internos = d.crear(coordina, 'Archivos internos', post.parents[0], { appProperties: { intranetData: 'v1' } });
+  const revisar = 'Preparar la visita';
+  const cambio = d.crear(coordina, 'Edición.txt', internos, {
+    mimeType: 'text/plain', contenido: Buffer.from(post.contenido.toString().replace('Preparar el aula', revisar)),
+    appProperties: { deleEdit: '1', post: id, postVersion: String(post.version) }
+  });
+  t.after(() => { d.archivos.delete(cambio); d.archivos.delete(internos); });
+  const a = await abrir(t);
+  assert.equal(await a.innerText('#task h1'), revisar);
+  await a.click('#ask .primary');
+  await aviso(a, 'Entregada.');
+  assert.deepEqual(historial(), ['entregada']);
+  sinErrores(a);
+});
