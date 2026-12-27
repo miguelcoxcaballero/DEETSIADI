@@ -508,6 +508,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - IN-114 (media, parche `revisar-permiso-de-icono-con-borrador` tras IN-113). Al volver con un icono o color por guardar, el botón de un subgrupo seguía activo tras perder la edición o moverlo. Revisar su carpeta mientras está abierto el borrador y reactivar Guardar si vuelve el permiso. Dos casos móviles en `apariencia-subgrupos`.
 
+- IN-115 (alta, parche `acabar-el-reparto-al-juntar-ediciones` tras IN-114). En `a-la-vez`, al guardar desde dos cuentas se juntan los textos y los nombres, pero la primera puede haber creado ya una entrega que solo ella puede hacer privada. Si cambia la tarea, esa cuenta vuelve a comprobar una vez que conserva la coordinación, la ruta y la asignación privada de esa misma persona. No retoma retiradas, carpetas ajenas ni nuevas altas de la segunda edición. Reproducción en `reparto-simultaneo` y controles de baja, relevo y papelera.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
