@@ -218,6 +218,8 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - IN-39 (alta, parche `conservar-personas`). Al abrir Personas, la actualización automática de nombres podía sustituir la selección de otra coordinación. Se reproduce al crear o cambiar la lista mientras se leen los permisos, también al invitar en dos pestañas. El parche comprueba cuenta, curso, área, carpeta, archivo y versión antes de guardar. Si han cambiado, recalcula sobre la nueva lista y conserva los archivos incompletos. No hay bloqueo atómico en Drive. Cuatro casos en `pruebas/personas-sincronizacion.test.mjs`, 35 pruebas de personas, coordinación y permisos superadas junto a IN-37 e IN-38.
 
+- IN-40 (baja). Firefox pedía un icono que la política de imágenes bloqueaba en cada apertura. En el acceso de esta rama, la pestaña usa el logo personalizado solo si se puede decodificar. Sin logo, no hace peticiones ni cambia los permisos del navegador. Los dos casos de `pruebas/portada-icono.test.mjs` pasan en Chromium, Firefox y WebKit. También pasan los seis guiones de acceso en Python.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.

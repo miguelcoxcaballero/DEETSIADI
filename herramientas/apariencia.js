@@ -156,8 +156,12 @@ function showLogin(){
     document.title=name;
     sub.textContent=typeof brand.subtitle==='string'&&brand.subtitle.length<=100?brand.subtitle:original.subtitle;
     sub.hidden=!sub.textContent.trim();
+    // Sin logo, Firefox intentaría pedir /favicon.ico fuera de las imágenes permitidas.
+    const icon=document.getElementById('loginIcon');
+    if(icon&&icon.getAttribute('href')!==brand.logo)icon.href='data:,';
     if(typeof brand.logo==='string'&&/^data:image\/(png|webp|jpeg);base64,/.test(brand.logo)){
       const logo=new Image();
+      logo.onload=()=>{if(icon&&!closed&&current===brand&&logo.isConnected)icon.href=logo.src};
       logo.onerror=()=>logo.remove();
       logo.alt='';logo.className='loginMark';logo.src=brand.logo;
       form.prepend(logo);
