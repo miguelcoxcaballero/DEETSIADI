@@ -414,6 +414,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-80 (media, acceso). En la pantalla de Google, duplicar el texto a 320 px o aumentar el espaciado a 768 px. Las zonas de Volver y Acceso del propietario se pisaban 6 px. Los márgenes pasan a la fila y los botones se separan si hace falta. Regresión en `acceso_pantallas.py`. En 621 vistas por motor, con y sin aviso, no hay solapamientos desde 320 px. Las capturas con texto normal coinciden en los tres motores.
 
+- IN-81 (alta, parche `quitar-adjunto-confirmado` tras IN-78). En Tu trabajo, abrir Quitar y mover el archivo o la propia tarea antes de confirmar. Drive lo mandaba a la papelera incluso en el nuevo destino. Se revisan ruta, nombre, versión y permiso también al volver de Google. Se respeta si la tarea ya figura entregada y se protegen las carpetas internas. En `entregas-adjuntos.test.mjs`, seis fallos reproducidos y corregidos, con dos retiradas legítimas que siguen funcionando en los tres motores.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
