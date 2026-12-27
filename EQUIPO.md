@@ -466,6 +466,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-102 (alta, parche `respetar-la-asignacion-en-la-ficha` tras IN-101). Con la tarea abierta, retirarse del reparto o perder la coordinación del área y recargar. La ficha y el botón atrás podían mostrar las nuevas instrucciones que ya no salen en el tablón. Usar el mismo criterio de visibilidad al abrir, sincronizar y restaurar la sesión. Volver a incluir a la persona recupera la ficha. Tres casos en `tarea-vigente`.
 
+- IN-98 (media, parche `escribir-portada-si-cambia` tras IN-97). Guardar un fondo desde Ajustes escribía primero la portada sin el nuevo archivo y se volvía a descargar de Drive la imagen recién subida. Usar la versión confirmada y el archivo que ya se comprobó. Evitar la segunda copia al recargar o cambiar de curso. Caso en `acceso-portada`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
