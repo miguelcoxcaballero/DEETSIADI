@@ -68,9 +68,27 @@ def check_keyboard(page, stage):
         assert form['y'] >= 0 and form['y'] + form['height'] <= h + 1, (stage, w, h, form)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         for button in page.locator('form button:visible').all():
-            box = button.bounding_box()
+            # Medir en la página evita el redondeo de coordenadas entre el navegador y Playwright.
+            box = button.evaluate("el => el.getBoundingClientRect().toJSON()")
             assert box['height'] >= 44 and box['width'] >= 44, (stage, w, h, box)
     print(stage, 'con el teclado abierto OK')
+
+
+def check_warning(page):
+    page.set_viewport_size(dict(width=320, height=256))
+    field = page.locator('#clave')
+    field.fill('incorrecta')
+    field.press('Enter')
+    expect(page.locator('#aviso')).not_to_be_empty()
+    expect(field).to_be_focused()
+    for w, h in [(320, 216), (320, 256), (360, 270), (520, 256), (568, 240), (812, 240), (844, 280)]:
+        page.set_viewport_size(dict(width=w, height=h))
+        for selector in ['.loginMark', 'h1', 'label', '#clave', '#ver', 'button[type=submit]', '#aviso']:
+            box = page.locator(selector).bounding_box()
+            assert box and box['y'] >= -1 and box['y'] + box['height'] <= h + 1, (selector, w, h, box)
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    expect(page.locator('form p').first).to_be_visible()
+    print('Nombre largo y aviso con el teclado abierto OK')
 
 
 with instalacion() as (browser, build, password):
@@ -85,6 +103,8 @@ with instalacion() as (browser, build, password):
             page.locator('#clave').focus()
             check_keyboard(page, 'clave')
             expect(page.locator('#clave')).to_be_focused()
+        if position == 'right' and largo:
+            check_warning(page)
         page.locator('#clave').fill(password)
         page.locator('#clave').press('Enter')
         expect(page.locator('#googleLogin')).to_be_enabled()

@@ -284,6 +284,12 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-62 (alta, `1bc196e`). Dos cuentas pueden crear a la vez dos carpetas «Archivos Entradas» y Drive puede devolverlas en distinto orden. Se usa la única con archivos o, si están vacías, la misma para ambas cuentas. Si hay archivos en varias, se pide revisarlas antes de guardar, imprimir o enviar. Ninguna carpeta se elimina. Ocho casos en `pruebas/casos/entradas-origen.js`, incluidos dos primeros guardados simultáneos.
 
+- IN-50 (media). Con el teclado abierto a 320 × 256 y un título de tres líneas quedaban fuera «Continuar» y el aviso de contraseña. El primer paso aprovecha mejor la altura. Solo por debajo de 256 px y mientras hay error se deja el espacio del subtítulo al aviso. Prueba ampliada con siete alturas y anchos, desde 320 × 216. Comprobada también en Firefox y en WebKit con un perfil local temporal para que conserve el fondo al recargar.
+
+- PA-63 (media, `6117199`). Si la primera lectura del diseño fallaba o se pulsaba Parar mientras se leía, no salía el PDF pero la hoja ya decía «Emitida». Tanto el envío como la descarga comprueban el diseño antes de generar los códigos. Cinco casos de `entradas-vigencia.js` fallaban antes del cambio.
+
+- PA-64 (alta, `18cc533`). Marcar a dos personas y sustituir el correo de una antes de confirmar. Se evitaba el correo incorrecto pero se marcaba esa entrada como emitida. Se comprueba cada titular antes de escribir en la hoja y sigue el envío a la otra persona. Casos en `entradas-simultaneas.js`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
