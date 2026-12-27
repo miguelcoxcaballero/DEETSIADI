@@ -490,6 +490,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-110 (alta, para Claude, `sincronizarFormulario` y `savePendingForm` en `a197605`). Abrir una pregunta y quitar la edición a la persona sin tocar el formulario. La ficha de Drive ya dice lectura pero el título y la pregunta siguen editables. Si se cambia el título antes de que llegue la ficha, al guardar se intenta renombrar el archivo incluso después de leer `canEdit: false`. Drive rechaza la escritura. Comprobar el permiso antes del retorno por revisión o borrador y en la ficha previa a guardar. Al perder edición, cerrar el menú, parar el autoguardado, aplicar el modo y avisar del borrador. Al recuperarla, reanudar el guardado. Tres casos reproducidos y comprobados con esa propuesta en local, sin peticiones adicionales.
 
+- PA-111 (alta, para Claude, `loadFormMeta` en `a197605`). Retrasar la respuesta de Forms al abrir o sincronizar una inscripción con edición. Abrir mientras tanto otra de solo lectura y liberar la primera respuesta. La segunda conserva su identificador, pero recibe las preguntas y los controles de edición de la primera. También se puede quedar con el nombre de la hoja de respuestas anterior. En local pasan los tres casos al comprobar `aperturaDocumento`, el formulario activo y su identificador antes de aplicar los datos, y la apertura y la hoja al resolver `maybeHydrateLinkedSheetName`. No hace falta otra consulta.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
