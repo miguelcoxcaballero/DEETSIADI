@@ -538,6 +538,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-117 (media, `2d90747`). Enviar tres entradas y corregir el segundo correo desde otra sesión. Se omitía esa entrada, pero la última seguía indicando «2 de 3». El contador usa la posición en la selección. La prueba de `entradas-destino` comprueba también el texto al enviar primero y tercero.
 
+- PA-118 (media, `6c81751`). Personalizar el título, el pie y un logo. Al volver a Inicio o salir de la cuenta se conservaban en el editor oculto junto con la vista previa. Se vacía la vista y se suelta la acción de reintento. En `entradas-logotipos` se comprueba que al volver se carga el diseño de Drive sin cambios.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
