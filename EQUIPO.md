@@ -594,6 +594,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-134 (alta, `c569e3c`). Si se pulsaba Parar mientras Google renovaba el acceso o pedía esperar por cuota, aún se podían escribir códigos, subir el PDF o avisar a alguien. Aplicar PA-130 a cada escritura del envío. Al parar un reenvío, recuperar el permiso retirado sin repetir el aviso. Anotar lo ya enviado si la hoja sigue abierta. Casos en `entradas-destino`.
 
+- IN-132 (alta, parche `revisar-la-asignacion-antes-de-dar-acceso` tras IN-131). Mover una carpeta privada a otra tarea o curso y nombrar una nueva coordinación o administración. Se podía dar acceso a la carpeta trasladada. Confirmar su ubicación y la tarea a la que pertenece antes de compartir. Mantener la retirada de accesos aunque se haya desordenado el archivo. Pruebas en `personas-entregas` y `permisos`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.

@@ -462,3 +462,38 @@ for (const [nivel, general] of [['entrega', false], ['tarea', true], ['papelera'
     sinErrores(p);
   });
 }
+
+for (const general of [false, true]) {
+  for (const destino of ['otra tarea', 'otro curso', 'Publicaciones', 'sin cambios']) {
+    test((general ? 'Administración' : 'Coordinación') + ' solo recibe la entrega de su tarea y curso: ' + destino,
+      { skip: !hayFuente }, async t => {
+        const { p, d, carpeta, entrega, email, titular, admin } = await promocion(t, general);
+        const tarea = d.archivos.get(entrega.parents[0]);
+        if (destino === 'otra tarea') {
+          const otra = d.crear(admin, 'Otro enunciado.txt', d.ids.comuTareas, { mimeType: 'text/plain' });
+          entrega.parents = [d.crear(admin, 'Otra tarea', d.ids.comuTareas, {
+            appProperties: { ...tarea.appProperties, post: otra }
+          })];
+        }
+        if (destino === 'otro curso') {
+          const curso = d.crear(admin, '2000-2001', d.ids.raiz);
+          const seccion = d.crear(admin, 'Tareas', d.crear(admin, 'Archivo', curso));
+          const antigua = d.crear(admin, 'Entrega antigua', seccion, {
+            appProperties: { ...tarea.appProperties, deleCurso: curso }
+          });
+          entrega.parents = [antigua];
+        }
+        if (destino === 'Publicaciones') tarea.parents = [d.ids.comuPublicaciones];
+        const permitida = destino === 'sin cambios' || (!general && destino === 'otro curso');
+        await p.click('#ask .primary');
+        await p.waitForFunction(() => /ya coordina|ya administra|ha cambiado|ha movido/.test(
+          document.querySelector('#toast:popover-open')?.textContent || ''), null, { timeout: 20000 });
+        assert.equal(d.rol(carpeta, email), 'writer');
+        assert.equal(d.rol(entrega, email), destino === 'sin cambios' ? 'writer' : undefined);
+        assert.equal(d.rol(entrega, titular), 'writer');
+        if (!permitida) assert.match(await p.innerText('#toast'), /ha cambiado|ha movido/);
+        assert.equal(d.correos.length, 0);
+        sinErrores(p);
+      });
+  }
+}
