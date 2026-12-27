@@ -320,6 +320,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-72 (media, cd0bb3e). En Puerta, cada lectura sin cambios volvía a escribir los nombres accesibles de toda la lista. Con 2700 asistentes se hacían 5400 cambios de atributos por refresco. Ahora son cero si los datos y los permisos siguen iguales. Casos en `lector-lista.js`. Conservado el envío al pie en vertical de ee15232.
 
+- IN-58 (alta, parche `comprobar-reparto` tras IN-56). Al promover a coordinación o administración se buscan las entregas privadas. Si desde otra sesión se retira el rol durante esa búsqueda, se vuelven a compartir carpetas. El parche comprueba el rol antes de cada tanda de tres, también si se retira durante el reparto. `personas-entregas.test.mjs` reproduce las dos bajas y un reparto interrumpido en siete carpetas. Pasan los cinco casos en los tres motores y los 36 de la revisión conjunta con `permisos`, `personas-roles` y `personas-destino` en Chromium. Una escritura que ya esté en vuelo sigue dependiendo de Drive.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
