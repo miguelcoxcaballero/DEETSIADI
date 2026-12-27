@@ -574,6 +574,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-130 (alta, para Claude, peticiones comunes de Paellas). En Puerta, volver a Inicio y abrir otra paella durante la espera tras una cuota 429 al preparar la hoja o mientras se renueva la sesión al registrar el acceso. Quedaba una escritura en la hoja anterior. Probado en una copia local con tres navegadores. En `pedirUnaVez` separar la opción `comprobarDestino` de las de `fetch` y llamarla tras `ensureAccessToken`, justo antes de enviar en cada intento. Pasarle `este.vigente` en `lotesLector`, `escribirLector` y `apuntarEnRegistro`. Cero escrituras tardías al salir y un solo acceso si se sigue dentro.
 
+- IN-127 (alta, parche `conservar-duplicadas-con-contenido` tras IN-126). Al coincidir dos altas del mismo subgrupo, añadir un acta desde Drive en el duplicado o en una de sus secciones. Su carpeta se movía a la papelera junto con el acta. Comprobar la carpeta y todo lo que contiene antes de retirar una copia vacía. Conservarla si ya tiene actividad o se ha confirmado. Seis casos en `altas-duplicadas`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
