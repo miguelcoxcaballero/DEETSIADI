@@ -19,7 +19,7 @@ APPEARANCE = """async ([align, largo]) => {
   await cache.put('/.login-appearance', new Response(body));
 }"""
 OAUTH = """window.google={accounts:{oauth2:{
-  initTokenClient(){ throw Error('Esta prueba no inicia sesión') },
+  initTokenClient(c){ return {requestAccessToken(){c.callback({error:'access_denied'})}} },
   hasGrantedAllScopes(){ return true }
 }}}"""
 SIZES = [(320,568), (375,812), (568,320), (640,360), (667,375), (768,1024), (1024,600), (1366,768), (1600,900), (1920,1080), (2560,1440), (3840,2160)]
@@ -72,6 +72,41 @@ def check_keyboard(page, stage):
             box = button.evaluate("el => el.getBoundingClientRect().toJSON()")
             assert box['height'] >= 44 and box['width'] >= 44, (stage, w, h, box)
     print(stage, 'con el teclado abierto OK')
+
+
+def check_google(page):
+    # Al cancelar en Google hay que poder ver el aviso, cambiar de cuenta o volver.
+    for error in (False, True):
+        if error:
+            page.locator('#googleLogin').click()
+            expect(page.locator('#aviso')).to_contain_text('no ha autorizado')
+        for w, h in [(320,216), (320,256), (320,481), (375,280), (520,216), (520,241), (520,401),
+                     (568,256), (568,320), (844,280), (844,390)]:
+            page.set_viewport_size(dict(width=w, height=h))
+            for selector in ['#userLabel', '#googleLogin', '#goBack', '#ownerLogin'] + (['#aviso'] if error else []):
+                box = page.locator(selector).bounding_box()
+                assert box and box['y'] >= -1 and box['y'] + box['height'] <= h + 1, (selector, w, h, box)
+                if selector not in ('#userLabel', '#aviso'):
+                    # Firefox puede transmitir 43.999998 al restar bordes fraccionarios.
+                    assert round(min(box['height'], box['width']), 4) >= 44, (selector, w, h, box)
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            if error and h in (216, 320):
+                page.keyboard.press('Tab')
+                for selector in ('#goBack', '#ownerLogin', '#googleLogin'):
+                    button = page.locator(selector)
+                    button.focus()
+                    expect_ring(button)
+                    assert button.evaluate('''n => {
+                      const style = getComputedStyle(n), rect = n.getBoundingClientRect();
+                      const ring = parseFloat(style.outlineOffset) + parseFloat(style.outlineWidth);
+                      return [...document.querySelectorAll('#stepGoogle button,#userLabel,#aviso')].every(e => {
+                        if (n === e) return true;
+                        const other = e.getBoundingClientRect();
+                        return Math.max(rect.top-other.bottom, other.top-rect.bottom,
+                                        rect.left-other.right, other.left-rect.right) >= ring;
+                      });
+                    }'''), (w, h, selector)
+    print('Acciones, foco y aviso de Google en horizontal OK')
 
 
 def expect_ring(element):
@@ -185,6 +220,8 @@ with instalacion() as (browser, build, password):
         if position in ('right', 'center') and largo:
             check_warning(page)
             check_overlay(page)
+        if position == 'center' and largo:
+            page.evaluate("sessionStorage.setItem('abrir-apariencia','1')")
         page.locator('#clave').fill(password)
         page.locator('#clave').press('Enter')
         expect(page.locator('#googleLogin')).to_be_enabled()
@@ -192,3 +229,7 @@ with instalacion() as (browser, build, password):
         check_layout(page, position, 'Google', largo)
         if position == 'right' and not largo:
             check_keyboard(page, 'Google')
+        if position in ('right', 'center') and largo:
+            if position == 'center':
+                expect(page.locator('#userLabel')).to_contain_text('Ajustes')
+            check_google(page)

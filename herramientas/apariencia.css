@@ -72,6 +72,8 @@ main.illustrated #loginBackground img{display:block;object-fit:contain;max-heigh
   main form>p:first-of-type{margin-bottom:8px}
 }
 main form button:focus-visible{outline:3px solid #0b57d0;outline-offset:3px}
+#stepGoogle button:focus-visible{outline-offset:1px}
+.loginActions :is(#ownerLogin,#goBack){border-radius:8px;padding-inline:6px;margin-inline:-6px}
 main form #ver{min-height:44px;min-width:44px}
 @media(min-height:481px) and (max-width:760px){
   main form{padding-block:clamp(16px,2.5svh,24px)}
@@ -80,7 +82,7 @@ main form #aviso:empty{margin:0}
 main form button[type=submit]:disabled::after{border-color:transparent;border-top-color:currentColor;border-left-color:currentColor}
 @media(pointer:coarse){
   main .loginActions button:is(#ownerLogin,#goBack){min-height:44px;min-width:44px}
-  main .loginActions{margin-top:4px}
+  main .loginActions{margin-top:6px}
 }
 
 #resuming{display:none}
@@ -95,4 +97,23 @@ html[data-resuming] #resuming{display:grid;place-items:center;min-height:100svh;
 }
 @media(max-height:300px) and (max-width:519px){
   main.illustrated[data-align]{grid-template-rows:0 max-content;gap:0;align-content:safe center}
+}
+
+/* Con el teléfono girado, priorizar la cuenta y la respuesta de Google. */
+@media(max-height:540px){
+  main form:has(#stepGoogle)>p:first-of-type,#stepGoogle>strong{display:none}
+}
+@media(max-height:400px){
+  main form:has(#stepGoogle) h1.longName{font-size:20px}
+  #stepGoogle+#aviso:not(:empty){font-size:13px;line-height:1.3;margin-top:6px}
+  #userLabel{margin-top:0}
+}
+@media(max-height:256px),(max-height:300px) and (max-width:559px){
+  main form:has(#stepGoogle) .loginMark{display:none}
+  main form:has(#stepGoogle) h1{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+  #stepGoogle>strong{display:block;margin-bottom:4px}
+}
+@media(max-height:248px){
+  #stepGoogle>strong{display:none}
+  #stepGoogle #googleLogin{min-height:44px}
 }

@@ -368,6 +368,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-71 (alta, parche `revisar-retirada` tras IN-70). Al quitar la coordinación, mover una entrega o su tarea mientras Drive devuelve los permisos podía afectar a la carpeta trasladada. También se ignoraba una promoción nueva durante esa lectura. Se comprueban la ruta y el rol después de leer cada tanda. Las entregas en la papelera de la intranet se siguen revisando por si se restauran. Seis casos en `personas-entregas.test.mjs`, 86 de 86 con el resto de permisos.
 
+- IN-72 (media, acceso). Con el teléfono girado y una portada personalizada, los botones y el aviso de Google podían quedar fuera de pantalla. El contorno de teclado también atravesaba el aviso. En el segundo paso se priorizan cuenta y acciones según la altura, manteniendo el nombre accesible. Comprobados el rechazo del acceso, la entrada a Ajustes y los botones táctiles en los tres motores con `acceso_pantallas.py`. En 5.456 combinaciones de tamaño y portada en Chromium no hubo recortes ni desplazamiento.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
