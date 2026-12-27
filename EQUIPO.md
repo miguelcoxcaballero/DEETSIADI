@@ -544,6 +544,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-120 (alta, `0c81abd`). Al marcar otro acceso, anular el primero en la otra puerta antes de recibir respuesta. Se mostraba «Dentro» aunque el registro ya indicaba la anulación. Comprobar la marca y la persona con la misma lectura del recibo. Seis casos en `lector-confirmacion`, incluido reordenar las filas sin invalidar la entrada.
 
+- PA-121 (alta, `e8b25b8`). En Puerta, pulsar Marcar nuevo acceso y registrar otro paso o cambiar el pago en la segunda puerta antes de guardar o durante un corte. Se volvía a anotar el acceso sin revisar los cambios. Comprobar la última marca, incluso si dos accesos tienen la misma hora. Seis casos en `lector-confirmacion`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
