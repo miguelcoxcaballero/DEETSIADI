@@ -462,6 +462,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-101 (alta, parche `actualizar-permisos-al-retirar` tras IN-100). Cambiar la coordinación del área mientras se cierra una entrega retirada. La coordinación anterior podía conservar el permiso directo. Al terminar el cierre se revisan de nuevo los roles y se ajustan solo los permisos que se acaban de copiar. Caso en `entregas-retiradas`. Las 56 pruebas de permisos y reparto pasan junto a los cinco casos de retirada.
 
+- PA-103 (media, `00db492`). En Entradas, dejar abiertas las opciones de una persona y corregir su dirección o quitar su fila desde otra sesión. El menú mantenía las opciones anteriores. Ahora se cierran y se devuelve el foco si cambia esa entrada. Si cambia otra, el menú sigue abierto. Tres casos nuevos en `entradas-lista`. Las nueve pruebas pasan en Chromium, Firefox y WebKit.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
