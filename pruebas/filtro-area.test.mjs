@@ -62,3 +62,49 @@ test('si se retira el área se actualizan las opciones aunque el filtro tenga el
   assert.equal(await filtro.count(), 0);
   sinErrores(p);
 });
+
+for (const [vista, movil] of [['Tareas', false], ['Calendario', true]]) {
+  test(vista + ' recupera el área al recargar la misma pestaña', { skip: !hayFuente }, async t => {
+    const { p, filtro } = await abrirFiltro(t, vista, movil);
+    await filtro.selectOption('comu');
+    await p.reload();
+    await p.waitForSelector('main:not(.loading) #areaFilter:enabled');
+    assert.equal(await filtro.inputValue(), 'comu');
+    if (vista === 'Tareas') {
+      assert.match(await p.innerText('#content'), /Cartel de la jornada/);
+      assert.doesNotMatch(await p.innerText('#content'), /Presupuesto del sonido/);
+    }
+    sinErrores(p);
+  });
+
+  test('el historial recuerda el área de ' + vista + ' sin añadir pasos', { skip: !hayFuente }, async t => {
+    const { p, filtro } = await abrirFiltro(t, vista, movil);
+    const otra = vista === 'Tareas' ? 'Calendario' : 'Tareas';
+    await filtro.selectOption('comu');
+    await p.click((movil ? '#dock' : '#sidebar') + ' [data-view="' + otra + '"]');
+    assert.equal(await filtro.inputValue(), '');
+    await filtro.selectOption('acti');
+    await p.evaluate(() => history.back());
+    await p.waitForSelector('body[data-view="' + vista + '"] #areaFilter');
+    assert.equal(await filtro.inputValue(), 'comu');
+    await p.evaluate(() => history.forward());
+    await p.waitForSelector('body[data-view="' + otra + '"] #areaFilter');
+    assert.equal(await filtro.inputValue(), 'acti');
+    sinErrores(p);
+  });
+}
+
+test('al recargar se descarta un filtro de área que ya no existe', { skip: !hayFuente }, async t => {
+  const { p, filtro, d } = await abrirFiltro(t, 'Tareas', false);
+  await filtro.selectOption('comu');
+  const area = d.archivos.get(d.ids.comu);
+  area.trashed = true;
+  d.tocar(area);
+  await p.reload();
+  await p.waitForSelector('main:not(.loading) #areaFilter:enabled');
+  assert.equal(await filtro.inputValue(), '');
+  assert.equal(await filtro.locator('option[value=comu]').count(), 0);
+  assert.match(await p.innerText('#content'), /Presupuesto del sonido/);
+  assert.doesNotMatch(await p.innerText('#content'), /Cartel de la jornada/);
+  sinErrores(p);
+});

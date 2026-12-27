@@ -526,6 +526,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - IN-120 (media, parche `conservar-el-filtro-de-area` tras IN-119). En Tareas o Calendario, elegir un área con el teclado o recibir una publicación con el selector abierto. Al rehacer la lista se perdía el foco. Conservar el selector y actualizar solo sus opciones si cambian las áreas disponibles. Casos en `filtro-area`, incluida la retirada del área elegida.
 
+- IN-121 (media, parche `recuperar-el-area-al-volver` tras IN-120). Filtrar por un área en Tareas o Calendario y recargar, o cambiar de vista y pulsar Atrás. Se perdía la selección o se usaba la de la otra pantalla. Recuperar la de cada vista solo si se sigue teniendo acceso al área, sin añadir pasos al historial. Pruebas en `filtro-area`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
