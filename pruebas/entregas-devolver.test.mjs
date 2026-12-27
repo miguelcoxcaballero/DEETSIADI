@@ -30,7 +30,7 @@ before(async () => {
 });
 after(() => m?.cerrar());
 
-for (const cambio of ['tarea movida', 'coordinación retirada', 'carpeta sin limitar', 'entrega posterior', 'archivo nuevo', 'otra tarea en pantalla', 'sin cambios']) {
+for (const cambio of ['tarea movida', 'coordinación retirada', 'carpeta sin limitar', 'entrega posterior', 'archivo nuevo', 'archivo editado', 'archivo compartido', 'otra tarea en pantalla', 'sin cambios']) {
   test('devolver con comentario tras confirmar: ' + cambio, { skip: !hayFuente }, async t => {
     const ids = new Set(d.archivos.keys()), padres = tarea.parents, permisos = area.permisos;
     const c = await m.entrar(coordina, { hash: '#tarea=' + carpeta.appProperties.post });
@@ -42,7 +42,10 @@ for (const cambio of ['tarea movida', 'coordinación retirada', 'carpeta sin lim
       for (const id of d.archivos.keys()) if (!ids.has(id)) d.archivos.delete(id);
     });
     c.setDefaultTimeout(15000);
+    // Una versión nueva sin edición (compartir, abrir) no debe impedir la devolución.
+    const adjunto = d.archivos.get(d.crear(titular, 'Acta.txt', carpeta.id, { mimeType: 'text/plain' }));
     await c.click('[data-task-tab="work"]');
+    await c.waitForSelector('[data-file="' + adjunto.id + '"]', { state: 'attached' });
     await c.click('[data-return]');
     await c.fill('#askNote textarea', 'Revisar el archivo de la primera entrega');
     if (cambio === 'tarea movida') tarea.parents = [d.crear(coordina, 'Archivo', null)];
@@ -52,6 +55,8 @@ for (const cambio of ['tarea movida', 'coordinación retirada', 'carpeta sin lim
       registrar('anulada');
       registrar('entregada');
     }
+    if (cambio === 'archivo editado') d.tocar(adjunto);
+    if (cambio === 'archivo compartido') adjunto.version++;
     if (cambio === 'archivo nuevo') d.crear(titular, 'Nuevo.txt', carpeta.id, { mimeType: 'text/plain' });
     const cambiaVista = cambio === 'otra tarea en pantalla';
     if (cambiaVista) await c.evaluate(id => {
@@ -74,7 +79,7 @@ for (const cambio of ['tarea movida', 'coordinación retirada', 'carpeta sin lim
     }
     await c.waitForFunction(() => document.querySelector('#toast')?.matches(':popover-open') && /Devuelta a|ha cambiado/.test(document.querySelector('#toast').textContent));
     const enviadas = [...d.archivos.values()].filter(f => f.appProperties.estado === 'devuelta');
-    assert.equal(enviadas.length, cambio === 'sin cambios' || cambiaVista ? 1 : 0);
+    assert.equal(enviadas.length, ['sin cambios', 'archivo compartido'].includes(cambio) || cambiaVista ? 1 : 0);
     if (enviadas.length) {
       assert.deepEqual(enviadas[0].parents, [carpeta.id]);
       assert.equal(JSON.parse(enviadas[0].contenido).comentario, 'Revisar el archivo de la primera entrega');
