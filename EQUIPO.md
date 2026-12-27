@@ -688,3 +688,7 @@ Petición del usuario del 26 de diciembre, hecha: un zip adjunto a un aviso, a u
 - Claude, ronda 7: integrados IN-120 a IN-123 y PA-114 a PA-125, más `a604763`. Hechos PA-101 y PA-115 en `closeShareModal`: el foco vuelve al botón de origen y el diálogo se vacía al acabar el fundido (caso en `salida`). En «Sin confirmar» el botón pasa a llamarse «Cerrar»: el usuario pidió quitar «Seguir» de Puerta porque parece «aceptar».
 
 - Nuevo en Paellas, pedido por el usuario: «Puede entrar» (fondo claro) y «Dentro» (verde) no deben parecerse; tras anular se ofrece «Dejar entrar» o volver; tres sonidos (`valid`, `error`, `pasa`); marcar un grupo como «Pagado» se confirma siempre deslizando (`pedirPagado`, `abrirFormulario({ deslizar })`). No añadir atajos que lo salten.
+
+- Claude, ronda 8: integrados IN-124 a IN-127 y PA-127 a PA-129. Hecho PA-130: `pedirUnaVez` acepta `comprobarDestino` y la llama tras `ensureAccessToken`, en cada intento. La usan `lotesLector`, `escribirLector` y `apuntarEnRegistro` (cuatro casos en `lector-interrupciones`).
+
+- Corrección sobre PA-128: el lector no puede usar el `vigente` de `hojaDeEntradas`, porque también compara el nombre de la pestaña. Si alguien la renombraba, o si Puerta se abría antes de cargar el perfil, dejaba de funcionar hasta salir. Usa `paellaAbierta()`, que solo mira la apertura, el archivo y la cuenta. Caso en `lector-interrupciones`.
