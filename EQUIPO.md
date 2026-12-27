@@ -262,6 +262,12 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - IN-45 (media, parche `entregas-al-cerrar`, sobre `7f86ed2` con IN-43 e IN-44). Desplegar una tarea, abrir Crear y recibir una entrega. Tras dos consultas que ya ven la entrega, cerrar Crear. El contador seguía a cero hasta otro cambio. La lista se actualiza al cerrar el último diálogo con el recuento ya recibido, también si se retiró la entrega, sin perder el borrador ni volver a pedir datos. Cinco casos en `entregas-abiertas.test.mjs`.
 
+- PA-57 (alta, `3e6f942`). Una persona guarda sin éxito el título de la entrada y otra usa la misma hoja en ese equipo. El PDF de la segunda podía incluir el borrador anterior. Se conserva en la pestaña hasta que se guarda. Solo se recupera una copia local ante un fallo de red si coinciden cuenta, archivo, revisión y permiso de descarga. Las copias anteriores sin cuenta se ignoran. Once casos en `entradas-cuentas.js` en los tres motores.
+
+- IN-46 (media, plantilla de acceso). Si la descarga se queda a medias tras recargar, la copia de sesión caduca y el aviso de recuperación podía quedarse fijo. Se vuelve al formulario al cumplir el plazo que ya tenía esa copia. Si el resto de la página llega tarde, se puede entrar. Reproducido con un servidor local en `pruebas/acceso_descarga.py`, comprobado en Chromium, Firefox y WebKit.
+
+Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con Atrás preservó la hoja elegida en los tres casos. Al recargar se volvió en los tres a la hoja de la raíz. El caso del logotipo que se prepara al imprimir ya comprueba la espera antes de emitir en `ded7f25`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.

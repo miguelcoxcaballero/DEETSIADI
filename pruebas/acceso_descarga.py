@@ -47,6 +47,31 @@ with instalacion(simple=True) as (browser, build, password):
             expect(page.get_by_text('Segunda pantalla')).to_be_visible()
             assert page.url == url and not errors
             print('Un único envío aunque todavía se esté descargando la página OK')
+
+            # El servidor ya entregó el formulario, pero no llega el final de la página.
+            # La copia de recarga simulada caduca mientras el navegador todavía espera.
+            deliver.clear()
+            page.evaluate("""() => {
+                const until = Date.now() + 1800;
+                sessionStorage.setItem('dele:recarga:1', JSON.stringify({
+                    until, expires: until + 60000, id: 'prueba', token: 'simulado', key: 'simulada'
+                }));
+            }""")
+            page.reload(wait_until='commit')
+            expect(page.locator('#resuming')).to_be_visible(timeout=1400)
+            expect(page.locator('#resuming')).not_to_be_visible(timeout=3900)
+            assert page.evaluate('sessionStorage.length') == 0
+            assert page.evaluate('document.readyState') == 'loading'
+            expect(page.locator('#aviso')).to_contain_text('descarga', ignore_case=True)
+            expect(field).to_be_editable()
+            deliver.set()
+            page.wait_for_load_state('domcontentloaded')
+            expect(page.locator('#resuming')).not_to_be_visible()
+            field.fill(password)
+            field.press('Enter')
+            expect(page.get_by_text('Segunda pantalla')).to_be_visible()
+            assert not errors
+            print('La recuperación termina al caducar incluso si el servidor sigue esperando OK')
         finally:
             deliver.set()
             page.close()

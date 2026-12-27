@@ -142,22 +142,20 @@ form:has(#aviso:not(:empty)) .campo{border-color:#b3261e;box-shadow:inset 0 0 0 
   }
   function expireHandoff(until){
     // Si Google tarda o falla, la copia de recarga también tiene que caducar.
-    setTimeout(()=>{
+    return new Promise(expired=>setTimeout(()=>{
       try{
         const saved=JSON.parse(sessionStorage.getItem(storageKey));
         if(saved?.until===until)forgetHandoff();
       }catch{}
-    },Math.max(0,until-Date.now()));
+      expired();
+    },Math.max(0,until-Date.now())));
   }
   let previous;
   try{
     const raw=sessionStorage.getItem(storageKey);
     if(raw&&performance.getEntriesByType('navigation')[0]?.type==='reload'){
       const data=JSON.parse(raw);
-      if(currentHandoff(data)){
-        previous=data;
-        expireHandoff(data.until);
-      }
+      if(currentHandoff(data))previous=data;
     }
   }catch{}
   if(!previous){
@@ -186,8 +184,11 @@ form:has(#aviso:not(:empty)) .campo{border-color:#b3261e;box-shadow:inset 0 0 0 
     boton.setAttribute('aria-busy','true');
     aviso.textContent = '';
     try {
-      await downloaded;
-      if(session&&!currentHandoff(session))throw Error('Recarga caducada.');
+      // Una descarga parada no debe dejar «Recuperando sesión» tras caducar la copia.
+      if(session){
+        await Promise.race([downloaded,expireHandoff(session.until)]);
+        if(!currentHandoff(session))throw Error('Recarga caducada.');
+      }else await downloaded;
       const datos = datosDelAcceso();
       let key=session?.key;
       if(!key){
@@ -240,7 +241,8 @@ form:has(#aviso:not(:empty)) .campo{border-color:#b3261e;box-shadow:inset 0 0 0 
       forgetHandoff();
       delete document.documentElement.dataset.resuming;
       clearLogin??=showLogin();
-      if(incomplete)aviso.textContent='Descarga incompleta. Recarga la página.';
+      if(incomplete&&document.readyState==='loading')aviso.textContent='La descarga ha tardado demasiado. Vuelve a entrar.';
+      else if(incomplete)aviso.textContent='Descarga incompleta. Recarga la página.';
       else if(session)aviso.textContent='Vuelve a entrar para abrir la versión actual.';
       else aviso.textContent=crypto.subtle?'Contraseña incorrecta o datos dañados.':'Usa un navegador actualizado y una conexión HTTPS.';
       boton.disabled = false;
