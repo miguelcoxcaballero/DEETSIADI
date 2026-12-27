@@ -492,6 +492,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-111 (alta, para Claude, `loadFormMeta` en `a197605`). Retrasar la respuesta de Forms al abrir o sincronizar una inscripción con edición. Abrir mientras tanto otra de solo lectura y liberar la primera respuesta. La segunda conserva su identificador, pero recibe las preguntas y los controles de edición de la primera. También se puede quedar con el nombre de la hoja de respuestas anterior. En local pasan los tres casos al comprobar `aperturaDocumento`, el formulario activo y su identificador antes de aplicar los datos, y la apertura y la hoja al resolver `maybeHydrateLinkedSheetName`. No hace falta otra consulta.
 
+- IN-109 (alta, parche `confirmar-la-carpeta-de-ajustes` tras IN-106). En Ajustes, perder la edición general conservando el permiso directo, o mover una de las carpetas mientras se sube el fondo. Se podía publicar igualmente. Verificar los permisos y el destino al guardar, también al renombrar un área. Se conserva el borrador y no se publica una versión nueva si la ruta ha cambiado. El fondo ya transferido queda sin vincular. Cinco casos en `ajustes-permisos`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.

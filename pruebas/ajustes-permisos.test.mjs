@@ -1,0 +1,117 @@
+// El permiso directo sobre Ajustes puede ser distinto al de la carpeta principal.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { montar, hayFuente } from './montaje.mjs';
+import { sinErrores } from './ayuda.mjs';
+
+async function abrir(t) {
+  const m = await montar();
+  t.after(() => m.cerrar());
+  const d = m.drive, raiz = d.archivos.get(d.ids.raiz);
+  const admin = raiz.permisos.find(r => r.role === 'reader').email;
+  const titular = raiz.permisos.find(r => r.role === 'owner').email;
+  d.dar(raiz.id, admin, 'writer');
+  const ajustes = d.crear(titular, 'Ajustes', raiz.id);
+  d.dar(ajustes, admin, 'writer');
+  const internos = d.crear(titular, 'Archivos internos', ajustes, { appProperties: { intranetData: 'v1' } });
+  d.dar(internos, admin, 'writer');
+  const p = await m.entrar(admin);
+  await p.click('#account');
+  await p.fill('#brandName', 'Nombre en edición');
+  const versiones = () => [...d.archivos.values()].filter(f => f.name.startsWith('ajustes-')).length;
+  return { p, d, admin, raiz, ajustes, internos, versiones };
+}
+
+async function fin(p) {
+  await p.waitForFunction(() => !document.querySelector('#settings')?.open ||
+    !document.querySelector('#saveSettings').disabled ||
+    document.querySelector('#settingsStatus')?.textContent === 'Cambios guardados');
+}
+
+test('para guardar la portada hay que conservar la edición en la carpeta principal', { skip: !hayFuente }, async t => {
+  const { p, d, admin, raiz, versiones } = await abrir(t);
+  d.dar(raiz.id, admin, 'reader');
+  await p.click('#saveSettings');
+  await fin(p);
+  assert.equal(versiones(), 0);
+  assert.match(await p.innerText('#settingsStatus'), /permiso.*carpeta principal/i);
+  assert.equal(await p.inputValue('#brandName'), 'Nombre en edición');
+  d.dar(raiz.id, admin, 'writer');
+  await p.click('#saveSettings:enabled');
+  await p.waitForSelector('#settingsStatus:has-text("Cambios guardados")');
+  assert.equal(versiones(), 1);
+  sinErrores(p);
+});
+
+for (const cambio of ['perder la edición principal', 'mover Ajustes', 'mover Archivos internos']) {
+  test('al ' + cambio + ' durante la subida de un fondo no se publica la nueva portada', { skip: !hayFuente }, async t => {
+    const { p, d, admin, raiz, ajustes, internos, versiones } = await abrir(t);
+    const fondo = '<svg xmlns="http://www.w3.org/2000/svg" width="72" height="48"><rect width="72" height="48"/></svg>';
+    await p.setInputFiles('#coverFile', { name: 'Fondo.svg', mimeType: 'image/svg+xml', buffer: Buffer.from(fondo) });
+    await p.evaluate(() => {
+      const enviar = window.fetch;
+      window.fetch = async (...args) => {
+        if (args[1]?.method === 'POST' && String(args[0]).includes('uploadType=multipart')) {
+          window.fetch = enviar;
+          const respuesta = await enviar(...args);
+          await new Promise(resolve => { window.finSubida = resolve; });
+          return respuesta;
+        }
+        return enviar(...args);
+      };
+    });
+    await p.click('#saveSettings:enabled');
+    await p.waitForFunction(() => !!window.finSubida);
+    if (cambio === 'perder la edición principal') d.dar(raiz.id, admin, 'reader');
+    else {
+      const carpeta = d.archivos.get(cambio === 'mover Ajustes' ? ajustes : internos);
+      carpeta.parents = [d.ids.curso];
+      d.tocar(carpeta);
+    }
+    await p.evaluate(() => window.finSubida());
+    await fin(p);
+    assert.equal(versiones(), 0);
+    assert.match(await p.innerText('#settingsStatus'), /permiso|carpeta/i);
+    assert.equal(await p.inputValue('#brandName'), 'Nombre en edición');
+    sinErrores(p);
+  });
+}
+
+test('la edición directa en Archivos internos no permite renombrar un área tras perder la edición general', { skip: !hayFuente }, async t => {
+  const m = await montar();
+  t.after(() => m.cerrar());
+  const d = m.drive, raiz = d.archivos.get(d.ids.raiz);
+  const admin = d.archivos.get(d.ids.comu).permisos.find(r => r.role === 'writer').email;
+  const archivos = () => [...d.archivos.values()];
+  const interna = archivos().find(f => f.parents.includes(raiz.id) && f.appProperties.intranetData === 'v1');
+  d.dar(raiz.id, admin, 'writer');
+  d.dar(interna.id, admin, 'writer');
+  const versiones = () => archivos().filter(f => f.name.startsWith('subgrupos-')).length;
+  const p = await m.entrar(admin);
+  await p.click('.tile[data-area=comu]');
+  await p.click('#editGroup');
+  await p.fill('#groupName', 'Difusión');
+  const inicial = versiones();
+  await p.evaluate(id => {
+    const original = window.fetch;
+    window.fetch = async (...args) => {
+      const consulta = new URL(args[0], location.href).searchParams.get('q');
+      if (consulta?.includes("'" + id + "' in parents")) {
+        window.fetch = original;
+        const respuesta = await original(...args);
+        await new Promise(resolve => { window.seguirArea = resolve; });
+        return respuesta;
+      }
+      return original(...args);
+    };
+  }, d.ids.curso);
+  await p.click('#saveSettings:enabled');
+  await p.waitForFunction(() => !!window.seguirArea);
+  d.dar(raiz.id, admin, 'reader');
+  await p.evaluate(() => window.seguirArea());
+  await fin(p);
+  assert.equal(versiones(), inicial);
+  assert.match(await p.innerText('#settingsStatus'), /permiso/i);
+  assert.equal(await p.inputValue('#groupName'), 'Difusión');
+  sinErrores(p);
+});
