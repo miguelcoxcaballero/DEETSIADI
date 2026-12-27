@@ -568,6 +568,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-128 (alta, `63528eb`). Al marcar o deshacer una entrada, volver a Inicio y abrir otra paella mientras tarda la consulta. La respuesta antigua aún podía crear columnas y registrar accesos en la paella cerrada. Comprobar la cuenta y la apertura de la hoja antes de continuar. Cambiar de sección dentro de la misma paella conserva el marcado. Cuatro casos en `lector-interrupciones`.
 
+- IN-126 (alta, parche `revalidar-el-area-en-cada-retirada` tras IN-125). En Subgrupos eliminados, enviar varias carpetas antiguas a la papelera y cambiar de sitio el área o el curso o retirar la coordinación tras la primera. Se seguía enviando el resto con los permisos anteriores. Volver a comprobar el área en cada envío. Cinco casos en `papelera-subgrupos`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
