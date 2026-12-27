@@ -1,0 +1,157 @@
+// Las imágenes de prueba se generan en una pestaña local y los permisos son del Drive simulado.
+import { test } from 'node:test';
+import { randomUUID } from 'node:crypto';
+import assert from 'node:assert/strict';
+import { montar, hayFuente } from './montaje.mjs';
+import { abrirArea, sinErrores } from './ayuda.mjs';
+
+const nombre = 'Equipo de vídeo';
+const inicial = '#147052';
+const cambio = '#5268a1';
+
+async function escenario(t, { roto = false, sinArchivo = false, movil = false, sinLectura = false } = {}) {
+  const m = await montar();
+  t.after(() => m.cerrar());
+  const d = m.drive, padre = d.archivos.get(d.ids.comu);
+  const titular = padre.permisos.find(r => r.role === 'owner').email;
+  const [local, otra] = [...d.efectivos(padre)].filter(([, r]) => r.role === 'reader').map(([email]) => email);
+  const id = 'sub-' + randomUUID();
+  const sub = d.crear(titular, nombre, padre.id, { appProperties: { subgroupId: id } });
+  for (const seccion of ['Publicaciones', 'Tareas', 'Calendario']) d.crear(titular, seccion, sub);
+  d.dar(sub, local, 'writer');
+  assert.equal(d.rol(padre, local), 'reader');
+  const datos = { id, color: inicial, photo: '' };
+  let anterior, internos;
+  if (!sinArchivo) {
+    internos = d.crear(titular, 'Archivos internos', sub, { appProperties: { intranetData: 'v1' } });
+    anterior = d.archivos.get(d.crear(titular, 'Apariencia del subgrupo.json', internos, {
+      appProperties: { childStyle: '1' }, app: new Set([local]),
+      mimeType: 'application/json', contenido: Buffer.from(roto ? '{' : JSON.stringify(datos))
+    }));
+  }
+  const abrir = async cuenta => {
+    const p = await m.entrar(cuenta, movil ? { ancho: 390, alto: 844, movil } : {});
+    await abrirArea(p, 'comu', 'Subgrupos');
+    await p.click('.tile:has-text("' + nombre + '")');
+    await p.waitForSelector('header.banner h1:has-text("' + nombre + '")');
+    return p;
+  };
+  if (sinLectura) d.fallos.push({ cuando: r => r.method === 'GET' && r.ruta === '/files/' + anterior.id, status: 403, veces: 50 });
+  const p = await abrir(local);
+  await p.click('#editGroup');
+  const versiones = () => [...d.archivos.values()].filter(f => f.appProperties?.childStyle === '1');
+  return { m, d, p, abrir, local, otra, sub, id, datos, anterior, versiones, internos };
+}
+
+async function cambiarIcono(p) {
+  const imagen = await p.evaluate(() => {
+    const lienzo = document.createElement('canvas');
+    lienzo.width = lienzo.height = 32;
+    const c = lienzo.getContext('2d');
+    c.fillStyle = '#e59910';
+    c.fillRect(0, 0, 32, 32);
+    return lienzo.toDataURL().split(',')[1];
+  });
+  await p.setInputFiles('#mascotFile', { name: 'sol.png', mimeType: 'image/png', buffer: Buffer.from(imagen, 'base64') });
+  await p.waitForSelector('#resetMascot:visible');
+  return 'data:image/png;base64,' + imagen;
+}
+async function guardar(p) {
+  await p.click('#saveSettings:enabled');
+  await p.waitForFunction(() => !document.querySelector('#settings').open || !document.querySelector('#saveSettings').disabled);
+  return p.locator('#settings').evaluate(el => el.open ? el.querySelector('#settingsStatus').textContent : '');
+}
+
+test('la coordinación del subgrupo puede subir su icono y cambiar el color dos veces desde el móvil', { skip: !hayFuente }, async t => {
+  const { p, d, abrir, otra, id, versiones, sub } = await escenario(t, { sinArchivo: true, movil: true });
+  await cambiarIcono(p);
+  await p.fill('#groupColor', cambio);
+  assert.equal(await guardar(p), '');
+  const [archivo] = versiones();
+  assert.ok(d.archivos.get(archivo.parents[0]).parents.includes(sub));
+  const compartido = JSON.parse(archivo.contenido);
+  assert.equal(compartido.id, id);
+  assert.match(compartido.photo, /^data:image\/(png|webp|jpeg);base64,/);
+  assert.equal(compartido.color, cambio);
+  await p.click('#editGroup');
+  await p.fill('#groupColor', inicial);
+  assert.equal(await guardar(p), '');
+  assert.equal(versiones().length, 1);
+  assert.deepEqual(JSON.parse(archivo.contenido), { ...compartido, color: inicial });
+  const q = await abrir(otra);
+  assert.ok(await q.isHidden('#editGroup'));
+  assert.ok(await q.locator('header.banner img').evaluateAll((img, icono) => img.some(n => n.src === icono), compartido.photo));
+  sinErrores(p, q);
+});
+
+test('un cambio de permisos en el archivo de apariencia no descarta el nuevo icono', { skip: !hayFuente }, async t => {
+  const { p, d, anterior, otra, versiones } = await escenario(t);
+  assert.equal(await p.inputValue('#groupColor'), inicial);
+  await cambiarIcono(p);
+  d.dar(anterior.id, otra, 'reader');
+  anterior.version++;
+  assert.equal(await guardar(p), '');
+  assert.equal(versiones().length, 1);
+  const guardado = JSON.parse(anterior.contenido);
+  assert.ok(guardado.photo);
+  assert.equal(guardado.color, inicial);
+  sinErrores(p);
+});
+
+test('otro color elegido en Drive se respeta aunque la ficha siga abierta', { skip: !hayFuente }, async t => {
+  const { p, d, anterior, datos, versiones } = await escenario(t);
+  await p.fill('#groupColor', cambio);
+  const ajeno = { ...datos, color: '#155777' };
+  anterior.contenido = Buffer.from(JSON.stringify(ajeno));
+  d.tocar(anterior);
+  assert.match(await guardar(p), /apariencia ha cambiado/i);
+  assert.equal(await p.inputValue('#groupColor'), cambio);
+  assert.equal(versiones().length, 1);
+  assert.deepEqual(JSON.parse(anterior.contenido), ajeno);
+  sinErrores(p);
+});
+
+test('una apariencia dañada se puede sustituir sin sobrescribir el archivo original', { skip: !hayFuente }, async t => {
+  const { p, anterior, versiones, abrir, otra } = await escenario(t, { roto: true });
+  await p.fill('#groupColor', cambio);
+  assert.equal(await guardar(p), '');
+  assert.equal(anterior.contenido.toString(), '{');
+  assert.equal(versiones().length, 2);
+  assert.equal(JSON.parse(versiones().at(-1).contenido).color, cambio);
+  const q = await abrir(otra);
+  assert.equal(await q.locator('header.banner').evaluate(el => el.style.getPropertyValue('--area').trim()), cambio);
+  sinErrores(p, q);
+});
+
+test('el color pendiente no tapa una foto nueva de otra sesión', { skip: !hayFuente }, async t => {
+  const { p, d, anterior, datos, versiones } = await escenario(t);
+  const photo = await cambiarIcono(p);
+  await p.fill('#groupColor', cambio);
+  anterior.contenido = Buffer.from(JSON.stringify({ ...datos, photo }));
+  d.tocar(anterior);
+  assert.match(await guardar(p), /apariencia ha cambiado/i);
+  assert.equal(await p.inputValue('#groupColor'), cambio);
+  assert.equal(JSON.parse(anterior.contenido).photo, photo);
+  assert.equal(versiones().length, 1);
+  sinErrores(p);
+});
+
+test('la denegación de lectura no se trata como un archivo dañado', { skip: !hayFuente }, async t => {
+  const { p, anterior, datos, versiones } = await escenario(t, { sinLectura: true });
+  await p.fill('#groupColor', cambio);
+  assert.match(await guardar(p), /apariencia|acceso|leer/i);
+  assert.deepEqual(JSON.parse(anterior.contenido), datos);
+  assert.equal(versiones().length, 1);
+  sinErrores(p);
+});
+
+test('la edición directa del archivo no sustituye al permiso en el subgrupo', { skip: !hayFuente }, async t => {
+  const { p, d, sub, local, anterior, datos, versiones } = await escenario(t);
+  await p.fill('#groupColor', cambio);
+  d.dar(anterior.id, local, 'writer');
+  d.dar(sub, local, 'reader');
+  assert.match(await guardar(p), /permiso/i);
+  assert.deepEqual(JSON.parse(anterior.contenido), datos);
+  assert.equal(versiones().length, 1);
+  sinErrores(p);
+});

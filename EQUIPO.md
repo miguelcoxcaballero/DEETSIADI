@@ -498,6 +498,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-110 (media, parche `avisar-de-lectura-en-ajustes` tras IN-109). Al volver a Ajustes o a la edición de un área tras pasar a lector, Guardar seguía disponible. Aplicar a ese botón el permiso de la consulta que ya se hace, explicar el cambio y conservar el borrador si vuelve la edición. El color y la foto de un subgrupo siguen dependiendo de su propia carpeta. Tres casos en `ajustes-edicion`.
 
+- IN-111 (media, parche `respetar-la-apariencia-del-subgrupo` tras IN-110). Al compartir el archivo de apariencia de un subgrupo mientras se cambia la foto, el cambio de versión se confundía con otro diseño. Comprobar la foto y el color si cambia la ficha. Si un archivo dañado sigue siendo ilegible al segundo intento con acceso, se crea otro conservando el original. Una denegación de lectura o un cambio ajeno detiene el guardado. Siete casos en `apariencia-subgrupos`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
