@@ -430,6 +430,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-87 (alta, parche `mostrar-archivos-de-su-tarea` tras IN-86). Abrir dos tareas de la misma persona con una conexión lenta. Tanto en Tu trabajo como en la vista de coordinación aparecía el adjunto anterior hasta que llegaba la respuesta de Drive. Además, una respuesta atrasada ocultaba un archivo recién añadido o hacía reaparecer el que se acababa de quitar. La lista se asocia a su carpeta y solo se conserva la lectura vigente. Cuatro regresiones en `entregas-subir`.
 
+- IN-88 (media, parche `consultar-entregas-al-abrir` tras IN-87). Mantener Instrucciones abierta como coordinación. Cada actualización pedía también las listas de archivos de todos los participantes. Ahora solo se lee la carpeta propia si se participa en la tarea y se consultan las demás al abrir Trabajo. Dos casos en `entregas-consultas`, incluida una persona que coordina y participa.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
