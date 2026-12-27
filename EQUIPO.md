@@ -596,6 +596,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - IN-132 (alta, parche `revisar-la-asignacion-antes-de-dar-acceso` tras IN-131). Mover una carpeta privada a otra tarea o curso y nombrar una nueva coordinación o administración. Se podía dar acceso a la carpeta trasladada. Confirmar su ubicación y la tarea a la que pertenece antes de compartir. Mantener la retirada de accesos aunque se haya desordenado el archivo. Pruebas en `personas-entregas` y `permisos`.
 
+- IN-133 (alta, parche `confirmar-el-destino-de-los-adjuntos` tras IN-132). Redactar un aviso con un adjunto. Mover el curso, el área o la sección, o retirar Material mientras se consulta Drive. Se llegaba a subir el archivo antes de rechazar la publicación. Confirmar la ubicación y el permiso antes de crear la carpeta o enviar los archivos. Conservar el formulario si cambia el destino. Pruebas en `material-destino`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
