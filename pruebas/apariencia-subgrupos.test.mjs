@@ -222,3 +222,37 @@ for (const mover of [false, true]) {
     sinErrores(p);
   });
 }
+
+for (const motivo of ['permiso', 'traslado']) {
+  test('el color pendiente se mantiene mientras el subgrupo no se puede editar por ' + motivo, { skip: !hayFuente }, async t => {
+    const { p, d, local, sub, anterior, datos } = await escenario(t, { movil: true });
+    const carpeta = d.archivos.get(sub);
+    const volver = async () => {
+      const consulta = p.waitForResponse(r => r.ok() && new URL(r.url()).pathname.endsWith('/' + d.ids.raiz));
+      await p.evaluate(() => window.dispatchEvent(new Event('focus')));
+      await (await consulta).finished();
+    };
+    await p.fill('#groupColor', cambio);
+    await p.waitForSelector('#saveSettings:enabled');
+    const inicio = d.registro.length;
+    if (motivo === 'permiso') d.dar(sub, local, 'reader');
+    else { carpeta.parents = [d.ids.raiz]; d.tocar(carpeta); }
+    await volver();
+    await p.waitForSelector('#saveSettings:disabled', { timeout: 5000 });
+    assert.match(await p.innerText('#settingsStatus'), /subgrupo/i);
+    assert.equal(await p.inputValue('#groupColor'), cambio);
+    await p.fill('#groupColor', '#9354aa');
+    assert.ok(await p.isDisabled('#saveSettings'));
+    assert.equal(d.registro.slice(inicio).filter(r => r.method !== 'GET').length, 0);
+    assert.deepEqual(JSON.parse(anterior.contenido), datos);
+    if (motivo === 'permiso') d.dar(sub, local, 'writer');
+    else { carpeta.parents = [d.ids.comu]; d.tocar(carpeta); }
+    await volver();
+    await p.waitForSelector('#saveSettings:enabled', { timeout: 5000 });
+    assert.equal(await p.innerText('#settingsStatus'), '');
+    assert.equal(await p.inputValue('#groupColor'), '#9354aa');
+    assert.equal(await guardar(p), '');
+    assert.equal(JSON.parse(anterior.contenido).color, '#9354aa');
+    sinErrores(p);
+  });
+}

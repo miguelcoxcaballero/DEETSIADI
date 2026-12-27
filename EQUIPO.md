@@ -506,6 +506,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, borrador y respuestas tardías pasan en Chromium, WebKit y Firefox.
 
+- IN-114 (media, parche `revisar-permiso-de-icono-con-borrador` tras IN-113). Al volver con un icono o color por guardar, el botón de un subgrupo seguía activo tras perder la edición o moverlo. Revisar su carpeta mientras está abierto el borrador y reactivar Guardar si vuelve el permiso. Dos casos móviles en `apariencia-subgrupos`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
