@@ -188,3 +188,32 @@ for (const via of ['intranet', 'solicitud', 'área']) {
       sinErrores(p);
     });
 }
+
+for (const nivel of ['entrega', 'tarea']) {
+  test('un alta no vuelve a compartir la carpeta de ' + nivel + ' que ha salido de la intranet',
+    { skip: !hayFuente }, async t => {
+      const { p, d, raiz, email, entregas: [entrega] } = await regreso(t, 'intranet');
+      const admin = raiz.permisos.find(r => r.role === 'owner').email;
+      const atender = d.atender.bind(d);
+      let alta = false, movida = false, permisos = 0;
+      d.atender = pet => {
+        const url = new URL(pet.url), respuesta = atender(pet);
+        if (pet.method === 'POST' && url.pathname.endsWith('/' + raiz.id + '/permissions')) alta = true;
+        if (alta && !movida && pet.method === 'GET' && url.searchParams.get('q')?.includes('deleCurso')) {
+          movida = true;
+          const dir = nivel === 'tarea' ? d.archivos.get(entrega.parents[0]) : entrega;
+          dir.parents = [d.crear(admin, 'Archivo aparte', null)];
+          d.tocar(dir);
+        }
+        if (pet.method === 'POST' && url.pathname.endsWith('/' + entrega.id + '/permissions')) permisos++;
+        return respuesta;
+      };
+      await p.click('#invitePanel [type=submit]');
+      await p.waitForFunction(() => /ya está dentro|ha cambiado|ha movido/.test(document.querySelector('#toast').textContent));
+      assert.ok(alta && movida);
+      assert.equal(d.rol(raiz, email), 'reader');
+      assert.equal(permisos, 0);
+      assert.equal(d.rol(entrega, email), undefined);
+      sinErrores(p);
+    });
+}

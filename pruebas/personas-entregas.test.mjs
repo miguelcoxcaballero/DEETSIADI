@@ -310,3 +310,42 @@ for (const general of [false, true]) {
       sinErrores(p);
     });
 }
+
+for (const [nivel, general] of [['entrega', false], ['tarea', true], ['sección', false], ['área', true], ['curso', false]]) {
+  test('un reparto no abre entregas trasladadas fuera de la intranet al mover la carpeta de ' + nivel,
+    { skip: !hayFuente }, async t => {
+      const { p, d, entrega, email, titular, admin } = await promocion(t, general);
+      const entregas = masEntregas(d, entrega, titular, admin, 7);
+      const atender = d.atender.bind(d);
+      const compartidas = new Set();
+      let movida;
+      d.atender = pet => {
+        const url = new URL(pet.url), respuesta = atender(pet);
+        const destino = pet.method === 'POST' && entregas.find(f => url.pathname.endsWith('/' + f.id + '/permissions'));
+        if (destino) {
+          compartidas.add(destino.id);
+          if (compartidas.size === 3 && !movida) {
+            movida = entregas.find(f => !compartidas.has(f.id));
+            let dir = movida;
+            for (const tipo of ['entrega', 'tarea', 'sección', 'área', 'curso']) {
+              if (nivel === tipo) break;
+              dir = d.archivos.get(dir.parents[0]);
+            }
+            dir.parents = [d.crear(admin, 'Archivo aparte', null)];
+            d.tocar(dir);
+          }
+        }
+        return respuesta;
+      };
+      await p.click('#ask .primary');
+      // El indicador se retira antes de refrescar la lista y mostrar el resultado.
+      await p.waitForFunction(() => /ya administra|ya coordina|ha cambiado|ha movido/.test(document.querySelector('#toast').textContent),
+        null, { timeout: 24000 });
+      assert.ok(movida);
+      assert.ok(!compartidas.has(movida.id), 'se tocó la carpeta después del traslado');
+      assert.equal(d.rol(movida, email), undefined);
+      assert.equal(d.rol(movida, titular), 'writer');
+      assert.match(await p.locator('#toast').textContent(), /ha cambiado|ha movido/);
+      sinErrores(p);
+    });
+}

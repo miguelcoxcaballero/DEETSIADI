@@ -354,6 +354,10 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-67 (media). En el acceso, recorrer los controles con Tab en alto contraste o tras una clave incorrecta. El foco de la contraseña desaparecía y el de Mostrar contraseña llegaba a tocar Continuar en horizontal. Ajustados los contornos en `herramientas/acceso.html`. Pruebas de contraste, error y espacio a 320 por 216 en `acceso_pantallas.py`.
 
+- IN-68 (alta, parche `entregas-en-su-sitio` tras IN-66). Mover una tarea o una de sus carpetas fuera de la intranet mientras se invita a alguien o se reparten las primeras entregas. Se podía dar acceso a la carpeta trasladada. Comprobar el recorrido hasta la raíz y el titular antes de cada tanda con una consulta conjunta. Siete casos en `personas-entregas.test.mjs` y `personas-regreso.test.mjs`.
+
+- PA-80 (alta, `7b89e0c`). Tocar dos veces el borde derecho de Parar. Al acabar la operación se desplazaba Enviar bajo el dedo y se iniciaba otro envío. Conservar la posición de ambos botones. Parar o Escape interrumpen la espera durante las lecturas e indican si queda una escritura por confirmar. Cinco casos en `entradas-parar.js` y nueve tamaños probados con doble pulsación.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
