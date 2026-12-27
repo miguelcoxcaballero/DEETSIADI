@@ -348,6 +348,10 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-65 (alta, parche `retirada-vigente` tras IN-64). Al quitar la coordinación de un área o la administración, devolverla desde otro dispositivo mientras se retiran los primeros tres accesos a entregas. Se seguían retirando los demás. Comprobar el rol por área en cada tanda y avisar si ha cambiado. Dos casos en `personas-entregas.test.mjs`.
 
+- IN-66 (alta, parche `respetar-reingreso` tras IN-65). Dar de alta de nuevo a una persona mientras se buscan o retiran sus permisos, también al rechazar una solicitud. La baja antigua podía quitar accesos posteriores. Volver a consultar la carpeta principal antes de cada tanda con cambios y al terminar. Seis casos en `personas-bajas.test.mjs`.
+
+- PA-79 (alta, `1ea0f84`). Pulsar Parar mientras se añaden las columnas o se leen las inscripciones. La hoja seguía recibiendo códigos nuevos. Comprobar la parada antes de cada escritura, conservar lo confirmado y permitir reintentar la misma selección. Cuatro casos en `entradas-hoja.js`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
