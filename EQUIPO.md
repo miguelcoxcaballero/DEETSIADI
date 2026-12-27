@@ -432,6 +432,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-88 (media, parche `consultar-entregas-al-abrir` tras IN-87). Mantener Instrucciones abierta como coordinación. Cada actualización pedía también las listas de archivos de todos los participantes. Ahora solo se lee la carpeta propia si se participa en la tarea y se consultan las demás al abrir Trabajo. Dos casos en `entregas-consultas`, incluida una persona que coordina y participa.
 
+- IN-89 (media, parche `esperar-lista-de-entrega` tras IN-88). Abrir una tarea con red lenta. Antes de recibir la lista se ofrecía Marcar como completada como si no hubiera adjuntos. Devolver también se podía pulsar demasiado pronto. Ambos controles esperan la lectura de la carpeta, sin confundirla con una carpeta vacía. Tres casos en `entregas-subir`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.

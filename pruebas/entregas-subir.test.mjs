@@ -124,19 +124,21 @@ function ponerArchivo(t, destino, nombre) {
   return '[data-file="' + id + '"]';
 }
 
-async function pararLectura(a, destino) {
-  await a.evaluate(id => {
+async function pararLectura(a, destino, todas = false) {
+  await a.evaluate(({ id, todas }) => {
     const leer = window.fetch;
     window.fetch = async (...args) => {
       const respuesta = await leer(...args);
       const q = new URL(respuesta.url).searchParams.get('q');
       if (q?.includes(id) && !q.includes('mimeType') && !q.includes('deleCurso')) {
-        if (!window.soltarArchivos) await new Promise(resolve => { window.soltarArchivos = resolve; });
+        const primera = !window.soltarArchivos;
+        if (primera) window.espera = new Promise(resolve => { window.soltarArchivos = resolve; });
+        if (primera || todas) await window.espera;
         else if (window.suelta) window.otraLectura = true;
       }
       return respuesta;
     };
-  }, destino.id);
+  }, { id: destino.id, todas });
 }
 
 for (const responsable of [false, true]) {
@@ -189,6 +191,38 @@ for (const quitar of [false, true]) {
     }, quitar ? 0 : 2);
     await a.waitForFunction(() => window.otraLectura);
     assert.equal(await a.evaluate(() => window.retrocesos), 0);
+    sinErrores(a);
+  });
+}
+
+for (const operacion of ['Entregar', 'Marcar como completada', 'Devolver']) {
+  test('antes de ' + operacion + ' hay que conocer los adjuntos de la tarea', { skip: !hayFuente }, async t => {
+    const responsable = operacion === 'Devolver';
+    const otra = personales(d, segunda).carpetas[0];
+    const archivo = operacion !== 'Marcar como completada' && ponerArchivo(t, otra, 'Adjunto.txt');
+    if (responsable) {
+      const id = d.crear(titular, 'Estado de la entrega.json', otra.id, {
+        mimeType: 'application/json', contenido: Buffer.from(JSON.stringify({ estado: 'entregada' })),
+        appProperties: { deleTipo: 'estado', deleCurso: d.ids.curso, persona: titular, estado: 'entregada', post: otra.appProperties.post }
+      });
+      t.after(() => { d.archivos.delete(id); });
+    }
+    const a = await iniciar(t, responsable ? coordina : titular);
+    const boton = a.locator(responsable ? '[data-return]' : '[data-deliver="entregada"]');
+    await pararLectura(a, otra, true);
+    await a.click('#task .backTasks');
+    await abrirTarea(a, segunda);
+    if (responsable) await a.click('[data-task-tab="work"]');
+    await a.waitForFunction(() => !!window.soltarArchivos);
+    await boton.waitFor();
+    const antes = await boton.isEnabled();
+    await a.evaluate(() => window.soltarArchivos());
+    if (archivo) await a.waitForSelector(archivo);
+    await boton.click();
+    await a.waitForSelector('#ask[open]');
+    assert.equal(antes, false, 'La lista sigue sin llegar de Drive');
+    assert.equal((await a.textContent('#ask .primary')).trim(), operacion);
+    if (operacion === 'Entregar') assert.match(await a.textContent('#askText'), /1 archivo/);
     sinErrores(a);
   });
 }
