@@ -428,6 +428,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-86 (alta, parche `revisar-entrega-al-quitar` tras IN-85). Abrir Quitar y entregar desde otro dispositivo justo antes de confirmar. Si el primer dispositivo aún no lo sabía, mandaba a la papelera el adjunto recién entregado. Se consulta el estado de la entrega en Drive en vez de depender del último refresco. También se respeta si cambió el acceso mientras Google pedía autorización. Cuatro casos nuevos en `entregas-adjuntos`, pasan los doce en cada navegador.
 
+- IN-87 (alta, parche `mostrar-archivos-de-su-tarea` tras IN-86). Abrir dos tareas de la misma persona con una conexión lenta. Tanto en Tu trabajo como en la vista de coordinación aparecía el adjunto anterior hasta que llegaba la respuesta de Drive. Además, una respuesta atrasada ocultaba un archivo recién añadido o hacía reaparecer el que se acababa de quitar. La lista se asocia a su carpeta y solo se conserva la lectura vigente. Cuatro regresiones en `entregas-subir`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.

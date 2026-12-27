@@ -26,9 +26,9 @@ before(async () => {
 });
 after(() => m?.cerrar());
 
-async function abrir(t) {
+async function iniciar(t, cuenta = titular) {
   const antes = new Set(d.archivos.keys()), padres = tarea.parents;
-  const a = await m.entrar(titular, { hash: '#tarea=' + carpeta.appProperties.post });
+  const a = await m.entrar(cuenta, { hash: '#tarea=' + carpeta.appProperties.post });
   t.after(async () => {
     await a.context().close();
     tarea.parents = padres;
@@ -36,6 +36,10 @@ async function abrir(t) {
     for (const id of d.archivos.keys()) if (!antes.has(id)) d.archivos.delete(id);
   });
   a.setDefaultTimeout(15000);
+  return a;
+}
+async function abrir(t) {
+  const a = await iniciar(t);
   await a.click('[data-attach]');
   return a;
 }
@@ -110,3 +114,81 @@ test('si cambia el acceso durante una tanda no empieza la siguiente', { skip: !h
   assert.ok(!recibidos.includes('Tres.txt') && !recibidos.includes('Cuatro.txt'));
   sinErrores(a);
 });
+
+// El contenido de una carpeta tiene que acompañar a su tarea, también al cambiar de pestaña.
+function ponerArchivo(t, destino, nombre) {
+  const id = d.crear(titular, nombre, destino.id, {
+    mimeType: 'text/plain', contenido: Buffer.from(nombre), app: new Set([titular])
+  });
+  t.after(() => { d.archivos.delete(id); });
+  return '[data-file="' + id + '"]';
+}
+
+async function pararLectura(a, destino) {
+  await a.evaluate(id => {
+    const leer = window.fetch;
+    window.fetch = async (...args) => {
+      const respuesta = await leer(...args);
+      const q = new URL(respuesta.url).searchParams.get('q');
+      if (q?.includes(id) && !q.includes('mimeType') && !q.includes('deleCurso')) {
+        if (!window.soltarArchivos) await new Promise(resolve => { window.soltarArchivos = resolve; });
+        else if (window.suelta) window.otraLectura = true;
+      }
+      return respuesta;
+    };
+  }, destino.id);
+}
+
+for (const responsable of [false, true]) {
+  test('al abrir otra tarea no se ofrecen los adjuntos de la anterior en ' +
+    (responsable ? 'Entregas' : 'Tu trabajo'), { skip: !hayFuente }, async t => {
+    const otra = personales(d, segunda).carpetas[0];
+    const uno = ponerArchivo(t, carpeta, 'Reserva.txt'), dos = ponerArchivo(t, otra, 'Programa.txt');
+    const a = await iniciar(t, responsable ? coordina : titular);
+    if (responsable) await a.click('[data-task-tab="work"]');
+    await a.waitForSelector(uno);
+    await pararLectura(a, otra);
+    await a.click('#task .backTasks');
+    await abrirTarea(a, segunda);
+    await a.waitForSelector('#task h1:has-text("' + segunda + '")');
+    if (responsable) await a.click('[data-task-tab="work"]');
+    await a.waitForFunction(() => !!window.soltarArchivos);
+    const visible = await a.isVisible(uno);
+    await a.evaluate(() => window.soltarArchivos());
+    await a.waitForSelector(dos);
+    assert.ok(!visible, 'El primer adjunto se mostró en la segunda tarea');
+    assert.equal(await a.locator(uno).count(), 0);
+    sinErrores(a);
+  });
+}
+
+for (const quitar of [false, true]) {
+  test('una lectura atrasada no revierte la lista después de ' + (quitar ? 'quitar' : 'subir') +
+    ' un adjunto', { skip: !hayFuente }, async t => {
+    const primero = ponerArchivo(t, carpeta, 'Plano.txt');
+    const a = await iniciar(t);
+    await a.waitForSelector(primero);
+    await pararLectura(a, carpeta);
+    await a.evaluate(() => dispatchEvent(new Event('focus')));
+    await a.waitForFunction(() => !!window.soltarArchivos);
+    if (quitar) {
+      await a.click('.panel [data-unattach]');
+      await a.click('#ask .primary');
+      await a.waitForSelector(primero, { state: 'detached' });
+    } else {
+      await a.setInputFiles('#taskUpload', fichero('Turnos.txt'));
+      await a.waitForSelector('.panel [data-file]:has-text("Turnos.txt")');
+    }
+    await a.evaluate(n => {
+      window.retrocesos = 0;
+      new MutationObserver(() => {
+        if (document.querySelectorAll('.panel [data-file]').length !== n) window.retrocesos++;
+      }).observe(document.querySelector('#content'), { childList: true, subtree: true });
+      window.suelta = true;
+      window.soltarArchivos();
+    }, quitar ? 0 : 2);
+    await a.waitForFunction(() => window.otraLectura);
+    assert.equal(await a.evaluate(() => window.retrocesos), 0);
+    sinErrores(a);
+  });
+}
