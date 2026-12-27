@@ -103,3 +103,30 @@ test('una marca antigua se puede restaurar sin sacarla de su carpeta', { skip: !
   assert.deepEqual(d.archivos.get(original.id).parents, padres);
   sinErrores(p);
 });
+
+for (const conTarea of [false, true]) {
+  test('Archivos solo consulta marcas de secciones con publicaciones ' + (conTarea ? 'en la papelera' : 'al abrir la carpeta'),
+    { skip: !hayFuente }, async t => {
+      const m = await montar();
+      t.after(() => m.cerrar());
+      const d = m.drive, original = d.archivos.get(d.ids.tareaVieja);
+      const coordina = d.archivos.get(d.ids.comu).permisos.find(x => x.role === 'writer').email;
+      const internos = id => d.crear(coordina, 'Archivos internos', id, { appProperties: { intranetData: 'v1' } });
+      const area = internos(d.ids.comu), vacia = internos(d.ids.comuCalendario);
+      const tareas = conTarea && internos(d.ids.comuTareas);
+      if (conTarea) d.crear(coordina, 'papelera.json', tareas, { mimeType: 'application/json',
+        appProperties: { deleBin: '1', post: original.id, postVersion: String(original.version), binAction: 'trash' }
+      });
+      d.crear(coordina, 'Guía de trabajo.txt', d.ids.comuTareas, { mimeType: 'text/plain' });
+      const p = await m.entrar(coordina);
+      await abrirArea(p, 'comu', 'Archivos');
+      await p.click('.fileOpen:has-text("Tareas")');
+      await p.waitForSelector('.fileOpen:has-text("Guía de trabajo")');
+      assert.equal(await p.locator('.fileOpen:has-text("' + titulo + '")').count(), conTarea ? 0 : 1);
+      const consultas = id => d.registro.filter(r => r.method === 'GET' && r.q?.includes('deleBin') &&
+        r.q.includes("'" + id + "' in parents")).length;
+      if (conTarea) assert.ok(consultas(tareas) > 0);
+      assert.deepEqual([consultas(area), consultas(vacia)], [0, 0]);
+      sinErrores(p);
+    });
+}
