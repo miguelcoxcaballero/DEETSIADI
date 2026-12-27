@@ -74,6 +74,27 @@ def check_keyboard(page, stage):
     print(stage, 'con el teclado abierto OK')
 
 
+def check_large_title(page, position, largo):
+    # Ampliar el texto al doble, también en la disposición con logo junto al título.
+    for width, height in [(320, 568), (360, 900), (520, 360), (520, 502), (768, 1024), (820, 1180)]:
+        page.set_viewport_size(dict(width=width, height=height))
+        breaks = page.locator('h1').evaluate('''h => {
+            const size = h.style.fontSize, text = h.firstChild;
+            h.style.fontSize = 2 * parseFloat(getComputedStyle(h).fontSize) + 'px';
+            const split = [];
+            for (const word of text.data.matchAll(/[^ ]+/g)) {
+                const r = document.createRange();
+                r.setStart(text, word.index);
+                r.setEnd(text, word.index + word[0].length);
+                if (r.getClientRects().length > 1) split.push(word[0]);
+            }
+            h.style.fontSize = size;
+            return split;
+        }''')
+        assert not breaks, (width, height, position, largo, breaks)
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
+
 def check_large_actions(page):
     # Ampliar el texto o separar las letras no debe juntar los dos botones.
     for width, height, style in [
@@ -237,6 +258,8 @@ with instalacion() as (browser, build, password):
         page.reload()
         expect(page.locator('.loginMark')).to_be_visible()
         check_layout(page, position, 'clave', largo)
+        if (position, largo) in [('right', False), ('left', True), ('center', True)]:
+            check_large_title(page, position, largo)
         if position == 'right' and not largo:
             page.locator('#clave').focus()
             check_keyboard(page, 'clave')

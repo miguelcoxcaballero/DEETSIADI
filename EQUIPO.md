@@ -520,6 +520,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - IN-119 (media, parche `actualizar-fechas-y-vencimientos` tras IN-118). Dejar abiertas Áreas o Tareas hasta vencer una entrega, o mantener Calendario al cambiar de día. La fecha y el estado quedaban desfasados sin cambios en Drive. Actualizar con la comprobación habitual al vencer el siguiente plazo o cambiar el día, sin consultas adicionales ni mover la fecha seleccionada. Casos en `tablon-agenda`.
 
+- IN-112 (media, acceso). Ampliar el texto al doble en una tableta de 768 px partía «Intranet» a mitad de palabra. También ocurría con nombres largos en el móvil. Dar más ancho al título según el espacio disponible, respetando la ampliación. En ambos pasos y con avisos, 54 cortes antes y ninguno después en 1512 comprobaciones. Prueba en `acceso_pantallas.py`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.

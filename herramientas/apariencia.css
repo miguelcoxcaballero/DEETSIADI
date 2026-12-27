@@ -4,7 +4,7 @@
 .loginMark{display:block;max-height:clamp(44px,10svh,96px);max-width:70%;margin:0 0 12px;object-fit:contain}
 form h1{overflow-wrap:anywhere;text-wrap:balance}
 form:has(.loginMark) h1{font-size:clamp(26px,4svh,44px)}
-main form h1.longName{font-size:clamp(24px,3svh,30px)}
+main form h1.longName{font-size:clamp(24px,min(3svh,7.2vw),30px)}
 form > p{overflow-wrap:anywhere}
 main form button[type=submit]{background:var(--loginColor,#0b57d0);color:var(--loginInk,white)}
 main.lightAction form button[type=submit]:not(:focus-visible){outline:1px solid #747775;outline-offset:-1px}
@@ -25,7 +25,7 @@ main.illustrated{
   gap:clamp(16px,4vw,48px);
   padding-block:clamp(12px,4svh,48px);
 }
-main.illustrated:has(h1.longName){--panel:clamp(280px,54%,410px)}
+main.illustrated:has(h1.longName){--panel:clamp(304px,54%,410px)}
 main.illustrated[data-align=left]{grid-template-columns:var(--panel) minmax(0,1fr)}
 main.illustrated[data-align=left] #loginBackground{grid-column:2}
 main.illustrated #loginBackground{position:relative;grid-row:1;align-self:center;max-height:100%;width:100%}
@@ -57,12 +57,18 @@ main.illustrated #loginBackground img{display:block;object-fit:contain;max-heigh
   main.illustrated[data-align] #loginBackground img{height:100%;max-height:none}
   main.withCover:not(.illustrated) section{align-self:end}
 }
+/* Dejar sitio para el título con texto ampliado antes de partir palabras. */
+@media(max-width:359px){main form{padding-inline:16px}}
+@media(min-width:761px) and (min-height:701px){
+  main.illustrated{--panel:clamp(360px,46%,410px)}
+  main.illustrated form{padding-inline:clamp(20px,50% - 160px,40px)}
+}
 /* Mantener todos los controles a la vista con nombres de varias líneas. */
 @media(max-height:400px){
   main.illustrated:has(h1.longName){--panel:clamp(280px,68%,410px)}
   main form h1.longName{font-size:22px}
   main form:has(.loginMark){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center}
-  main form .loginMark{max-width:60px}
+  main form .loginMark{max-width:48px}
   main form>:not(.loginMark,h1){grid-column:1/-1}
 }
 @media(max-height:480px){
