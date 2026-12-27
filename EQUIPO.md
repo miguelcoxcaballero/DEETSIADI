@@ -542,6 +542,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-119 (media, `5379190`). Tras escanear una entrada ya usada, «Cancelar» recibía el foco fuera de la vista, por ejemplo a 390 × 396 o 460 × 521. La regla de los tres botones respeta el modo compacto y también cubre las ventanas anchas de poca altura. Diez tamaños en `lector-ficha`.
 
+- PA-120 (alta, `0c81abd`). Al marcar otro acceso, anular el primero en la otra puerta antes de recibir respuesta. Se mostraba «Dentro» aunque el registro ya indicaba la anulación. Comprobar la marca y la persona con la misma lectura del recibo. Seis casos en `lector-confirmacion`, incluido reordenar las filas sin invalidar la entrada.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
