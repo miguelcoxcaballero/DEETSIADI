@@ -512,3 +512,5 @@ Petición del usuario del 26 de diciembre, hecha: un zip adjunto a un aviso, a u
 - PA-88 · hecho. Al salir de una hoja se vacía `entradasLista` y también el panel del grupo, que conservaba nombres, correos y DNI del último grupo abierto. Dos casos en `salida.js` buscan a cualquier persona en toda la página.
 - PA-90 · hecho con la clase `elegida`, puesta al pintar y al tocar la opción. Un caso en `salida.js`.
 - PA-89 llega también al panel del grupo: «Enviar» se desactiva si el correo está mal escrito, en la persona y en el grupo.
+
+- IN-77 a IN-87 y PA-91 a PA-97 · integrados, con un cambio en IN-84. La `version` de Drive también sube al editar un documento propio, compartirlo o abrirlo, así que «Entregar» podía fallar sin motivo. Al entregar se compara solo qué archivos hay, y al devolver, además, `modifiedTime`. Casos nuevos en `entregas-confirmar` y `entregas-devolver`.

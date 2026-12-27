@@ -103,17 +103,17 @@ test('la marca provisional se ve al confirmar aunque la lista se haya actualizad
   sinErrores(a);
 });
 
-for (const cambio of ['añadido', 'sustituido', 'editado', 'sin cambios', 'editado al anular']) {
+for (const cambio of ['añadido', 'sustituido', 'editado por su dueño', 'sin cambios', 'editado al anular']) {
   test('el archivo que se confirma coincide con el revisado: ' + cambio, { skip: !hayFuente }, async t => {
     const anular = cambio === 'editado al anular';
     const a = await abrir(t, anular, cambio !== 'añadido');
     const id = cambio === 'añadido' ? null : await a.getAttribute('.panel [data-file]', 'data-file');
     if (cambio === 'sustituido') d.archivos.get(id).trashed = true;
     if (cambio === 'añadido' || cambio === 'sustituido') adjuntar();
-    if (cambio === 'editado' || anular) d.tocar(d.archivos.get(id));
+    if (cambio === 'editado por su dueño' || anular) d.tocar(d.archivos.get(id));
     await a.click('#ask .primary');
     await a.waitForFunction(() => /Entregada\.|Entrega anulada|ha cambiado/i.test(document.querySelector('#toast:popover-open')?.textContent || ''));
-    assert.deepEqual(historial(), anular ? ['entregada', 'anulada'] : cambio === 'sin cambios' ? ['entregada'] : []);
+    assert.deepEqual(historial(), anular ? ['entregada', 'anulada'] : ['sin cambios', 'editado por su dueño'].includes(cambio) ? ['entregada'] : []);
     sinErrores(a);
   });
 }
