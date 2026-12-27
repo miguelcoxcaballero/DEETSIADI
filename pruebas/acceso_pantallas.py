@@ -74,6 +74,48 @@ def check_keyboard(page, stage):
     print(stage, 'con el teclado abierto OK')
 
 
+def expect_ring(element):
+    expect(element).to_have_css('outline-style', 'solid')
+    assert element.evaluate("n => parseFloat(getComputedStyle(n).outlineWidth) >= 2")
+
+
+def check_compact_focus(page):
+    page.set_viewport_size(dict(width=320, height=216))
+    page.locator('#clave').focus()
+    for selector in ['#ver', 'form button[type=submit]']:
+        page.keyboard.press('Tab')
+        button = page.locator(selector)
+        expect(button).to_be_focused()
+        expect_ring(button)
+        # Ni el botón de mostrar la clave ni el de continuar deben tapar el borde del campo.
+        assert button.evaluate("""el => {
+            const css = getComputedStyle(el), box = el.getBoundingClientRect();
+            const r = parseFloat(css.outlineOffset) + parseFloat(css.outlineWidth);
+            const field = document.querySelector('.campo').getBoundingClientRect();
+            return el.id === 'ver' ? box.right + r < field.right :
+                parseFloat(css.outlineOffset) > 0 && box.top - r > field.bottom;
+        }"""), selector
+
+
+def check_forced_colors(page):
+    # En los temas de contraste el sistema suprime fondos y sombras.
+    for scheme in ['dark', 'light']:
+        page.emulate_media(forced_colors='active', color_scheme=scheme)
+        if not page.evaluate("matchMedia('(forced-colors: active)').matches"):
+            continue
+        page.set_viewport_size(dict(width=375, height=812))
+        field = page.locator('#clave')
+        field.focus()
+        expect_ring(page.locator('.campo'))
+        page.keyboard.press('Tab')
+        expect(page.locator('#ver')).to_be_focused()
+        expect(page.locator('.campo')).to_have_css('outline-style', 'none')
+        expect_ring(page.locator('#ver'))
+        submit = page.locator('form button[type=submit]')
+        assert submit.evaluate("n => parseFloat(getComputedStyle(n).borderTopWidth) >= 1")
+    page.emulate_media(forced_colors='none', color_scheme='light')
+
+
 def check_warning(page):
     page.set_viewport_size(dict(width=320, height=256))
     field = page.locator('#clave')
@@ -81,6 +123,7 @@ def check_warning(page):
     field.press('Enter')
     expect(page.locator('#aviso')).not_to_be_empty()
     expect(field).to_be_focused()
+    expect_ring(page.locator('.campo'))
     for w, h in [(320, 216), (320, 256), (360, 270), (520, 256), (568, 240), (812, 240), (844, 280)]:
         page.set_viewport_size(dict(width=w, height=h))
         for selector in ['.loginMark', 'h1', 'label', '#clave', '#ver', 'button[type=submit]', '#aviso']:
@@ -128,6 +171,8 @@ def check_overlay(page):
 with instalacion() as (browser, build, password):
     page = pagina(browser, build, oauth=OAUTH, has_touch=True, reduced_motion='reduce')
     page.goto(ORIGIN)
+    check_compact_focus(page)
+    check_forced_colors(page)
     for position, largo in [('left', False), ('center', False), ('right', False), ('left', True), ('right', True), ('center', True)]:
         page.evaluate(APPEARANCE, [position, largo])
         page.reload()

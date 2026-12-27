@@ -352,6 +352,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-79 (alta, `1ea0f84`). Pulsar Parar mientras se añaden las columnas o se leen las inscripciones. La hoja seguía recibiendo códigos nuevos. Comprobar la parada antes de cada escritura, conservar lo confirmado y permitir reintentar la misma selección. Cuatro casos en `entradas-hoja.js`.
 
+- IN-67 (media). En el acceso, recorrer los controles con Tab en alto contraste o tras una clave incorrecta. El foco de la contraseña desaparecía y el de Mostrar contraseña llegaba a tocar Continuar en horizontal. Ajustados los contornos en `herramientas/acceso.html`. Pruebas de contraste, error y espacio a 320 por 216 en `acceso_pantallas.py`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.

@@ -88,6 +88,13 @@ button[type=submit]:disabled::after{content:"";width:15px;height:15px;border:2px
 }
 input{min-width:0}
 form:has(#aviso:not(:empty)) .campo{border-color:#b3261e;box-shadow:inset 0 0 0 1px #b3261e}
+/* El borde de error persiste al salir del campo. El contorno sigue al teclado. */
+#ver:focus-visible{outline-offset:-5px;border-radius:50%}
+.campo:has(#clave:where([aria-invalid=true]):focus-visible){outline:2px solid #b3261e;outline-offset:2px;box-shadow:none}
+@media(forced-colors:active){
+  .campo:has(#clave:focus-visible){outline:2px solid Highlight;outline-offset:2px}
+  button[type=submit]{border:1px solid ButtonText}
+}
 @media(max-width:760px){
   h1{font-size:clamp(28px,4.2svh,36px)}
   #ver,button[type=submit]{min-height:44px}
@@ -124,6 +131,7 @@ main[data-bajo=mini] form{padding-block:4px}
 main[data-bajo=mini] form h1.longName{font-size:17px}
 main[data-bajo=mini] form label{margin:2px 0}
 main[data-bajo=mini] form button[type=submit]{margin-top:5px}
+main[data-bajo=mini] form button[type=submit]:focus-visible{outline-width:2px;outline-offset:2px}
 main[data-bajo=mini] form:has(#aviso:not(:empty))>p:first-of-type,
 main[data-bajo=mini][data-teclado] form>p:first-of-type{display:none}
 </style>
