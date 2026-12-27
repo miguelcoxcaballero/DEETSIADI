@@ -85,3 +85,42 @@ for (const solicitud of [false, true]) {
       });
   }
 }
+
+for (const solicitud of [false, true]) {
+  for (const traslado of ['carpeta', 'archivo', 'carpeta superior']) {
+    test((solicitud ? 'Rechazar la solicitud' : 'Quitar de la intranet') + ' deja intactos los permisos fuera de la intranet al mover la ' +
+      (traslado === 'archivo' ? 'ficha' : traslado), { skip: !hayFuente }, async t => {
+        const { p, d, raiz, email, carpetas } = await baja(t, solicitud);
+        const admin = raiz.permisos.find(r => r.role === 'owner').email;
+        const carpeta = carpetas.at(-1), fuera = d.crear(admin, 'Archivo aparte', null);
+        const id = traslado === 'carpeta' ? carpeta.id : d.crear(admin, 'Informe.txt', carpeta.id, {
+          mimeType: 'text/plain', contenido: Buffer.from('Ejemplo'), app: new Set([admin])
+        });
+        d.dar(id, email, 'writer');
+        const destino = d.archivos.get(id);
+        const atender = d.atender.bind(d);
+        let movido = false, cambios = 0;
+        d.atender = pet => {
+          const url = new URL(pet.url), respuesta = atender(pet);
+          if (!movido && pet.method === 'GET' && url.pathname.endsWith('/' + id + '/permissions')) {
+            const trasladado = traslado === 'carpeta superior' ? carpeta : destino;
+            trasladado.parents = [fuera];
+            d.tocar(trasladado);
+            movido = true;
+          }
+          if (movido && pet.method === 'DELETE' && url.pathname.includes('/' + id + '/permissions/')) cambios++;
+          return respuesta;
+        };
+        await p.click('#ask .primary');
+        await p.waitForFunction(() => /Solicitud rechazada|ya no está en/.test(document.querySelector('#toast').textContent),
+          null, { timeout: 24000 });
+        assert.ok(movido);
+        assert.equal(cambios, 0);
+        assert.equal(d.rol(destino, email), 'writer');
+        assert.equal(d.rol(raiz, email), undefined);
+        assert.ok(carpetas.slice(0, -1).every(f => !d.rol(f, email)));
+        assert.equal(d.correos.length, 0);
+        sinErrores(p);
+      });
+  }
+}

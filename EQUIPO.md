@@ -360,6 +360,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-69 (media, parche `repartir-en-grupo` tras IN-68). Invitar a dos personas a coordinar un área o a administrar la intranet volvía a buscar todas las entregas de todos los cursos para la segunda persona. Una consulta compartida por invitación, sin conservar resultados para la siguiente. Se comprueban por separado el rol y la ubicación antes de conceder cada tanda. Cuatro casos en `personas-entregas.test.mjs`, dos con una baja a mitad de la operación.
 
+- IN-70 (alta, parche `bajas-en-su-carpeta` tras IN-69). Mover un archivo o una carpeta fuera de la intranet mientras se retiran los permisos de una persona, también al rechazar una solicitud. La baja seguía afectando a ese destino. Se revisan de nuevo el elemento y sus carpetas superiores solo si hay un permiso que retirar. Seis casos en `personas-bajas.test.mjs`, 62 de 62 con permisos, roles, solicitudes y personas.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
