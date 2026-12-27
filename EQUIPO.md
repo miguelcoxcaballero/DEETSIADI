@@ -446,6 +446,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-98 (media, `0bffc35`). Al borrar una búsqueda sin resultados se volvía a interpretar el HTML de cada fila y grupo. Entradas y Puerta clonan la estructura vacía y resuelven los clics en la lista, sin guardar fichas ocultas. Con 935 entradas y 1.401 personas en Puerta, las escrituras de `innerHTML` en filas y secciones bajaron de 1.167 y 1.711 a cero. Misma altura y aspecto, 27 casos por motor entre Chromium, Firefox y WebKit. Confirmado también PA-100 a 320, 375 y 390 px en los tres motores.
 
+- IN-93 (alta, parche `mantener-ediciones-y-papelera` tras IN-92). Compartir el original en Drive podía sacar una tarea de la papelera o deshacer su última edición. Las marcas nuevas se vinculan a la revisión del contenido o, si no está disponible, a su fecha de modificación. Se siguen leyendo y restaurando las marcas anteriores. Cinco casos en `publicaciones-drive`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
