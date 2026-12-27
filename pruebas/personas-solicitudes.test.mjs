@@ -236,3 +236,24 @@ test('aceptar una solicitud y salir de Personas no cancela el acceso', { skip: !
   assert.ok(inicial.trashed || !inicial.appProperties.deleTipo);
   sinErrores(p);
 });
+
+for (const cambio of ['archivos internos fuera', 'área fuera']) {
+  test('una solicitud que ha salido de la intranet se puede rechazar sin tocar otros accesos (' + cambio + ')', { skip: !hayFuente }, async t => {
+    const { p, d, inicial, email, raiz, area, internos, admin } = await solicitud(t);
+    const otra = d.archivos.get(d.ids.depo);
+    d.dar(otra.id, email, 'reader');
+    const f = cambio === 'área fuera' ? area : d.archivos.get(internos);
+    f.parents = [d.crear(admin, 'Otro destino', null)];
+    d.tocar(f);
+    await p.click('[data-request][data-accept=""]');
+    await p.click('#ask .primary');
+    await aceptarGestion(p);
+    await aviso(p, 'Solicitud retirada');
+    assert.ok(inicial.trashed || !inicial.appProperties.deleTipo);
+    assert.equal(d.rol(otra, email), 'reader');
+    assert.equal(d.rol(raiz, email), undefined);
+    assert.equal(d.correos.length, 0);
+    await p.waitForSelector('[data-request], #membersLink .count', { state: 'detached' });
+    sinErrores(p);
+  });
+}
