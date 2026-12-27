@@ -349,3 +349,42 @@ for (const [nivel, general] of [['entrega', false], ['tarea', true], ['sección'
       sinErrores(p);
     });
 }
+
+for (const general of [false, true]) {
+  for (const baja of [false, true]) {
+    const objetivo = general ? 'administrar' : 'coordinar';
+    test('dos invitaciones para ' + objetivo + ' buscan las entregas una sola vez ' + (baja ? 'y respetan una baja entre las dos' : 'y dan acceso a ambas personas'),
+      { skip: !hayFuente }, async t => {
+        const { p, d, carpeta, entrega, email, titular } = await promocion(t, general, true);
+        // Quien ya coordina el área conserva su acceso aunque no administre la intranet.
+        const otra = [...d.cuentas.keys()].find(e => e !== email && e !== titular && d.rol(carpeta, e) === 'reader' && !d.rol(entrega, e));
+        assert.ok(otra);
+        await p.fill('#invitePanel .chips input', otra);
+        await p.press('#invitePanel .chips input', 'Enter');
+        const atender = d.atender.bind(d);
+        const desde = d.registro.length, compartidas = [];
+        d.atender = pet => {
+          const respuesta = atender(pet);
+          if (pet.method === 'POST' && new URL(pet.url).pathname.endsWith('/' + entrega.id + '/permissions')) {
+            const actual = JSON.parse(pet.body.toString()).emailAddress;
+            compartidas.push(actual);
+            if (baja && compartidas.length === 1) {
+              d.dar(carpeta.id, actual === email ? otra : email, 'reader');
+              d.tocar(carpeta);
+            }
+          }
+          return respuesta;
+        };
+        await p.click('#invitePanel [type=submit]');
+        await aviso(p, baja ? 'ha cambiado' : '2 personas añadidas', 24000);
+        const lecturas = d.registro.slice(desde).filter(r => r.method === 'GET' && r.q?.includes('retirada'));
+        assert.equal(lecturas.length, 1, 'una búsqueda para el conjunto');
+        assert.equal(compartidas.length, baja ? 1 : 2);
+        for (const e of [email, otra]) {
+          assert.equal(d.rol(entrega, e), d.rol(carpeta, e) === 'writer' ? 'writer' : undefined);
+        }
+        assert.equal(d.rol(entrega, titular), 'writer');
+        sinErrores(p);
+      });
+  }
+}

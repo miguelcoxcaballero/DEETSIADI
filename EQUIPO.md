@@ -358,6 +358,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-80 (alta, `7b89e0c`). Tocar dos veces el borde derecho de Parar. Al acabar la operación se desplazaba Enviar bajo el dedo y se iniciaba otro envío. Conservar la posición de ambos botones. Parar o Escape interrumpen la espera durante las lecturas e indican si queda una escritura por confirmar. Cinco casos en `entradas-parar.js` y nueve tamaños probados con doble pulsación.
 
+- IN-69 (media, parche `repartir-en-grupo` tras IN-68). Invitar a dos personas a coordinar un área o a administrar la intranet volvía a buscar todas las entregas de todos los cursos para la segunda persona. Una consulta compartida por invitación, sin conservar resultados para la siguiente. Se comprueban por separado el rol y la ubicación antes de conceder cada tanda. Cuatro casos en `personas-entregas.test.mjs`, dos con una baja a mitad de la operación.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
