@@ -580,6 +580,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-131 (media, `204338c`). Al dar paso o repetirlo, interrumpir la consulta del recibo y duplicar o retirar el código. Comprobar cerraba la ficha sin avisar. Mantener el aviso correspondiente hasta que se pulse Cerrar. Cuatro casos en `lector-confirmacion`.
 
+- IN-128 (alta, parche `confirmar-el-destino-al-crear-un-subgrupo` tras IN-127). Mientras se crean las secciones de un subgrupo, mover la carpeta, el área o el curso, quitar la coordinación o sustituir el borrador. El último paso aún lo publicaba. Verificar de nuevo el destino antes de confirmar el alta y respetar la que haya terminado otro dispositivo. Ocho casos en `subgrupo-destino`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
