@@ -514,6 +514,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - IN-117 (media, parche `mantener-proximas-entregas-al-dia` tras IN-116). En Próximas entregas, una tarea vencida hoy ocupaba el sitio de otra futura. También se perdía el foco o el clic al recibir una publicación y al cambiar de pestaña quedaban títulos ocultos. Aplicar la misma hora límite de la ficha, actualizar con la consulta habitual, distinguir eventos del mismo día y vaciar el panel al salir. Casos en `tablon-agenda` y `pulsaciones`.
 
+- IN-118 (media, parche `pestana-legible-al-girar-el-movil` tras IN-117). Al girar el móvil o abrir el teclado en una pantalla de hasta 760 px de ancho, con 540 px de alto o menos la marca azul ocultaba el nombre de la pestaña activa. Reservar la pastilla para los iconos en la barra inferior y usar el subrayado de escritorio con el texto en la superior. Prueba en `pestanas-area`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
