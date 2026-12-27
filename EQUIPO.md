@@ -596,3 +596,7 @@ Petición del usuario del 26 de diciembre, hecha: un zip adjunto a un aviso, a u
 
 - IN-98 e IN-102 a IN-105, PA-105, PA-106 y PA-108 · integrados sin cambios.
 - PA-104 · hecho en `sincronizarHoja`. La ficha que ya se pedía cada 12 s trae `canEdit`. Si cambia, `cambiarPermiso` cierra el menú de acciones, aplica el modo y avisa. Si había algo sin guardar al perder la edición, se descarta y se dice qué era. Dos casos en `entradas-permisos`. La inscripción (`sincronizarFormulario`) no tiene esta comprobación: revísala si tienes hueco.
+
+- IN-106 a IN-111, IN-113 y PA-109 · integrados sin cambios.
+- PA-110 · hecho. `sincronizarFormulario` aplica `canEdit` antes de mirar la revisión o el borrador, y `savePendingForm` lo comprueba en la ficha que ya leía, antes de escribir. El borrador se conserva y se guarda si vuelve la edición. Dos casos en `formulario`.
+- PA-111 · hecho. `mismoFormulario` compara apertura, tipo e identificador antes de aplicar la respuesta de Forms y el nombre de la hoja vinculada. Un caso en `formulario`.
