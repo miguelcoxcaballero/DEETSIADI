@@ -16,7 +16,7 @@ async function preparar(t) {
   const titulo = 'Práctica individual';
   return {
     drive, c, persona, otra,
-    asignar: (gente = [persona]) => nuevaTarea(c, { titulo, gente, privada: true }),
+    asignar: (gente = [persona], privada = true) => nuevaTarea(c, { titulo, gente, privada }),
     carpetas: () => personales(drive, titulo).carpetas,
     carpeta: () => personales(drive, titulo).carpetas[0],
     async abrir(opciones = {}) {
@@ -111,3 +111,30 @@ test('retirar la edición de una carpeta actualiza los controles de la entrega a
   assert.equal(await p.locator('#task .panel [data-deliver]:enabled').count(), 1);
   sinErrores(c, p);
 });
+
+
+for (const privada of [true, false]) {
+  test('el último paso del reparto habilita la entrega ' + (privada ? 'privada' : 'visible'), { skip: !hayFuente }, async t => {
+    const { drive, c, persona, asignar, carpeta, abrir } = await preparar(t);
+    drive.fallos.push({
+      cuando: r => r.method === 'PATCH' && r.body?.includes('"lista":"1"'),
+      status: 403, reason: 'insufficientFilePermissions', veces: 1
+    });
+    await asignar([persona], privada);
+    await aviso(c, 'Falta la carpeta');
+    assert.equal(drive.rol(carpeta(), persona), 'writer');
+    assert.notEqual(carpeta().appProperties.lista, '1');
+    const p = await abrir();
+    await sinEdicion(p);
+    assert.match(await p.locator('#task .panel').innerText(), /aún no está lista/);
+    await c.locator('#toast').getByRole('button', { name: 'Reintentar' }).click();
+    await aviso(c, 'Tarea asignada');
+    assert.equal(carpeta().appProperties.lista, '1');
+    await p.waitForSelector('#task .panel [data-attach]:enabled');
+    await p.click('[data-deliver="entregada"]');
+    await p.click('#ask .primary');
+    await aviso(p, 'Entregada.');
+    assert.equal(drive.correos.length, 1);
+    sinErrores(c, p);
+  });
+}

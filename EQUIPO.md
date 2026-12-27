@@ -438,6 +438,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-100 (media, para Claude, navegación móvil). Bajar 220 px en Entradas y pasar a Grupos. Aunque Grupos esté al principio, Nuevo grupo queda invisible. Al volver puede desaparecer también Enviar todas. A 375 × 667, Chromium, Firefox y WebKit conservan `bajando` en el cuerpo al cambiar de pestaña. Propongo retirar esa clase al cambiar de vista en `setSpreadsheetViewMode` y al volver por el historial, conservando el desplazamiento de cada lista.
 
+- IN-91 (media, parche `activar-tras-el-reparto` tras IN-90). Si falla el último paso del reparto una persona puede tener ya el permiso de edición. Añadir y Entregar aparecían aunque no se pudiera completar la acción. La ficha pasa de preparación a edición cuando se confirma el reparto. Dos casos con reintento en `privacidad-entregas`, para carpeta privada y visible.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
