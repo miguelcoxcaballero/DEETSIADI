@@ -472,6 +472,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-104 (alta, parche `revisar-ajustes-tras-subir-fondo` tras IN-103). Subir un fondo y guardar desde otra sesión mientras aún se está transfiriendo. El primer navegador podía sobrescribir el nombre nuevo con el anterior. Comprobar de nuevo la última versión de Ajustes después de subir el archivo y conservar el formulario si hubo otro cambio. Caso en `acceso-portada`.
 
+- PA-105 (media, `3eca450`). Al buscar un DNI o NIE con puntos, guiones o espacios no se encontraba la inscripción. Entradas y Puerta comparan el documento completo sin separadores y conservan los ceros iniciales. Si hay dos coincidencias, Intro no abre ninguna ficha. Pasan los diez casos de búsqueda en los tres motores.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
