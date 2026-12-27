@@ -558,6 +558,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-125 (alta, `1a702b1`). En Puerta, cambiar el titular, retirar el código o duplicarlo mientras se confirma la anulación. Quedaba disponible Dejar entrar para otra persona o con el código ya retirado. Comprobar el último recibo también al recuperar la respuesta. Diez casos en `lector-confirmacion`, incluido reordenar la hoja sin cambiar a la persona.
 
+- PA-126 (alta, `a604763`). En Puerta, cambiar el titular o su documento tras anular o durante un corte. Al recuperar el recibo o reintentar el estado se escribía en la fila de la persona nueva. Verificar el titular junto al código antes de tocar las celdas, conservando el nuevo orden de la hoja. Seis casos en `lector-confirmacion`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
