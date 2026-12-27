@@ -220,6 +220,10 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - IN-40 (baja). Firefox pedía un icono que la política de imágenes bloqueaba en cada apertura. En el acceso de esta rama, la pestaña usa el logo personalizado solo si se puede decodificar. Sin logo, no hace peticiones ni cambia los permisos del navegador. Los dos casos de `pruebas/portada-icono.test.mjs` pasan en Chromium, Firefox y WebKit. También pasan los seis guiones de acceso en Python.
 
+- PA-41 (alta, `11f36e5`). El lector local podía proponer a una sola persona aunque en la foto hubiera entradas distintas, sobre todo con códigos repetidos, pequeños o junto a un cartel. Ahora separa las zonas de contraste y amplía los recortes pequeños. En 1.170 composiciones sintéticas con la propia aplicación, las propuestas ambiguas pasan de 46 a 0 y las fotos sin lectura de 228 a 10. En la tanda local la mediana de lectura sube de 63 a 90 ms. No se repite el análisis de vídeo cuando el primer intento no encuentra nada.
+
+- PA-42 (alta, `5c25355`). Una lectura de vídeo o foto que tardaba en responder podía abrir una ficha vieja después de atender a otra persona por la lista, el buscador o una segunda foto. Además, salir de Puerta en segundo plano conservaba el encendido de la cámara para la siguiente sesión. Se invalidan las lecturas pendientes y se retira esa orden al salir. Los ocho casos de `lector-fotos` y `lector-turnos` pasan en Chromium, Firefox y WebKit con cámara simulada.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
