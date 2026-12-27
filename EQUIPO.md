@@ -362,6 +362,12 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-70 (alta, parche `bajas-en-su-carpeta` tras IN-69). Mover un archivo o una carpeta fuera de la intranet mientras se retiran los permisos de una persona, también al rechazar una solicitud. La baja seguía afectando a ese destino. Se revisan de nuevo el elemento y sus carpetas superiores solo si hay un permiso que retirar. Seis casos en `personas-bajas.test.mjs`, 62 de 62 con permisos, roles, solicitudes y personas.
 
+- PA-81 (alta, `a943bb4`). Cambiar el diseño en otro dispositivo y denegar la lectura del nuevo archivo. Una copia anterior aún podía llegar al PDF o al correo. Si la lectura falla solo se reutiliza una copia ante un fallo temporal y con cuenta, ubicación, permiso y versión comprobados. Dieciséis casos de vigencia y edición compartida en tres navegadores.
+
+- PA-82 (alta, `3f7eb3d`). Antes de crear la primera carpeta de entradas, mover la hoja, mandarla a la papelera o estrenar un diseño desde otro dispositivo mientras se abre el lote. Se comprueba también entonces la hoja y su carpeta antes de emitir. Seis casos nuevos en `entradas-origen.js`, sin códigos ni envíos en los seis.
+
+- IN-71 (alta, parche `revisar-retirada` tras IN-70). Al quitar la coordinación, mover una entrega o su tarea mientras Drive devuelve los permisos podía afectar a la carpeta trasladada. También se ignoraba una promoción nueva durante esa lectura. Se comprueban la ruta y el rol después de leer cada tanda. Las entregas en la papelera de la intranet se siguen revisando por si se restauran. Seis casos en `personas-entregas.test.mjs`, 86 de 86 con el resto de permisos.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.

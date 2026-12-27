@@ -264,27 +264,32 @@ for (const general of [false, true]) {
   }
 }
 
+async function retirada(t, general) {
+  const m = await montar();
+  t.after(() => m.cerrar());
+  const d = m.drive, raiz = d.archivos.get(d.ids.raiz), area = d.archivos.get(d.ids.comu);
+  const admin = raiz.permisos.find(r => r.role === 'owner').email;
+  const [email, titular] = raiz.permisos.filter(r => r.role === 'reader' && d.rol(area, r.email) === 'reader').map(r => r.email);
+  const origen = general ? raiz : area;
+  origen.app.add(admin);
+  d.dar(origen.id, email, 'writer');
+  const p = await m.entrar(admin);
+  await abrirArea(p, 'comu', 'Tareas');
+  await nuevaTarea(p, { titulo: 'Revisión', gente: [titular], avisar: false });
+  await aviso(p, 'Tarea asignada');
+  const entregas = masEntregas(d, personales(d, 'Revisión').carpetas[0], titular, admin, 7);
+  for (const f of entregas) d.dar(f.id, email, 'writer');
+  if (general) await p.click('#membersLink');
+  else await p.click('#classHead [data-tab=Personas]');
+  await p.click('[data-person="' + email + '"][data-leader="1"]');
+  await p.click('#popMenu button:has-text("Pasar a miembro")');
+  return { p, d, origen, entregas, email, titular, admin };
+}
+
 for (const general of [false, true]) {
   test('si se devuelve la ' + (general ? 'administración' : 'coordinación') + ' no se sigue quitando el acceso de las entregas',
     { skip: !hayFuente }, async t => {
-      const m = await montar();
-      t.after(() => m.cerrar());
-      const d = m.drive, raiz = d.archivos.get(d.ids.raiz), area = d.archivos.get(d.ids.comu);
-      const admin = raiz.permisos.find(r => r.role === 'owner').email;
-      const [email, titular] = raiz.permisos.filter(r => r.role === 'reader' && d.rol(area, r.email) === 'reader').map(r => r.email);
-      const origen = general ? raiz : area;
-      origen.app.add(admin);
-      d.dar(origen.id, email, 'writer');
-      const p = await m.entrar(admin);
-      await abrirArea(p, 'comu', 'Tareas');
-      await nuevaTarea(p, { titulo: 'Revisión', gente: [titular], avisar: false });
-      await aviso(p, 'Tarea asignada');
-      const entregas = masEntregas(d, personales(d, 'Revisión').carpetas[0], titular, admin, 7);
-      for (const f of entregas) d.dar(f.id, email, 'writer');
-      if (general) await p.click('#membersLink');
-      else await p.click('#classHead [data-tab=Personas]');
-      await p.click('[data-person="' + email + '"][data-leader="1"]');
-      await p.click('#popMenu button:has-text("Pasar a miembro")');
+      const { p, d, origen, entregas, email, titular } = await retirada(t, general);
       const atender = d.atender.bind(d);
       let quitadas = 0;
       d.atender = pet => {
@@ -387,4 +392,55 @@ for (const general of [false, true]) {
         sinErrores(p);
       });
   }
+}
+
+for (const [nivel, general] of [['entrega', false], ['tarea', true], ['papelera', true], ['rol', false]]) {
+  const caso = nivel === 'papelera' ? 'incluye entregas restaurables' :
+    nivel === 'rol' ? 'respeta la coordinación devuelta al leer permisos' :
+    'deja intacta la ' + nivel + ' trasladada y retira el resto';
+  test('al pasar a miembro se comprueba cada tanda y ' + caso, { skip: !hayFuente }, async t => {
+    const { p, d, origen, entregas, email, titular, admin } = await retirada(t, general);
+    const fuera = d.crear(admin, 'Carpeta externa', null);
+    const objetivo = entregas[0], tarea = d.archivos.get(objetivo.parents[0]);
+    if (nivel === 'papelera') {
+      objetivo.trashed = true;
+      tarea.trashed = true;
+    }
+    const atender = d.atender.bind(d), retiradas = [];
+    let leida = false;
+    d.atender = pet => {
+      const url = new URL(pet.url), respuesta = atender(pet);
+      if (!leida && pet.method === 'GET' && url.pathname.endsWith('/' + objetivo.id + '/permissions')) {
+        leida = true;
+        assert.equal(d.rol(origen, email), 'reader');
+        if (nivel === 'rol') {
+          d.dar(origen.id, email, 'writer');
+          d.tocar(origen);
+        } else if (nivel !== 'papelera') {
+          const movida = nivel === 'entrega' ? objetivo : tarea;
+          movida.parents = [fuera];
+          d.tocar(movida);
+        }
+      }
+      if (pet.method === 'DELETE') {
+        const f = entregas.find(x => url.pathname.includes('/' + x.id + '/permissions/'));
+        if (f) retiradas.push(f.id);
+      }
+      return respuesta;
+    };
+    await p.click('#ask .primary');
+    await p.waitForFunction(() => /ya es miembro|ha cambiado/.test(document.querySelector('#toast').textContent), null, { timeout: 24000 });
+    assert.ok(leida);
+    const esperadas = nivel === 'rol' ? [] : nivel === 'papelera' ? entregas : entregas.slice(1);
+    assert.deepEqual(retiradas.sort(), esperadas.map(f => f.id).sort());
+    for (const f of entregas) {
+      assert.equal(d.rol(f, email), esperadas.includes(f) ? undefined : 'writer');
+      assert.equal(d.rol(f, titular), 'writer');
+    }
+    const aviso = await p.locator('#toast').textContent();
+    if (nivel === 'rol') assert.match(aviso, /ha cambiado/);
+    else if (nivel === 'papelera') assert.doesNotMatch(aviso, /no se ha podido/);
+    else assert.match(aviso, /1 carpeta/);
+    sinErrores(p);
+  });
 }
