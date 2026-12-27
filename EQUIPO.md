@@ -346,6 +346,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-78 (media, `45c3f6d`). Dejar sin respuesta la primera descarga del generador de PDF, del QR o del lector. Se bloqueaba el envío o seguía la cámara encendida. Tras 15 segundos se puede reintentar sin esperar la descarga anterior. Tres casos en `entradas-librerias.js`.
 
+- IN-65 (alta, parche `retirada-vigente` tras IN-64). Al quitar la coordinación de un área o la administración, devolverla desde otro dispositivo mientras se retiran los primeros tres accesos a entregas. Se seguían retirando los demás. Comprobar el rol por área en cada tanda y avisar si ha cambiado. Dos casos en `personas-entregas.test.mjs`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.

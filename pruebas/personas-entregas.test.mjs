@@ -263,3 +263,50 @@ for (const general of [false, true]) {
       });
   }
 }
+
+for (const general of [false, true]) {
+  test('si se devuelve la ' + (general ? 'administración' : 'coordinación') + ' no se sigue quitando el acceso de las entregas',
+    { skip: !hayFuente }, async t => {
+      const m = await montar();
+      t.after(() => m.cerrar());
+      const d = m.drive, raiz = d.archivos.get(d.ids.raiz), area = d.archivos.get(d.ids.comu);
+      const admin = raiz.permisos.find(r => r.role === 'owner').email;
+      const [email, titular] = raiz.permisos.filter(r => r.role === 'reader' && d.rol(area, r.email) === 'reader').map(r => r.email);
+      const origen = general ? raiz : area;
+      origen.app.add(admin);
+      d.dar(origen.id, email, 'writer');
+      const p = await m.entrar(admin);
+      await abrirArea(p, 'comu', 'Tareas');
+      await nuevaTarea(p, { titulo: 'Revisión', gente: [titular], avisar: false });
+      await aviso(p, 'Tarea asignada');
+      const entregas = masEntregas(d, personales(d, 'Revisión').carpetas[0], titular, admin, 7);
+      for (const f of entregas) d.dar(f.id, email, 'writer');
+      if (general) await p.click('#membersLink');
+      else await p.click('#classHead [data-tab=Personas]');
+      await p.click('[data-person="' + email + '"][data-leader="1"]');
+      await p.click('#popMenu button:has-text("Pasar a miembro")');
+      const atender = d.atender.bind(d);
+      let quitadas = 0;
+      d.atender = pet => {
+        const url = new URL(pet.url), respuesta = atender(pet);
+        if (pet.method === 'DELETE' && entregas.some(f => url.pathname.includes('/' + f.id + '/permissions/'))) {
+          if (++quitadas === 3) {
+            assert.equal(d.rol(origen, email), 'reader');
+            // Se completa una promoción en otra cuenta después de la primera tanda.
+            d.dar(origen.id, email, 'writer');
+            d.tocar(origen);
+            for (const f of entregas) d.dar(f.id, email, 'writer');
+          }
+        }
+        return respuesta;
+      };
+      await p.click('#ask .primary');
+      await p.waitForFunction(() => /ya es miembro|ha cambiado/.test(document.querySelector('#toast').textContent), null, { timeout: 24000 });
+      assert.equal(quitadas, 3);
+      assert.equal(d.rol(origen, email), 'writer');
+      assert.ok(entregas.every(f => d.rol(f, email) === 'writer' && d.rol(f, titular) === 'writer'));
+      assert.match(await p.locator('#toast').textContent(), /ha cambiado/);
+      assert.equal(d.correos.length, 0);
+      sinErrores(p);
+    });
+}
