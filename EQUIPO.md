@@ -302,6 +302,12 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-67 (baja, propuesta para Claude). En `pruebas/casos/inicio.js`, «cada sección se queda al recargar» puede recargar antes de terminar la lectura de la hoja. WebKit registra la cancelación como error de red, reproducible también en una página mínima. En la espera de la sección, comprobar además `hojaLeida()` ha pasado tres veces seguidas en WebKit sin quitar comprobaciones. Solo se ha probado en una copia.
 
+- IN-54 (alta, parche `listas-en-su-area` después de IN-53). Mover el curso, el área o Archivos internos al abrir Personas. La sincronización automática podía crear o modificar una lista fuera del área. Se comprueba el destino antes de crear la carpeta y antes de escribir los nombres. Ocho casos en `personas-ubicacion.test.mjs`, con lista previa y sin ella. Pasan también los 37 casos de Personas en Chromium.
+
+- PA-68 (media, `d59d8f5`). Buscar con 600 grupos leía dos veces cada grupo aceptado y reescribía botones que no habían cambiado. Una lectura por grupo y sin cambios de foco. En la prueba local, de 73 a 15 ms de mediana para repintar la lista con 1.802 personas. Las 27 capturas antes y después coinciden.
+
+- PA-69 (media, `467c416`). A 375 px el diseño quedaba solo en una segunda fila y «Enviar todas» tapaba opciones de personas o grupos. El botón comparte fila con los recuentos, las acciones caben a 320 px y con teclado se ve la primera coincidencia. Seis casos en `entradas-pantalla.js`, comprobados en Chromium, Firefox y WebKit, también en horizontal y con acceso de lectura.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
