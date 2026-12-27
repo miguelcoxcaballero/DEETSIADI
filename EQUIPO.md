@@ -560,6 +560,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-126 (alta, `a604763`). En Puerta, cambiar el titular o su documento tras anular o durante un corte. Al recuperar el recibo o reintentar el estado se escribía en la fila de la persona nueva. Verificar el titular junto al código antes de tocar las celdas, conservando el nuevo orden de la hoja. Seis casos en `lector-confirmacion`.
 
+- IN-124 (alta, parche `confirmar-el-catalogo-sin-adjuntos` tras IN-123). Cambiar solo el nombre de la intranet o retirar un área. Al leer la última versión se podían perder permisos en la raíz, mover las carpetas o guardar cambios desde otro dispositivo. Se seguía publicando con el destino o la versión anteriores. Comprobar el catálogo, las carpetas y el acceso justo antes de escribir. Cinco casos en `ajustes-permisos`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
