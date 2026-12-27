@@ -172,3 +172,39 @@ test('la versión interna que se ha revisado admite entregas', { skip: !hayFuent
   assert.deepEqual(historial(), ['entregada']);
   sinErrores(a);
 });
+
+// Con una red lenta el tablón puede leer la nueva tarea antes de que
+// termine la comprobación de la entrega que acabamos de confirmar.
+for (const momento of ['antes de consultar', 'con la respuesta en camino']) {
+  test('cambiar el enunciado ' + momento + ' no confirma la entrega anterior', { skip: !hayFuente }, async t => {
+    const post = d.archivos.get(carpeta.appProperties.post);
+    const copia = { ...post };
+    t.after(() => d.archivos.set(post.id, copia));
+    const a = await abrir(t, false, true);
+    const correccion = 'Preparar el aula nueva';
+    const cambiar = () => {
+      post.contenido = Buffer.from(post.contenido.toString().replace('Preparar el aula', correccion));
+      d.tocar(post);
+    };
+    await a.evaluate(id => {
+      const pedir = window.fetch;
+      window.fetch = async (...args) => {
+        const respuesta = await pedir(...args);
+        const q = new URL(respuesta.url).searchParams.get('q');
+        if (q?.includes(id) && q.includes('deleItem') && !window.continuarEntrega)
+          await new Promise(resolve => { window.continuarEntrega = resolve; });
+        return respuesta;
+      };
+    }, carpeta.id);
+    if (momento === 'antes de consultar') cambiar();
+    await a.click('#ask .primary');
+    await a.waitForFunction(() => window.continuarEntrega);
+    if (momento !== 'antes de consultar') cambiar();
+    await a.waitForSelector('#task h1:has-text("' + correccion + '")');
+    await a.evaluate(() => window.continuarEntrega());
+    await a.waitForFunction(() => /Entregada\.|ha cambiado/i.test(document.querySelector('#toast:popover-open')?.textContent || ''));
+    assert.deepEqual(historial(), []);
+    assert.match(await a.locator('#toast').textContent(), /ha cambiado/);
+    sinErrores(a);
+  });
+}

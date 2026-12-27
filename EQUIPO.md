@@ -448,6 +448,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-93 (alta, parche `mantener-ediciones-y-papelera` tras IN-92). Compartir el original en Drive podía sacar una tarea de la papelera o deshacer su última edición. Las marcas nuevas se vinculan a la revisión del contenido o, si no está disponible, a su fecha de modificación. Se siguen leyendo y restaurando las marcas anteriores. Cinco casos en `publicaciones-drive`.
 
+- IN-94 (alta, parche `confirmar-la-tarea-revisada` tras IN-93). Cambiar el enunciado al confirmar una entrega mientras se actualiza el tablón. Se comparaba la nueva tarea consigo misma. Al confirmar se conserva el enunciado visto y se contrasta con Drive y con la actualización local. Dos casos en `entregas-confirmar`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
