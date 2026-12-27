@@ -592,6 +592,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - IN-131 (alta, parche `separar-las-entregas-por-tarea-y-persona` tras IN-130). Mover en Drive una carpeta personal o un justificante a otra tarea. Se podían mostrar sus archivos, contar una entrega ajena o conceder acceso al repetir el reparto. Comprobar la tarea y la persona antes de vincular los datos, sin modificar la carpeta trasladada. Casos en `entregas-correspondencia`.
 
+- PA-134 (alta, `c569e3c`). Si se pulsaba Parar mientras Google renovaba el acceso o pedía esperar por cuota, aún se podían escribir códigos, subir el PDF o avisar a alguien. Aplicar PA-130 a cada escritura del envío. Al parar un reenvío, recuperar el permiso retirado sin repetir el aviso. Anotar lo ya enviado si la hoja sigue abierta. Casos en `entradas-destino`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
