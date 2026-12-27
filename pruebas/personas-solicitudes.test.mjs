@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { montar, hayFuente } from './montaje.mjs';
-import { aceptarGestion, aviso, sinErrores } from './ayuda.mjs';
+import { abrirArea, aceptarGestion, aviso, sinErrores } from './ayuda.mjs';
 
 async function solicitud(t, doble = false) {
   const m = await montar();
@@ -23,7 +23,7 @@ async function solicitud(t, doble = false) {
   await p.waitForSelector('#membersLink .count');
   await p.click('#membersLink');
   await p.waitForSelector('[data-request]');
-  return { p, d, inicial, email, raiz, area, pedir, segunda };
+  return { m, p, d, inicial, email, raiz, area, pedir, segunda, internos, admin, coordina };
 }
 
 for (const cambio of ['rechazada', 'aceptada', 'sustituida', 'modificada', 'duplicada', 'con acceso previo']) {
@@ -88,4 +88,137 @@ for (const aceptar of [true, false]) {
     await p.waitForSelector('[data-request], #membersLink .count', { state: 'detached' });
     sinErrores(p);
   });
+}
+
+
+for (const cambio of ['curso fuera', 'área fuera', 'archivos internos fuera', 'otra área', 'área en papelera', 'sin invitación']) {
+  test('la solicitud no concede acceso si cambia la invitación al confirmar (' + cambio + ')',
+    { skip: !hayFuente }, async t => {
+      const { p, d, inicial, email, raiz, area, internos, admin } = await solicitud(t);
+      await p.click('[data-request][data-accept="1"]');
+      await p.waitForSelector('#manageAccess[open]');
+      const dir = d.archivos.get(internos), curso = d.archivos.get(d.ids.curso);
+      const fuera = d.crear(admin, 'Otro destino', null);
+      const f = cambio === 'curso fuera' ? curso : cambio.includes('área') && cambio !== 'otra área' ? area : dir;
+      if (cambio === 'sin invitación') area.permisos = area.permisos.filter(r => r.email !== email);
+      else if (cambio === 'área en papelera') area.trashed = true;
+      else f.parents = [cambio === 'otra área' ? d.ids.depo : fuera];
+      d.tocar(cambio === 'sin invitación' ? area : f);
+      await aceptarGestion(p);
+      await p.waitForSelector('#people.working', { state: 'detached', timeout: 16000 });
+      assert.equal(d.rol(raiz, email), undefined);
+      assert.equal(d.correos.length, 0);
+      assert.equal(inicial.version, 1);
+      assert.ok(!inicial.trashed);
+      sinErrores(p);
+    });
+}
+
+test('quitar a alguien del área retira su solicitud pendiente sin borrar la de otra coordinación',
+  { skip: !hayFuente }, async t => {
+    const { m, p, d, inicial, email, raiz, area, coordina } = await solicitud(t);
+    const otra = d.archivos.get(d.ids.depo);
+    const responsable = otra.permisos.find(r => r.role === 'owner').email;
+    d.dar(otra.id, email, 'reader');
+    const internos = d.crear(responsable, 'Archivos internos', otra.id, { appProperties: { intranetData: 'v1' } });
+    const mantener = d.archivos.get(d.crear(responsable, 'Alta pendiente.json', internos, {
+      mimeType: 'application/json', contenido: Buffer.from('{}'), appProperties: { ...inicial.appProperties }
+    }));
+    const c = await m.entrar(coordina);
+    await abrirArea(c, 'comu', 'Personas');
+    await c.click('[data-person="' + email + '"]');
+    await c.click('#popMenu .danger');
+    await c.click('#ask .primary');
+    await aceptarGestion(c);
+    await aviso(c, 'ya no está en el área');
+    assert.equal(d.rol(area, email), undefined);
+    assert.equal(d.rol(otra, email), 'reader');
+    assert.equal(d.rol(raiz, email), undefined);
+    assert.equal(d.correos.length, 0);
+    assert.equal(mantener.version, 1);
+    assert.ok(!mantener.trashed);
+    assert.ok(inicial.trashed || !inicial.appProperties.deleTipo);
+    sinErrores(p, c);
+  });
+
+test('dos áreas pueden respaldar una misma alta y la administración solo ve una fila',
+  { skip: !hayFuente }, async t => {
+    const { m, p, d, inicial, email, raiz, coordina } = await solicitud(t);
+    const otra = d.archivos.get(d.ids.depo);
+    d.dar(otra.id, coordina, 'writer');
+    const c = await m.entrar(coordina);
+    await abrirArea(c, 'depo', 'Personas');
+    await c.click('[data-people=invite]:not([data-leader="1"])');
+    await c.fill('#invitePanel .chips input', email);
+    await c.press('#invitePanel .chips input', 'Enter');
+    await c.click('#invitePanel [type=submit]');
+    await aceptarGestion(c);
+    await aviso(c, 'cuando la administración acepte');
+    const altas = [...d.archivos.values()].filter(f => f.appProperties.deleTipo === 'alta' && !f.trashed);
+    assert.equal(altas.length, 2);
+    const segunda = altas.find(f => f.id !== inicial.id);
+    assert.deepEqual(d.archivos.get(segunda.parents[0]).parents, [otra.id]);
+    assert.equal(d.rol(otra, email), 'reader');
+    assert.equal(d.rol(raiz, email), undefined);
+    assert.equal(d.correos.length, 1);
+    await p.reload();
+    await p.waitForSelector('#membersLink .count');
+    await p.waitForSelector('[data-request]');
+    assert.equal(await p.locator('[data-request][data-accept="1"]').count(), 1);
+    await p.click('[data-request][data-accept="1"]');
+    await aceptarGestion(p);
+    await aviso(p, 'Acceso concedido');
+    assert.equal(d.rol(raiz, email), 'reader');
+    assert.equal(d.correos.length, 2);
+    for (const f of altas) assert.ok(f.trashed || !f.appProperties.deleTipo);
+    sinErrores(p, c);
+  });
+
+test('rechazar una invitación retirada fuera de la intranet no quita el acceso directo a otra área',
+  { skip: !hayFuente }, async t => {
+    const { p, d, area, raiz, inicial, email } = await solicitud(t);
+    const otra = d.archivos.get(d.ids.depo);
+    d.dar(otra.id, email, 'reader');
+    area.permisos = area.permisos.filter(r => r.email !== email);
+    d.tocar(area);
+    await p.click('[data-request][data-accept=""]');
+    await p.click('#ask .primary');
+    await aceptarGestion(p);
+    await p.waitForSelector('#people.working', { state: 'detached', timeout: 16000 });
+    assert.equal(d.rol(otra, email), 'reader');
+    assert.equal(d.rol(raiz, email), undefined);
+    assert.equal(d.correos.length, 0);
+    assert.ok(inicial.trashed || !inicial.appProperties.deleTipo);
+    await aviso(p, 'Solicitud retirada');
+    sinErrores(p);
+  });
+
+for (const aceptar of [true, false]) {
+  test('una aprobación mientras se comprueba el área prevalece al ' + (aceptar ? 'aceptar' : 'rechazar'),
+    { skip: !hayFuente }, async t => {
+      const { p, d, area, raiz, inicial, email } = await solicitud(t);
+      await p.click(aceptar ? '[data-request][data-accept="1"]' : '[data-request][data-accept=""]');
+      if (!aceptar) await p.click('#ask .primary');
+      await p.waitForSelector('#manageAccess[open]');
+      const atender = d.atender.bind(d);
+      let resuelta = false;
+      d.atender = pet => {
+        const resultado = atender(pet);
+        if (!resuelta && pet.method === 'GET' && new URL(pet.url).pathname.endsWith('/' + area.id + '/permissions')) {
+          d.dar(raiz.id, email, 'reader');
+          inicial.trashed = true;
+          d.tocar(inicial);
+          resuelta = true;
+        }
+        return resultado;
+      };
+      await aceptarGestion(p);
+      await p.waitForSelector('#people.working', { state: 'detached', timeout: 16000 });
+      assert.ok(resuelta);
+      assert.equal(d.rol(raiz, email), 'reader');
+      assert.ok(area.permisos.some(r => r.email === email && r.role === 'reader'));
+      assert.equal(d.correos.length, 0);
+      await aviso(p, 'ya está resuelta');
+      sinErrores(p);
+    });
 }

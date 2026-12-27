@@ -308,6 +308,10 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-69 (media, `467c416`). A 375 px el diseño quedaba solo en una segunda fila y «Enviar todas» tapaba opciones de personas o grupos. El botón comparte fila con los recuentos, las acciones caben a 320 px y con teclado se ve la primera coincidencia. Seis casos en `entradas-pantalla.js`, comprobados en Chromium, Firefox y WebKit, también en horizontal y con acceso de lectura.
 
+- IN-55 (alta, parche `invitaciones-por-area` después de IN-54). Retirar la invitación desde un área dejaba el alta abierta y se podía conceder acceso sin invitación. Dos áreas tampoco podían mantener solicitudes independientes para la misma persona. Cada área conserva la suya y en Miembros se resuelven juntas en una sola fila. Se comprueban carpeta, invitación y decisión de la otra administración antes de actuar. Rechazar un alta ya retirada conserva los permisos de las demás áreas. Veinte casos en `personas-solicitudes.test.mjs` en los tres motores.
+
+- PA-70 (media, `97d6bb2`). Incluir dos veces un grupo en un lote duplicaba sus entradas. Una descarga de 600 grupos pasaba por 1050 grupos y preparaba 4502 fichas. Se visita cada grupo una vez por lectura, se respeta el orden pedido y se comprueban los códigos de toda la hoja, incluidos los que todavía no se pueden emitir. Cuatro casos en `entradas-lote.js`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
