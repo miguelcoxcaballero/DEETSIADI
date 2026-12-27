@@ -524,6 +524,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-114 (alta, `a2af81c`). En Puerta, cambiar el titular durante la entrada y cortar la conexión al rectificar. El nuevo titular aparecía dentro y se perdía la comprobación. Mostrar «Sin confirmar» y conservar la marca original para corregir solo ese acceso al recuperar la edición. Ocho casos en `lector-confirmacion`, incluida otra puerta con un acceso posterior.
 
+- IN-120 (media, parche `conservar-el-filtro-de-area` tras IN-119). En Tareas o Calendario, elegir un área con el teclado o recibir una publicación con el selector abierto. Al rehacer la lista se perdía el foco. Conservar el selector y actualizar solo sus opciones si cambian las áreas disponibles. Casos en `filtro-area`, incluida la retirada del área elegida.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
