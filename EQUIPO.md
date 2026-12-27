@@ -334,6 +334,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-75 (media, 337cd30). En Puerta, apagar la cámara en horizontal desplazaba Buscar y escondía la primera fila tras el menú. Cámara y recuento comparten el mismo espacio, el acceso a la foto queda junto a Buscar y en vertical se ha ajustado el contador para pantallas bajas. Prueba táctil en `lector-pantallas.js`.
 
+- IN-62 (alta, parche `retomar-alta` tras IN-61). En Miembros, aprobar el regreso de alguien con tareas antiguas y aceptar el permiso de Google durante la recuperación de una entrega. Como el alta ya estaba resuelta, la entrega quedaba sin abrir. Ahora se comprueban el identificador y el rol y se continúa sin mandar otro correo. Si Drive deniega una carpeta, se avisa. Tres casos más en `personas-regreso.test.mjs`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.

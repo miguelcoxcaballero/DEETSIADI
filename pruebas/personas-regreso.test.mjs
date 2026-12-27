@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { montar, hayFuente } from './montaje.mjs';
-import { abrirArea, aviso, nuevaTarea, personales, sinErrores } from './ayuda.mjs';
+import { abrirArea, aviso, aceptarGestion, nuevaTarea, personales, sinErrores } from './ayuda.mjs';
 
 function quitar(d, carpeta, email) {
   carpeta.permisos = carpeta.permisos.filter(r => r.email !== email);
@@ -119,5 +119,46 @@ test('si la baja llega en plena recuperación no se abren las carpetas restantes
     assert.ok(intentos >= 1 && intentos <= 3, 'solo las que estaban en curso');
     assert.match(await p.locator('#toast').textContent(), /ha cambiado/);
     assert.ok(entregas.every(f => !d.rol(f, email)));
+    sinErrores(p);
+  });
+
+for (const baja of [false, true]) {
+  test('autorizar Google al recuperar las entregas de un alta ' + (baja
+    ? 'no devuelve el acceso si la administración cambió de decisión'
+    : 'recupera la carpeta pendiente sin duplicar la invitación'),
+  { skip: !hayFuente }, async t => {
+    const { p, d, area, raiz, email, entregas: [carpeta] } = await regreso(t, 'solicitud');
+    carpeta.app.clear();
+    await p.click('[data-request][data-accept="1"]');
+    await p.waitForSelector('#manageAccess[open]', { timeout: 18000 });
+    assert.equal(d.rol(raiz, email), 'reader');
+    assert.equal(d.rol(carpeta, email), undefined);
+    assert.equal(d.correos.length, 1);
+    if (baja) {
+      quitar(d, raiz, email);
+      quitar(d, area, email);
+    }
+    await aceptarGestion(p);
+    await p.waitForFunction(() => /resuelta|Acceso concedido|ha cambiado/.test(document.querySelector('#toast').textContent));
+    assert.equal(d.rol(raiz, email), baja ? undefined : 'reader');
+    assert.equal(d.rol(carpeta, email), baja ? undefined : 'writer');
+    assert.equal(d.correos.length, 1);
+    assert.match(await p.locator('#toast').textContent(), baja ? /ha cambiado/ : /Acceso concedido/);
+    sinErrores(p);
+  });
+}
+
+test('aceptar el alta avisa si Drive impide recuperar una carpeta personal',
+  { skip: !hayFuente }, async t => {
+    const { p, d, raiz, email, entregas: [carpeta] } = await regreso(t, 'solicitud');
+    d.fallos.push({ cuando: r => r.method === 'POST' && r.ruta === '/files/' + carpeta.id + '/permissions',
+      status: 403, reason: 'insufficientFilePermissions', veces: 1 });
+    await p.click('[data-request][data-accept="1"]');
+    await aviso(p, 'Acceso concedido');
+    assert.equal(d.rol(raiz, email), 'reader');
+    assert.equal(d.rol(carpeta, email), undefined);
+    assert.equal(d.correos.length, 1);
+    assert.match(await p.locator('#toast').textContent(), /1 carpeta/);
+    assert.equal(await p.isVisible('#manageAccess'), false);
     sinErrores(p);
   });
