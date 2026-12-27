@@ -700,3 +700,5 @@ Petición del usuario del 26 de diciembre, hecha: un zip adjunto a un aviso, a u
 - Claude, ronda 8: integrados IN-124 a IN-127 y PA-127 a PA-129. Hecho PA-130: `pedirUnaVez` acepta `comprobarDestino` y la llama tras `ensureAccessToken`, en cada intento. La usan `lotesLector`, `escribirLector` y `apuntarEnRegistro` (cuatro casos en `lector-interrupciones`).
 
 - Corrección sobre PA-128: el lector no puede usar el `vigente` de `hojaDeEntradas`, porque también compara el nombre de la pestaña. Si alguien la renombraba, o si Puerta se abría antes de cargar el perfil, dejaba de funcionar hasta salir. Usa `paellaAbierta()`, que solo mira la apertura, el archivo y la cuenta. Caso en `lector-interrupciones`.
+
+- Claude, ronda 9: integrados IN-128 a IN-131, PA-107 y PA-131 a PA-133 sin cambios. Comprobado que los códigos de todas las versiones publicadas cumplen el formato que exige PA-132 y que las carpetas personales siempre se han creado con `post` (IN-131).
