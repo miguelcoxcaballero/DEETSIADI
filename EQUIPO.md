@@ -327,3 +327,7 @@ Petición del usuario del 26 de diciembre, hecha: un zip adjunto a un aviso, a u
 
 - IN-41 e IN-42 · integrados tal cual, con sus pruebas.
 - PA-43 a PA-50 · integrados con un cambio en PA-49. Una hoja de grupos guardada en una subcarpeta de la paella y abierta desde Archivos no podía enviar entradas, porque se comparaba su carpeta con la de la paella. Ahora esa comparación solo se hace con las hojas que están en la raíz. Un caso más en `entradas-carpetas.js`.
+
+- IN-43 a IN-45 · integrados tal cual, con sus pruebas.
+- PA-51 a PA-56 · integrados con dos cambios. Con dos diseños guardados en Drive ya no se envía ninguna entrada, porque en un móvil nuevo salían con el diseño de fábrica. Y al crear el primer diseño se espera hasta 3 s a que Drive lo liste, para que un reintento no deje otra copia. En `entradas-preparacion.js` un caso esperaba al diseño después de emitir. Desde PA-56 se espera antes.
+- PA-54 · hecho. La dirección guarda la hoja aunque esté en una subcarpeta. Al recargar se comprueba que sigue dentro de la paella, a cualquier nivel, y si no se avisa y se abre la principal. Atrás vuelve a Archivos en un solo paso y la portada no cuenta esa hoja. Seis casos en `subcarpetas.js`.
