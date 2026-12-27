@@ -292,6 +292,12 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-51 (media). Si el teclado se superpone sin reducir la altura de la página, al escribir quedaban fuera de pantalla el campo, «Continuar» y el aviso. En un teléfono de 320 × 568, dejar 256 px visibles y desplazar la vista 134 px. El acceso sigue el espacio visible, limita el ancho de los logos apaisados y recupera su distribución al cerrar el teclado. El zoom sigue funcionando. Se cubren el desplazamiento y la rotación con el teclado simulado en `pruebas/acceso_pantallas.py`, también en Firefox y WebKit.
 
+- IN-52 (alta, parche `comprobar-area-personas` sobre `83530e1`). En Personas, invitar o cambiar un rol y mover el curso, el área o el subgrupo mientras Google pide permiso. Se podía cambiar el acceso en el destino anterior. El parche comprueba la cuenta, la ruta y la facultad de compartir también al volver de Google. Seis casos en `personas-destino.test.mjs`, sin avisos ni cambios de acceso si la carpeta ha salido de su sitio.
+
+- PA-65 (media, `7a3fda6`). En WebKit, abrir y cerrar la cámara varias veces podía dejar el vídeo sin imagen aunque la pista siguiera activa. Se intenta arrancar una vez más con la misma pista y se libera si falla o se cancela. Cien aperturas seguidas con vídeo de prueba completadas. Seis casos en `lector-interrupciones.js`.
+
+- PA-66 (alta, `2bc2b40`). Mover la hoja o cambiar la carpeta o el diseño de las entradas mientras se descargan los logos permitía emitir con datos anteriores. Se validan los tres antes de emitir el lote y se comprueba la carpeta antes de subir o compartir. Pasan los 33 casos de `entradas-carpetas.js` y `entradas-vigencia.js` en los tres motores.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
