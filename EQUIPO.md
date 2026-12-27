@@ -300,3 +300,6 @@ Petición del usuario del 26 de diciembre, hecha: un zip adjunto a un aviso, a u
 
 - IN-37 a IN-40 · integrados tal cual, con sus pruebas.
 - PA-40 a PA-42 · integrados con un cambio en PA-40. Si Drive seguía mostrando un momento el permiso recién retirado, se tomaba por un cambio ajeno y la persona se quedaba sin acceso y sin correo. Ahora se espera hasta 2,2 s y, si no se confirma, se le devuelve el acceso sin avisar y la fila se puede reintentar. Cuatro casos más en `entradas-revision.js`.
+
+- IN-41 e IN-42 · integrados tal cual, con sus pruebas.
+- PA-43 a PA-50 · integrados con un cambio en PA-49. Una hoja de grupos guardada en una subcarpeta de la paella y abierta desde Archivos no podía enviar entradas, porque se comparaba su carpeta con la de la paella. Ahora esa comparación solo se hace con las hojas que están en la raíz. Un caso más en `entradas-carpetas.js`.
