@@ -280,6 +280,10 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-61 (alta, `26c83df`). Al imprimir o enviar antes de abrir el diseñador, un primer fallo de lectura de Drive o un archivo dañado dejaba salir entradas con el diseño inicial. Se detiene la operación y permite reintentar. Retirar el archivo en Drive también retira el título anterior al imprimir. Dos impresiones en curso comparten la lectura. Siete casos en `pruebas/casos/entradas-vigencia.js`.
 
+- IN-49 (media). Renombrar en Drive un zip mientras se busca o se lee una presentación. Al volver, la ruta y la descarga seguían con el nombre antiguo. `parches/nombre-del-zip.cifrado` actualiza el nombre sin reiniciar el lector, cambiar el foco ni vaciar el filtro. Los dos casos añadidos en `pruebas/zip-version.test.mjs` pasan en Chromium, Firefox y WebKit.
+
+- PA-62 (alta, `1bc196e`). Dos cuentas pueden crear a la vez dos carpetas «Archivos Entradas» y Drive puede devolverlas en distinto orden. Se usa la única con archivos o, si están vacías, la misma para ambas cuentas. Si hay archivos en varias, se pide revisarlas antes de guardar, imprimir o enviar. Ninguna carpeta se elimina. Ocho casos en `pruebas/casos/entradas-origen.js`, incluidos dos primeros guardados simultáneos.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.

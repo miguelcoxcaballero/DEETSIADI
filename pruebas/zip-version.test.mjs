@@ -47,7 +47,12 @@ async function preparar(t, conRevision = true) {
     await p.evaluate(() => window.dispatchEvent(new Event('focus')));
     assert.ok((await consulta).ok());
   };
-  return { p, cambiar };
+  const renombrar = async nombre => {
+    archivo.name = nombre;
+    await cambiar();
+    await p.evaluate(() => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok))));
+  };
+  return { p, cambiar, renombrar };
 }
 const abrir = (p, nombre) => p.click('#zip .fileOpen:has(strong:text-is("' + nombre + '"))');
 
@@ -169,3 +174,40 @@ for (const accion of ['cerrar', 'retirar el permiso', 'sustituirlo otra vez']) {
     sinErrores(p);
   });
 }
+
+test('renombrar un zip conserva el filtro y da el nombre actual a la descarga', { skip: !hayFuente }, async t => {
+  const { p, renombrar } = await preparar(t);
+  const filtro = p.locator('#zip .findFile');
+  await filtro.fill('charla');
+  await p.waitForSelector('#zip .fileOpen:has-text("charla.pptx")');
+  const resultado = await p.locator('#zip .fileOpen:has-text("charla.pptx")').elementHandle();
+  await renombrar('Bienvenida.zip');
+  assert.equal(await p.textContent('#zipTitle'), 'Bienvenida');
+  assert.equal(await filtro.inputValue(), 'charla');
+  assert.equal(await filtro.getAttribute('placeholder'), 'Buscar en Bienvenida');
+  assert.ok(await resultado.evaluate(e => e.isConnected));
+  assert.ok(await filtro.evaluate(e => e === document.activeElement));
+  const guardado = p.waitForEvent('download');
+  await p.click('#zip .zipSave');
+  assert.equal((await guardado).suggestedFilename(), 'Bienvenida.zip');
+  sinErrores(p);
+});
+
+test('renombrar durante la lectura mantiene la diapositiva y actualiza la ruta al volver', { skip: !hayFuente }, async t => {
+  const { p, renombrar } = await preparar(t);
+  await abrir(p, 'Documentos');
+  await abrir(p, 'charla.pptx');
+  const marco = await (await p.waitForSelector('.zipStage iframe:not(.drawing)')).contentFrame();
+  await renombrar('Jornada.ZIP');
+  assert.equal(marco.isDetached(), false);
+  assert.equal(await p.textContent('#zipTitle'), 'charla.pptx');
+  await p.click('#zip .zipBack');
+  assert.equal(await p.textContent('#zipTitle'), 'Documentos');
+  assert.equal(await p.textContent('#zip .trail button'), 'Jornada');
+  await renombrar('Encuentro.zip');
+  assert.equal(await p.textContent('#zip .trail button'), 'Encuentro');
+  assert.equal(await p.getAttribute('#zip .findFile', 'placeholder'), 'Buscar en Documentos');
+  await p.click('#zip .trail button');
+  assert.equal(await p.textContent('#zipTitle'), 'Encuentro');
+  sinErrores(p);
+});
