@@ -35,6 +35,21 @@ async function stillSVG(file){
   svg.append(style);
   return new Blob([new XMLSerializer().serializeToString(svg)],{type:file.type});
 }
+// acTL siempre precede a IDAT, pero puede haber bloques de metadatos de cualquier tamaño.
+// Leer solo las cabeceras contiguas y saltar el contenido de cada bloque por su longitud.
+async function animatedPNG(file){
+  for(let offset=8;offset+8<=file.size;){
+    const base=offset;
+    const view=new DataView(await file.slice(base,base+4096).arrayBuffer());
+    do{
+      const type=view.getUint32(offset-base+4);
+      if(type===0x6163544c)return true; // acTL
+      if(type===0x49444154||type===0x49454e44)return false; // IDAT, IEND
+      offset+=12+view.getUint32(offset-base);
+    }while(offset-base+8<=view.byteLength);
+  }
+  return false;
+}
 function drawBackground(host,file){
   host._dispose?.();
   host.replaceChildren();
@@ -56,21 +71,14 @@ function drawBackground(host,file){
     media.alt='';
     if(['image/gif','image/webp','image/png'].includes(file.type)){
       media.onload=async()=>{
-        if(file.type!=='image/gif'){
-          const bytes=new Uint8Array(await file.slice(0,65536).arrayBuffer());
-          if(media.parentNode!==host)return;
-          if(file.type==='image/webp'&&!(String.fromCharCode(...bytes.slice(12,16))==='VP8X'&&(bytes[20]&2)))return;
-          if(file.type==='image/png'){
-            const chunks=new DataView(bytes.buffer);
-            let animated=false;
-            for(let i=8;i+8<=bytes.length;i+=12+chunks.getUint32(i)){
-              const kind=chunks.getUint32(i+4);
-              if(kind===0x6163544c){animated=true;break} // acTL
-              if(kind===0x49444154)break; // IDAT
-            }
-            if(!animated)return;
+        try{
+          if(file.type==='image/png'&&!(await animatedPNG(file)))return;
+          if(file.type==='image/webp'){
+            const bytes=new Uint8Array(await file.slice(12,21).arrayBuffer());
+            if(String.fromCharCode(...bytes.slice(0,4))!=='VP8X'||!(bytes[8]&2))return;
           }
-        }
+        }catch{/* Si no se puede leer la cabecera, conservar un fotograma. */}
+        if(host._dispose!==dispose||media.parentNode!==host)return;
         // Un fondo animado termina su entrada sin controles sobre el formulario.
         const freeze=()=>{
           if(!media.naturalWidth||media.parentNode!==host)return;

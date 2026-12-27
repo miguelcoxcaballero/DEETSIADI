@@ -1,5 +1,8 @@
 """Comprueba los dos pasos del acceso con recursos locales válidos e incompletos."""
 import re
+from base64 import b64encode
+from struct import pack
+from zlib import compress, crc32
 
 from playwright.sync_api import expect
 
@@ -10,7 +13,8 @@ from entorno import instalacion, pagina, ORIGIN
 STORE = """async ({brand, type, content}) => {
     const body = new FormData();
     body.append('brand', JSON.stringify(brand));
-    if (type) body.append('media', new Blob([content], {type}), 'fondo');
+    const data = content?.base64 ? Uint8Array.from(atob(content.base64), c => c.charCodeAt(0)) : content;
+    if (type) body.append('media', new Blob([data], {type}), 'fondo');
     const cache = await caches.open('deetsiadi-acceso-v1');
     await cache.put('/.login-appearance', new Response(body));
 }"""
@@ -103,6 +107,46 @@ def check_motion(page, password):
     print('SVG con movimiento reducido y cambio de preferencia en ambos pasos OK')
 
 
+def png(animado, relleno=0):
+    # Dos fotogramas de un píxel y distinto color. Los metadatos pueden preceder a acTL.
+    def bloque(tipo, datos):
+        return pack('>I', len(datos)) + tipo + datos + pack('>I', crc32(tipo + datos))
+
+    def control(indice):
+        return bloque(b'fcTL', pack('>IIIIIHHBB', indice, 1, 1, 0, 0, 1, 3, 0, 0))
+
+    imagen = b'\x89PNG\r\n\x1a\n' + bloque(b'IHDR', pack('>IIBBBBB', 1, 1, 8, 2, 0, 0, 0))
+    if relleno:
+        imagen += bloque(b'tEXt', b'Description\0acTL' + b'x' * relleno)
+    if animado:
+        imagen += bloque(b'acTL', pack('>II', 2, 0)) + control(0)
+    imagen += bloque(b'IDAT', compress(b'\0\x0b\x57\xd0'))
+    if animado:
+        imagen += control(1) + bloque(b'fdAT', pack('>I', 2) + compress(b'\0\xdc\x51\x34'))
+    return dict(base64=b64encode(imagen + bloque(b'IEND', b'')).decode('ascii'))
+
+
+def check_png(page, password):
+    page.set_viewport_size(dict(width=1066, height=650))
+    for animado, relleno in ((False, 70000), (True, 0), (True, 70000)):
+        page.evaluate(STORE, dict(brand=dict(align='right'), type='image/png', content=png(animado, relleno)))
+        page.reload()
+        fondo = page.locator('#loginBackground')
+        for step in ('clave', 'cuenta'):
+            if step == 'cuenta':
+                page.fill('#clave', password)
+                page.press('#clave', 'Enter')
+                expect(page.locator('#googleLogin')).to_be_enabled()
+            if animado:
+                expect(fondo.locator('canvas')).to_be_visible()
+                assert page.evaluate('mediaURLs.size') == 0
+            else:
+                expect(fondo.locator('img')).to_be_visible()
+                assert fondo.locator('img').evaluate('async i => {await i.decode(); return i.naturalWidth}') == 1
+                assert page.evaluate('mediaURLs.size') == 1
+    print('PNG estático y animado con metadatos largos y movimiento reducido OK')
+
+
 with instalacion() as (browser, build, password):
     page = pagina(browser, build, oauth=OAUTH, reduced_motion='reduce')
     page.add_init_script(WATCH)
@@ -139,4 +183,5 @@ with instalacion() as (browser, build, password):
     assert not errors, errors
     print('Contraste AA con ocho colores de marca OK')
     check_motion(page, password)
+    check_png(page, password)
     assert not errors, errors

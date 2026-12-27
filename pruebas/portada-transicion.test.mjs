@@ -93,3 +93,38 @@ test('la portada personalizada sigue atendiendo a la reducción de movimiento tr
   assert.equal(await p.locator('#loginBackground img').count(), 1);
   assert.deepEqual(errores, []);
 });
+
+test('un fondo que termina de leerse tras entrar no intenta sustituir la portada ya cerrada', { skip: !hayFuente }, async t => {
+  const { p, abrir, errores } = await iniciar(t, 'reduce');
+  await p.addInitScript(() => {
+    Cache.prototype.match = async () => {
+      const lienzo = document.createElement('canvas');
+      lienzo.width = lienzo.height = 2;
+      const imagen = await new Promise(resolve => lienzo.toBlob(resolve));
+      const datos = new FormData();
+      datos.append('brand', JSON.stringify({ name: 'Fondo local', align: 'right' }));
+      datos.append('media', imagen, 'fondo.png');
+      return new Response(datos);
+    };
+    const cortar = Blob.prototype.slice;
+    Blob.prototype.slice = function (...args) {
+      const datos = cortar.apply(this, args);
+      if (this.type === 'image/png') datos.arrayBuffer = async () => {
+        await new Promise(resolve => { window.soltarFondo = resolve; });
+        throw new Error('La lectura local se interrumpió');
+      };
+      return datos;
+    };
+  });
+  await abrir('Fondo local');
+  await p.waitForFunction(() => window.soltarFondo);
+  await p.click('#googleLogin');
+  await p.waitForSelector('.tile:not(.skeleton *)');
+  await p.evaluate(async () => {
+    soltarFondo();
+    await new Promise(requestAnimationFrame);
+    await new Promise(requestAnimationFrame);
+  });
+  assert.equal(await p.locator('#loginBackground').count(), 0);
+  assert.deepEqual(errores, []);
+});

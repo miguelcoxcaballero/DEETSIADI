@@ -404,6 +404,14 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-93 (comprobación de PA-88, PA-90 y PA-92) tras `25b9ce8`. Al cerrar la hoja o la sesión se libera la lista en los dos tamaños. Los 32 estados del pago mantienen su aspecto. Con correo incompleto se desactiva el envío a la persona y al grupo en siete anchos y se conserva la descarga.
 
+- IN-79 (media, acceso). El fondo PNG animado no respetaba la reducción de movimiento ni se paraba si los metadatos iniciales excedían 64 KiB. Se recorren las cabeceras saltando el contenido de cada bloque y se descarta la lectura que termina después de entrar. Casos en `acceso_apariencia.py` y `portada-transicion.test.mjs`, además de ensayos de cinco segundos con PNG, WebP y GIF en los tres motores.
+
+- PA-94 (media, `1d02191`). Al imprimir mayúsculas próximas o ligaduras, la medida de jsPDF descontaba espacio entre letras que el PDF imprime por separado. Se respeta el avance real y se completan las métricas de Helvetica. En 23 rótulos de prueba, cinco tocaban el margen blanco del QR y uno se solapaba en la vista previa. Ninguno tras el ajuste. Los 23 PDF de PA-91 se imprimen igual.
+
+- PA-95 (media, `b148fb4`). Marcar una casilla reconstruía el contador y el botón. Al cambiar únicamente los textos, en la prueba local con 1802 personas la mediana pasó de unos 60 a 2 ms. Las 53 capturas y las medidas en 64 vistas coinciden. Se comprueba también la lectura accesible, con ninguna, una o todas las entradas seleccionadas.
+
+- PA-97 (media, `92fd4db`). En Puerta, buscar un DNI que no exista y volver a Grupos. Se vaciaba el campo pero el documento oculto conservaba la consulta y el último aviso. Se limpian al retirar la lista. Prueba en `lector-buscar` en los tres motores.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
