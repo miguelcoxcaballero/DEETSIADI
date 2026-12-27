@@ -55,3 +55,23 @@ for (const [accion, cambio] of [
   test('Personas detiene el cambio de acceso si se mueve la carpeta al confirmar (' + accion + ', ' + cambio + ')',
     { skip: !hayFuente }, async t => confirmarEnOtraUbicacion(await preparar(t), accion, cambio));
 }
+
+test('al salir de Personas durante la comprobación se completa el cambio solo en el área de origen',
+  { skip: !hayFuente }, async t => {
+    const { p, d, area, cuenta, miembro, raiz } = await preparar(t);
+    const otra = d.archivos.get(d.ids.depo);
+    area.app.add(cuenta);
+    await p.click('[data-person="' + miembro + '"]');
+    await p.click('#popMenu button:has-text("Hacer coordinador")');
+    d.retraso = 300;
+    await p.click('#ask .primary');
+    await p.click('#home');
+    await p.waitForSelector('#course:disabled');
+    await p.click('.tile[data-area=depo]');
+    await p.waitForSelector('#course:disabled', { state: 'detached', timeout: 25000 });
+    assert.equal(d.rol(area, miembro), 'writer');
+    assert.equal(d.rol(otra, miembro), 'reader');
+    assert.equal(d.rol(raiz, miembro), 'reader');
+    assert.equal(d.correos.length, 0);
+    sinErrores(p);
+  });

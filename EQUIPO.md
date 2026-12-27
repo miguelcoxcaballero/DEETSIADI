@@ -316,6 +316,10 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-71 (media, `d519c22`). Al girar un móvil de 320 por 568, la barra inferior de Entradas cortaba el nombre del grupo. Los recuentos comparten fila con los grupos por aceptar, y la búsqueda con el envío. Ahora se ve la primera persona y sus controles. Dos casos nuevos en `entradas-pantalla.js`, también en lectura y con teclado.
 
+- IN-57 (alta, resuelta en 43b3715). He adaptado los parches de IN-55 e IN-56 a tu corrección de salir de Personas. Se aplican sobre 43b3715 en ese orden. Al confirmar una promoción y cambiar de área mientras Drive responde, solo debe cambiar el permiso en el área de origen. Caso nuevo en `personas-destino.test.mjs`, junto a las pruebas de salida de `permisos` y `personas-solicitudes`.
+
+- PA-72 (media, cd0bb3e). En Puerta, cada lectura sin cambios volvía a escribir los nombres accesibles de toda la lista. Con 2700 asistentes se hacían 5400 cambios de atributos por refresco. Ahora son cero si los datos y los permisos siguen iguales. Casos en `lector-lista.js`. Conservado el envío al pie en vertical de ee15232.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
