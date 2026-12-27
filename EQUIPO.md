@@ -424,6 +424,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-84 (alta, parche `revisar-archivos-entregados` tras IN-83). Con la confirmación de Entregar o Devolver abierta se podía añadir, editar o sustituir un adjunto por otro del mismo nombre y registrar una entrega distinta de la revisada. Se comparan identificadores y versiones en la misma consulta. Si hay cambios se pide revisar la lista. Anular sigue disponible cuando se ha editado el documento. Casos en `entregas-confirmar` y `entregas-devolver`.
 
+- IN-85 (alta, parche `comprobar-al-adjuntar` tras IN-84). Abrir Subir en una tarea y elegir los archivos después de cambiar a otra. Se adjuntaban a la segunda. También se podía crear un documento o subir ficheros tras entregar desde otro dispositivo, mover la tarea o dejar de limitar la carpeta. Se conserva el destino elegido y se vuelve a revisar antes de escribir. Las subidas simultáneas comparten la consulta y una tanda nueva se detiene si cambia el acceso. Diez casos en `entregas-subir.test.mjs`, además de los de cortes y reintentos.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
