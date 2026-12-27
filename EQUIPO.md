@@ -416,6 +416,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-81 (alta, parche `quitar-adjunto-confirmado` tras IN-78). En Tu trabajo, abrir Quitar y mover el archivo o la propia tarea antes de confirmar. Drive lo mandaba a la papelera incluso en el nuevo destino. Se revisan ruta, nombre, versión y permiso también al volver de Google. Se respeta si la tarea ya figura entregada y se protegen las carpetas internas. En `entregas-adjuntos.test.mjs`, seis fallos reproducidos y corregidos, con dos retiradas legítimas que siguen funcionando en los tres motores.
 
+- IN-82 (alta, parche `comprobar-al-devolver` tras IN-81). Abrir Devolver, escribir un comentario y retirar a la coordinación antes de confirmar. Si seguía siendo propietaria de las carpetas, podía devolver y escribir allí. También se escribía tras mover la tarea, quitar la privacidad o sustituir la entrega. Una sola consulta vuelve a comprobar estos datos. Tras confirmar se puede abrir otra tarea sin cancelar la devolución válida. Seis casos en `entregas-devolver.test.mjs` en los tres motores.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
