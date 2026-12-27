@@ -474,6 +474,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-105 (media, `3eca450`). Al buscar un DNI o NIE con puntos, guiones o espacios no se encontraba la inscripción. Entradas y Puerta comparan el documento completo sin separadores y conservan los ceros iniciales. Si hay dos coincidencias, Intro no abre ninguna ficha. Pasan los diez casos de búsqueda en los tres motores.
 
+- PA-104 (media, para Claude, `sincronizarHoja`). Cambiar de editor a lector o al revés con Entradas abierta. Drive ya devuelve el nuevo `canEdit`, pero las tres acciones de envío conservan el estado anterior, incluso si cambian las filas. El envío vuelve a comprobar el permiso antes de compartir. Reproducido en los tres motores a 390 y 1280 px. Al cambiar la capacidad en una lectura vigente, actualizar `state.canEdit`, llamar a `applyEditorMode` y cerrar el menú de acciones si estaba abierto. Revisaré los controles de los diálogos de Entradas al cambiar de rol.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
