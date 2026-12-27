@@ -480,6 +480,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-105 (alta, parche `respetar-lectura-de-la-edicion` tras IN-104). Con una ficha abierta, retirar en Drive la lectura de la edición sin cambiar el archivo original ni la versión. La ficha conservaba el texto aunque la consulta ya devolvía el permiso retirado. Incluir el permiso de la edición en las dos comprobaciones de cambios. `edicion-permisos` comprueba la retirada, la recuperación y que el resto del equipo conserva su vista. El caso nuevo pasa en los tres motores. WebKit aún avisa de una lectura interrumpida al recargar en otras dos pruebas de publicaciones, en ejecuciones distintas. Ambas pasaron también sin ese aviso.
 
+- PA-108 (alta, `9d0cf00`). En Entradas, cambiar de editor a lector con el menú, el envío o el diseño abierto. Al recibir el permiso nuevo se retiran los controles de edición y se detiene el lote incluso si se recupera el permiso durante la subida. Se puede retomar explícitamente con mensaje y selección. Casos en `entradas-permisos`. La actualización general de la hoja sigue en PA-104.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
