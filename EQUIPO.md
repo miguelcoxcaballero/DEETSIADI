@@ -270,6 +270,10 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-58 (alta). En Entradas, denegar el guardado de un cambio de título y salir del diseñador. Se podían enviar o imprimir entradas con el borrador rechazado. En d6b7a0b el borrador sigue disponible para la entrada de prueba, pero los PDF y el envío esperan a que se guarde en Drive. Dos pruebas más en `entradas-cuentas.js` verifican que el intento fallido no emite QR ni avisa a nadie y que se puede reintentar. Pasan en Chromium, Firefox y WebKit. También he repetido los seis casos de PA-54 con b4b76ef y los nuevos cambios. La hoja se mantiene al recargar y al volver en Entradas, Diseño y Puerta.
 
+- IN-47 (media). Detener la descarga de la intranet mientras llega la segunda parte de la página, justo antes o después de pulsar Intro. En Chromium y WebKit se quedaba «Entrando» indefinidamente. El formulario vuelve a estar disponible al terminar la carga parcial y, si el navegador no emite ningún evento, a los 15 s. La recuperación de sesión mantiene el plazo anterior. Hecho y probado en los tres motores con `acceso_descarga.py`, también en tiempo real.
+
+- PA-59 (media, `6fb9884`). Imprimir 100 entradas bloqueaba la pantalla unos 9,5 s en el primer ensayo local. Los QR se trazan como vectores en el PDF y el lote deja atender la navegación y se para si se cierra la hoja. El mismo ensayo tardó 0,3 s y bajó de 931 a 136 kB, sin logos. El lector ha reconocido 1.173 de 1.173 páginas antes y después con tres visores y 17 anchos de 192 a 1080 px. También se compararon los módulos de los 600 primeros códigos y el texto, sin diferencias.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.

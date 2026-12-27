@@ -72,6 +72,28 @@ with instalacion(simple=True) as (browser, build, password):
             expect(page.get_by_text('Segunda pantalla')).to_be_visible()
             assert not errors
             print('La recuperación termina al caducar incluso si el servidor sigue esperando OK')
+
+            # Detener en la barra del navegador no siempre emite DOMContentLoaded.
+            page.clock.install()
+            for before in (True, False):
+                deliver.clear()
+                page.goto(url, wait_until='commit')
+                field.fill(password)
+                if before:
+                    page.evaluate('window.stop()')
+                field.press('Enter')
+                if not before:
+                    expect(page.locator('[type=submit]')).to_have_attribute('aria-busy', 'true')
+                    page.evaluate('window.stop()')
+                if page.evaluate("document.readyState==='loading'"):
+                    page.clock.fast_forward(16000)
+                expect(page.locator('#aviso')).to_contain_text('Descarga incompleta')
+                expect(field).to_be_editable()
+                expect(field).not_to_have_attribute('aria-invalid', 'true')
+                expect(page.locator('[type=submit]')).to_be_enabled()
+                deliver.set()
+            assert not errors
+            print('Detener la página antes o después de pulsar Enter libera el formulario OK')
         finally:
             deliver.set()
             page.close()

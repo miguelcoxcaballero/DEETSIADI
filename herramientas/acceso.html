@@ -115,7 +115,8 @@ form:has(#aviso:not(:empty)) .campo{border-color:#b3261e;box-shadow:inset 0 0 0 
 (() => {
   {{TEMA}}
   // El formulario ya es interactivo mientras llega el bloque de datos del final.
-  const downloaded=new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}));
+  // Al pulsar Detener, Chromium pasa a complete sin emitir DOMContentLoaded.
+  const downloaded=new Promise(resolve=>document.addEventListener('readystatechange',resolve,{once:true}));
   let clearLogin;
   const clave = document.querySelector('#clave');
   const ver = document.querySelector('#ver');
@@ -188,7 +189,13 @@ form:has(#aviso:not(:empty)) .campo{border-color:#b3261e;box-shadow:inset 0 0 0 
       if(session){
         await Promise.race([downloaded,expireHandoff(session.until)]);
         if(!currentHandoff(session))throw Error('Recarga caducada.');
-      }else await downloaded;
+      }else if(document.readyState==='loading'){
+        // WebKit puede quedarse en loading si se interrumpe la descarga.
+        let timer;
+        const stopped=new Promise(done=>{timer=setTimeout(done,15000)});
+        await Promise.race([downloaded,stopped]);
+        clearTimeout(timer);
+      }
       const datos = datosDelAcceso();
       let key=session?.key;
       if(!key){
@@ -241,7 +248,7 @@ form:has(#aviso:not(:empty)) .campo{border-color:#b3261e;box-shadow:inset 0 0 0 
       forgetHandoff();
       delete document.documentElement.dataset.resuming;
       clearLogin??=showLogin();
-      if(incomplete&&document.readyState==='loading')aviso.textContent='La descarga ha tardado demasiado. Vuelve a entrar.';
+      if(incomplete&&session&&document.readyState==='loading')aviso.textContent='La descarga ha tardado demasiado. Vuelve a entrar.';
       else if(incomplete)aviso.textContent='Descarga incompleta. Recarga la página.';
       else if(session)aviso.textContent='Vuelve a entrar para abrir la versión actual.';
       else aviso.textContent=crypto.subtle?'Contraseña incorrecta o datos dañados.':'Usa un navegador actualizado y una conexión HTTPS.';
