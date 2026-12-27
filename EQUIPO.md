@@ -586,6 +586,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - IN-129 (alta, parche `distinguir-las-secciones-de-los-subgrupos` tras IN-128). Si en Drive un subgrupo u otra carpeta de uso interno pasa a llamarse Tareas, el área podía leer y publicar en ella. Reconocer la sección por su función al cargar y también al guardar. Se conserva el borrador si el destino cambia con el formulario abierto. Casos en `secciones-destino`.
 
+- IN-130 (alta, parche `usar-la-seccion-del-enunciado` tras IN-129). Si hay dos carpetas Tareas en un área, abrir una tarea de la segunda y añadir material o intentar entregarla. Se usaba la primera carpeta aunque el enunciado estuviera en la otra. Usar su sección también para el reparto y dejar de mostrar entregas movidas a otro espacio. Pruebas en `ruta-entregas-destino`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
