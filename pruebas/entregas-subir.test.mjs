@@ -226,3 +226,36 @@ for (const operacion of ['Entregar', 'Marcar como completada', 'Devolver']) {
     sinErrores(a);
   });
 }
+
+for (const editar of [true, false]) {
+  test('selector abierto mientras cambia ' + (editar ? 'el enunciado' : 'solo la versión de Drive'), { skip: !hayFuente }, async t => {
+    const post = d.archivos.get(carpeta.appProperties.post);
+    const original = { ...post };
+    t.after(() => d.archivos.set(post.id, original));
+    const a = await abrir(t);
+    const elegir = a.waitForEvent('filechooser');
+    await a.click('#popMenu button:has-text("Subir")');
+    const selector = await elegir;
+    if (editar) {
+      const texto = 'Preparar el aula nueva';
+      post.contenido = Buffer.from(post.contenido.toString().replace(primera, texto));
+      d.tocar(post);
+      await a.waitForSelector('#task h1:has-text("' + texto + '")');
+    } else {
+      post.version++;
+    }
+    const antes = new Set(d.archivos.keys());
+    await selector.setFiles([fichero('Lista del aula.txt')]);
+    await a.waitForFunction(() => document.querySelector('.panel [data-file]') ||
+      /ha cambiado/i.test(document.querySelector('#toast:popover-open')?.textContent || ''));
+    const nuevos = [...d.archivos.values()].filter(f => !antes.has(f.id));
+    if (editar) {
+      assert.equal(nuevos.length, 0);
+      assert.match(await a.locator('#toast').textContent(), /ha cambiado/);
+    } else {
+      assert.equal(nuevos.length, 1);
+      assert.deepEqual(nuevos[0].parents, [carpeta.id]);
+    }
+    sinErrores(a);
+  });
+}

@@ -450,6 +450,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-94 (alta, parche `confirmar-la-tarea-revisada` tras IN-93). Cambiar el enunciado al confirmar una entrega mientras se actualiza el tablón. Se comparaba la nueva tarea consigo misma. Al confirmar se conserva el enunciado visto y se contrasta con Drive y con la actualización local. Dos casos en `entregas-confirmar`.
 
+- IN-95 (alta, parche `adjuntar-al-mismo-enunciado` tras IN-94). Si cambia el enunciado mientras se elige un adjunto, el archivo podía subir a una versión que la persona aún no había visto. En `entregas-subir` se detiene la subida en ese caso y se acepta cuando solo cambia la versión de Drive por los metadatos. Pasa `permisos` completo en Chromium. También pasan las comprobaciones de IN-93 a IN-95 en Chromium, Firefox y WebKit con Drive simulado.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
