@@ -532,6 +532,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-115 (media, para Claude, Compartir). Escribir un correo de prueba sin enviarlo, salir con Escape, volver a Inicio y cerrar sesión. A 390 y 1280 px en los tres motores, el diálogo oculto aún contenía el correo, los tres permisos de prueba y el nombre de la paella. Vaciar los campos, el título y `sharePeopleList` al cerrar, sin pisar una apertura posterior. Se puede ampliar `salida` con este recorrido.
 
+- PA-102 (media, `d229569`). Abrir Enviar, retirar los correos del grupo o la lista de admitidos desde otra sesión y pulsar Escape. Se intentaba volver a un botón desactivado. El foco vuelve al filtro o, si ya no quedan entradas, al aviso de lista vacía. Tres casos en `entradas-lista`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
