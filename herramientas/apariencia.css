@@ -73,7 +73,9 @@ main.illustrated #loginBackground img{display:block;object-fit:contain;max-heigh
 }
 main form button:focus-visible{outline:3px solid #0b57d0;outline-offset:3px}
 #stepGoogle button:focus-visible{outline-offset:1px}
-.loginActions :is(#ownerLogin,#goBack){border-radius:8px;padding-inline:6px;margin-inline:-6px}
+/* Con texto ampliado cada acción conserva su propia zona táctil. */
+main .loginActions{margin-inline:-6px;flex-wrap:wrap;row-gap:0}
+.loginActions :is(#ownerLogin,#goBack){border-radius:8px;padding-inline:6px}
 main form #ver{min-height:44px;min-width:44px}
 @media(min-height:481px) and (max-width:760px){
   main form{padding-block:clamp(16px,2.5svh,24px)}

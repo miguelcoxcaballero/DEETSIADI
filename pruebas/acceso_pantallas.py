@@ -74,6 +74,30 @@ def check_keyboard(page, stage):
     print(stage, 'con el teclado abierto OK')
 
 
+def check_large_actions(page):
+    # Ampliar el texto o separar las letras no debe juntar los dos botones.
+    for width, height, style in [
+        (320, 640, 'font-size: 28px'),
+        (768, 1024, 'letter-spacing: .12em; word-spacing: .16em; line-height: 1.5')
+    ]:
+        page.set_viewport_size(dict(width=width, height=height))
+        sizes = page.locator('.loginActions').evaluate('''(row, style) => {
+            const buttons = [...row.querySelectorAll('button')];
+            const before = buttons.map(b => b.style.cssText);
+            buttons.forEach(b => b.style.cssText = style);
+            const boxes = buttons.map(b => {
+                const {left, top, right, bottom} = b.getBoundingClientRect();
+                return {left, top, right, bottom, overflow: b.scrollWidth - b.clientWidth};
+            });
+            buttons.forEach((b, i) => b.style.cssText = before[i]);
+            return boxes;
+        }''', style)
+        a, b = sizes
+        assert all(0 <= box['left'] < box['right'] <= width and box['overflow'] <= 1 for box in sizes), sizes
+        assert a['right'] <= b['left'] or a['bottom'] <= b['top'], sizes
+    print('Acciones separadas con texto ampliado y espaciado OK')
+
+
 def check_google(page):
     # Al cancelar en Google hay que poder ver el aviso, cambiar de cuenta o volver.
     for error in (False, True):
@@ -227,6 +251,8 @@ with instalacion() as (browser, build, password):
         expect(page.locator('#googleLogin')).to_be_enabled()
         expect(page.locator('.loginMark')).to_be_visible()
         check_layout(page, position, 'Google', largo)
+        if position == 'left' and not largo:
+            check_large_actions(page)
         if position == 'right' and not largo:
             check_keyboard(page, 'Google')
         if position in ('right', 'center') and largo:

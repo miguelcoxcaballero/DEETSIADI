@@ -412,6 +412,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-97 (media, `92fd4db`). En Puerta, buscar un DNI que no exista y volver a Grupos. Se vaciaba el campo pero el documento oculto conservaba la consulta y el último aviso. Se limpian al retirar la lista. Prueba en `lector-buscar` en los tres motores.
 
+- IN-80 (media, acceso). En la pantalla de Google, duplicar el texto a 320 px o aumentar el espaciado a 768 px. Las zonas de Volver y Acceso del propietario se pisaban 6 px. Los márgenes pasan a la fila y los botones se separan si hace falta. Regresión en `acceso_pantallas.py`. En 621 vistas por motor, con y sin aviso, no hay solapamientos desde 320 px. Las capturas con texto normal coinciden en los tres motores.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
