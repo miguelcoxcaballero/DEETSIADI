@@ -43,25 +43,29 @@ test('para guardar la portada hay que conservar la edición en la carpeta princi
   sinErrores(p);
 });
 
+async function guardarHastaSubir(p) {
+  await p.evaluate(() => {
+    const enviar = window.fetch;
+    window.fetch = async (...args) => {
+      if (args[1]?.method === 'POST' && String(args[0]).includes('uploadType=multipart')) {
+        window.fetch = enviar;
+        const respuesta = await enviar(...args);
+        await new Promise(resolve => { window.finSubida = resolve; });
+        return respuesta;
+      }
+      return enviar(...args);
+    };
+  });
+  await p.click('#saveSettings:enabled');
+  await p.waitForFunction(() => !!window.finSubida);
+}
+
 for (const cambio of ['perder la edición principal', 'mover Ajustes', 'mover Archivos internos']) {
   test('al ' + cambio + ' durante la subida de un fondo no se publica la nueva portada', { skip: !hayFuente }, async t => {
     const { p, d, admin, raiz, ajustes, internos, versiones } = await abrir(t);
     const fondo = '<svg xmlns="http://www.w3.org/2000/svg" width="72" height="48"><rect width="72" height="48"/></svg>';
     await p.setInputFiles('#coverFile', { name: 'Fondo.svg', mimeType: 'image/svg+xml', buffer: Buffer.from(fondo) });
-    await p.evaluate(() => {
-      const enviar = window.fetch;
-      window.fetch = async (...args) => {
-        if (args[1]?.method === 'POST' && String(args[0]).includes('uploadType=multipart')) {
-          window.fetch = enviar;
-          const respuesta = await enviar(...args);
-          await new Promise(resolve => { window.finSubida = resolve; });
-          return respuesta;
-        }
-        return enviar(...args);
-      };
-    });
-    await p.click('#saveSettings:enabled');
-    await p.waitForFunction(() => !!window.finSubida);
+    await guardarHastaSubir(p);
     if (cambio === 'perder la edición principal') d.dar(raiz.id, admin, 'reader');
     else {
       const carpeta = d.archivos.get(cambio === 'mover Ajustes' ? ajustes : internos);
@@ -77,7 +81,7 @@ for (const cambio of ['perder la edición principal', 'mover Ajustes', 'mover Ar
   });
 }
 
-test('la edición directa en Archivos internos no permite renombrar un área tras perder la edición general', { skip: !hayFuente }, async t => {
+async function abrirArea(t) {
   const m = await montar();
   t.after(() => m.cerrar());
   const d = m.drive, raiz = d.archivos.get(d.ids.raiz);
@@ -91,6 +95,11 @@ test('la edición directa en Archivos internos no permite renombrar un área tra
   await p.click('.tile[data-area=comu]');
   await p.click('#editGroup');
   await p.fill('#groupName', 'Difusión');
+  return { p, d, admin, raiz, versiones };
+}
+
+test('la edición directa en Archivos internos no permite renombrar un área tras perder la edición general', { skip: !hayFuente }, async t => {
+  const { p, d, admin, raiz, versiones } = await abrirArea(t);
   const inicial = versiones();
   await p.evaluate(id => {
     const original = window.fetch;
@@ -202,3 +211,33 @@ test('un cambio de nombre sin adjuntos conserva la versión guardada mientras se
   sinErrores(p);
   sinErrores(q);
 });
+
+for (const cambio of ['sin cambios', 'carpeta movida', 'curso movido', 'otro nombre', 'nombre ocupado', 'sin edición general', 'nombre ya aplicado']) {
+  test('renombrar la carpeta del área después de subir el catálogo (' + cambio + ')', { skip: !hayFuente }, async t => {
+    const { p, d, admin, raiz, versiones } = await abrirArea(t);
+    const carpeta = d.archivos.get(d.ids.comu), inicial = versiones();
+    carpeta.app.add(admin); // La aplicación sí puede editar la carpeta original.
+    const anterior = carpeta.name, titular = raiz.permisos.find(r => r.role === 'owner').email;
+    await guardarHastaSubir(p);
+    try {
+      if (cambio === 'carpeta movida') { carpeta.parents = [raiz.id]; d.tocar(carpeta); }
+      if (cambio === 'curso movido') {
+        const curso = d.archivos.get(d.ids.curso);
+        curso.parents = [d.crear(titular, 'Otro destino', null)];
+        d.tocar(curso);
+      }
+      if (cambio === 'otro nombre') { carpeta.name = 'Desde Drive'; d.tocar(carpeta); }
+      if (cambio === 'nombre ocupado') d.crear(titular, 'Difusión', d.ids.curso);
+      if (cambio === 'sin edición general') d.dar(raiz.id, admin, 'reader');
+      if (cambio === 'nombre ya aplicado') { carpeta.name = 'Difusión'; d.tocar(carpeta); }
+    } finally { await p.evaluate(() => window.finSubida()); }
+    await fin(p);
+    assert.equal(versiones(), inicial + 1);
+    const esperado = cambio === 'sin cambios' || cambio === 'nombre ya aplicado' ? 'Difusión'
+      : cambio === 'otro nombre' ? 'Desde Drive' : anterior;
+    assert.equal(d.archivos.get(carpeta.id).name, esperado);
+    const acciones = d.registro.filter(r => r.method === 'PATCH' && r.ruta === '/files/' + carpeta.id);
+    assert.equal(acciones.length, cambio === 'sin cambios' ? 1 : 0);
+    sinErrores(p);
+  });
+}

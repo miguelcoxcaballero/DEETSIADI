@@ -564,6 +564,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-127 (media, `799ab27`). Dejar abierto «Acceso anulado» y registrar otra entrada desde otra puerta, cambiar el titular o pasar a lectura. Seguía visible «Dejar entrar». Actualizar la ficha desde la lista que ya se recibe y confirmar tras Deshacer si la persona aún puede pasar. Catorce casos en `lector-confirmacion`.
 
+- IN-125 (alta, parche `revisar-la-carpeta-al-renombrar` tras IN-124). Renombrar un área y, mientras se guarda el catálogo, mover su carpeta o el curso, cambiar el nombre desde Drive, crear otra igual o retirar la edición general. El segundo paso aún modificaba la carpeta original. Volver a comprobar su ubicación, nombre y permisos, advertir si han cambiado y omitir la escritura si ya tiene el nombre elegido. Siete casos en `ajustes-permisos`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
