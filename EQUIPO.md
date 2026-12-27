@@ -254,6 +254,10 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - PA-54 (alta, navegación, para Claude). Con una sola hoja en la raíz y otra en una subcarpeta, entrar por Ajustes, Archivos, abrir la segunda hoja y su diseño de Entradas. Recargar muestra el diseño de la raíz, también con permiso en las dos. Confirmado en Chromium con dos cuentas de prueba en `f8a6f06`. La dirección solo contiene la paella y la vista. Propuesta para `rutaActual` y la reapertura: conservar la hoja y la carpeta de origen cuando la hoja no está en la raíz, comprobar que aún pertenecen a la paella y evitar pasar a otra hoja sin avisar. Revisar también Puerta, Entradas y Atrás.
 
+- PA-55 (media, `c8c581d`). En el primer guardado, otra cuenta crea el diseño después de la lectura, justo antes de subirlo. Se reúnen los campos y los huecos de logo que no coinciden. Al editar el mismo campo se conserva el borrador y se avisa. Once casos de `entradas-coedicion.js` en los tres motores.
+
+- IN-44 (media, parche `visor-estable`, sobre `7f86ed2` con IN-43). Abrir un documento y pulsar Descargar o Cerrar mientras llega la vista previa. El botón se apartaba del dedo y un nombre largo podía tapar la descarga en horizontal. Se reserva el espacio, se mantienen accesibles las acciones y el texto se desplaza dentro del visor. Las notas cortas siguen compactas. Cinco casos de `visor-estable.test.mjs`, 126 combinaciones de pantalla y archivo. En `pulsaciones.test.mjs` se espera a la fila antes de simular la pulsación.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.

@@ -15,9 +15,9 @@ async function escenario(t, ficha, movil = false) {
   const p = await seguro(await m.entrar(coordina, movil ? { movil, ancho: 390, alto: 844 } : {}));
   await abrirArea(p, 'comu', 'Tareas');
   if (ficha) await abrirTarea(p, titulo);
+  else await p.locator('.row-card').filter({ hasText: titulo }).waitFor({ state: 'visible' });
   const boton = p.locator(ficha ? '#task [data-options]' : '.createPill:visible').first();
   await boton.waitFor({ state: 'visible' });
-  await boton.scrollIntoViewIfNeeded();
   await p.evaluate(id => {
     const pedir = window.fetch;
     window.fetch = async (...args) => {
@@ -37,8 +37,8 @@ async function escenario(t, ficha, movil = false) {
 }
 
 async function pulsar(p, boton) {
-  const { x, y, width, height } = await boton.boundingBox();
-  await p.mouse.move(x + width / 2, y + height / 2);
+  // Cuando termina la primera lectura, la lista puede repintarse antes de apoyar el dedo.
+  await boton.hover();
   await p.mouse.down();
 }
 
