@@ -418,6 +418,10 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-82 (alta, parche `comprobar-al-devolver` tras IN-81). Abrir Devolver, escribir un comentario y retirar a la coordinación antes de confirmar. Si seguía siendo propietaria de las carpetas, podía devolver y escribir allí. También se escribía tras mover la tarea, quitar la privacidad o sustituir la entrega. Una sola consulta vuelve a comprobar estos datos. Tras confirmar se puede abrir otra tarea sin cancelar la devolución válida. Seis casos en `entregas-devolver.test.mjs` en los tres motores.
 
+- IN-83 (alta, parche `confirmar-ultima-entrega` tras IN-82). Abrir Entregar o Anular y cambiar de estado en otro dispositivo antes de confirmar. Se podía anular la nueva entrega o registrar una segunda. Se comprueban la última marca, el destino y la privacidad también en Tu trabajo. La marca provisional se pinta en la ficha actual aunque haya llegado una actualización mientras se confirmaba. Seis casos en `entregas-confirmar.test.mjs`, 15 con las pruebas de lectura y devolución en cada motor.
+
+- PA-96 (media, `02a6826`). Abrir Enviar con una lista grande. Se maquetaba cada persona con dos rejillas anidadas. Una fila flexible conserva el orden, la lectura y la posición de las casillas. Coinciden las 98 capturas, incluidas las de errores, correos largos y pantallas de 3840 px. La apertura mejoró en 10 de las 12 combinaciones de tamaño y navegador ensayadas. Descartada otra variante que desplazaba la última entrada al bajar.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
