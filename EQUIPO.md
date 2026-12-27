@@ -552,6 +552,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-123 (alta, `f34c18b`). En Puerta, marcar una entrada, registrar otro paso con la misma entrada en un segundo puesto y pulsar Deshacer en el primero. Se anulaban los dos accesos. Revisar la última marca antes de anular, también al reintentar tras un corte. Se puede anular después de ver el último paso. Tres casos en `lector-confirmacion`.
 
+- IN-123 (media, portada). Con movimiento reducido, importar un dibujo SVG cuya animación apunta con `href` o `xlink:href` a otro elemento local. Las partes que empezaban ocultas no aparecían. Se conserva el estado final visible también en esos enlaces internos. La prueba `portada-estatica` revisa los dos pasos del acceso y descarta referencias externas.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.

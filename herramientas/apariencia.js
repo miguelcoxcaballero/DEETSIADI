@@ -35,10 +35,12 @@ async function stillSVG(file){
     // de las apariciones locales, y el dibujo original si la animación se repite sin fin.
     const attribute=node.getAttribute('attributeName');
     if(visibility.includes(attribute)&&node.matches('animate[fill=freeze],set[fill=freeze]')&&
-      !node.hasAttribute('href')&&!node.hasAttribute('xlink:href')&&
       !node.matches('[repeatCount=indefinite],[repeatDur=indefinite],[begin=indefinite]')){
       const end=node.getAttribute('values')?.split(';').filter(s=>s.trim()).at(-1)||node.getAttribute('to');
-      if(end)node.parentElement.style?.setProperty(attribute,end);
+      // Algunos editores colocan la animación fuera del dibujo al que se refiere.
+      const href=node.getAttribute('href')??node.getAttributeNS('http://www.w3.org/1999/xlink','href');
+      const target=href===null?node.parentElement:href.startsWith('#')?xml.getElementById(href.slice(1)):null;
+      if(end)target?.style?.setProperty(attribute,end);
     }
     node.remove();
   }
