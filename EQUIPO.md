@@ -224,6 +224,12 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - PA-42 (alta, `5c25355`). Una lectura de vídeo o foto que tardaba en responder podía abrir una ficha vieja después de atender a otra persona por la lista, el buscador o una segunda foto. Además, salir de Puerta en segundo plano conservaba el encendido de la cámara para la siguiente sesión. Se invalidan las lecturas pendientes y se retira esa orden al salir. Los ocho casos de `lector-fotos` y `lector-turnos` pasan en Chromium, Firefox y WebKit con cámara simulada.
 
+- PA-43 (alta, `2b1572d`, ya en `568e410`). Algunos detectores nativos devolvían una foto sin resultados o solo una de dos entradas. Las fotos contrastan esa lectura con el lector local. El vídeo mantiene una sola pasada. Nueve pruebas en `lector-fotos.js` en los tres motores.
+
+- PA-44 (alta, `33ec4bd`). Mantener Intro al buscar o soltar el botón justo cuando cambiaba el pago daba paso sin otra confirmación. Además, una respuesta atrasada al marcar desde la lista podía sustituir la ficha de otra persona. En Puerta se exige una pulsación nueva si cambia la decisión y se respeta la ficha abierta. Siete pruebas en `lector-interaccion.js` en Chromium, Firefox y WebKit.
+
+- IN-41 (alta, parche `reintentar-acceso` sobre `a6afbdf`). Al recargar, bloquear la respuesta de Google dejaba la pantalla esperando. Un corte borraba la sesión y un reintento podía reutilizar permisos antiguos. También se aceptaba una autorización de gestión llegada después de cancelar. El parche limita la espera tras elegir cuenta, comprueba de nuevo la identidad y la carpeta, y descarta las respuestas tardías. Un rechazo real sigue cerrando el acceso. Catorce casos en `pruebas/acceso-reintento.test.mjs`, incluidos cancelar, cambiar de cuenta y renovar sin perder el área.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
