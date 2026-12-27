@@ -5,7 +5,7 @@ from entorno import instalacion, pagina, ORIGIN
 # Ilustración de prueba sin recursos externos y una marca dibujada en memoria.
 APPEARANCE = """async ([align, largo]) => {
   const logo = document.createElement('canvas');
-  logo.width = 120; logo.height = 96;
+  logo.width = largo && align === 'center' ? 640 : 120; logo.height = 96;
   logo.getContext('2d').fillRect(0, 0, 120, 96);
   const mark = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 490"><rect width="640" height="490"/></svg>';
   const cache = await caches.open('deetsiadi-acceso-v1');
@@ -91,6 +91,40 @@ def check_warning(page):
     print('Nombre largo y aviso con el teclado abierto OK')
 
 
+def check_overlay(page):
+    # En el móvil el teclado puede desplazar la parte visible sin cambiar innerHeight.
+    def visual(height=None, top=0, zoom=1):
+        page.evaluate("""([height, top, zoom]) => {
+          const event = visualViewport.height === height && visualViewport.scale === zoom ? 'scroll' : 'resize';
+          const values = {height, offsetTop: top, scale: zoom};
+          for (const [k,v] of Object.entries(values)) {
+            if (height === null) delete visualViewport[k];
+            else Object.defineProperty(visualViewport, k, {value:v, configurable:true});
+          }
+          visualViewport.dispatchEvent(new Event(event));
+          return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        }""", [height, top, zoom])
+
+    for w, h, visible, top in [(320,568,256,134), (390,844,420,0), (390,844,420,132),
+                               (568,320,197,72), (844,390,248,43), (1024,768,256,106), (1024,768,438,21)]:
+        page.set_viewport_size(dict(width=w, height=h))
+        visual()
+        normal = page.locator('form').bounding_box()
+        visual(visible, 0)
+        if top:
+            visual(visible, top)
+        for selector in ['.loginMark', 'h1', 'label', '#clave', '#ver', 'button[type=submit]', '#aviso']:
+            box = page.locator(selector).bounding_box()
+            assert box and box['y'] >= top - 1 and box['y'] + box['height'] <= top + visible + 1, (selector, w, top, box)
+        expect(page.locator('#clave')).to_be_focused()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        visual(visible, top, 1.5)
+        assert page.locator('form').bounding_box() == normal, ('zoom', w, h)
+        visual()
+        assert page.locator('form').bounding_box() == normal, ('cerrar', w, h)
+    print('Teclado superpuesto, desplazamiento y zoom OK')
+
+
 with instalacion() as (browser, build, password):
     page = pagina(browser, build, oauth=OAUTH, has_touch=True, reduced_motion='reduce')
     page.goto(ORIGIN)
@@ -103,8 +137,9 @@ with instalacion() as (browser, build, password):
             page.locator('#clave').focus()
             check_keyboard(page, 'clave')
             expect(page.locator('#clave')).to_be_focused()
-        if position == 'right' and largo:
+        if position in ('right', 'center') and largo:
             check_warning(page)
+            check_overlay(page)
         page.locator('#clave').fill(password)
         page.locator('#clave').press('Enter')
         expect(page.locator('#googleLogin')).to_be_enabled()

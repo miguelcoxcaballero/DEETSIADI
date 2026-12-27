@@ -290,6 +290,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-64 (alta, `18cc533`). Marcar a dos personas y sustituir el correo de una antes de confirmar. Se evitaba el correo incorrecto pero se marcaba esa entrada como emitida. Se comprueba cada titular antes de escribir en la hoja y sigue el envío a la otra persona. Casos en `entradas-simultaneas.js`.
 
+- IN-51 (media). Si el teclado se superpone sin reducir la altura de la página, al escribir quedaban fuera de pantalla el campo, «Continuar» y el aviso. En un teléfono de 320 × 568, dejar 256 px visibles y desplazar la vista 134 px. El acceso sigue el espacio visible, limita el ancho de los logos apaisados y recupera su distribución al cerrar el teclado. El zoom sigue funcionando. Se cubren el desplazamiento y la rotación con el teclado simulado en `pruebas/acceso_pantallas.py`, también en Firefox y WebKit.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.

@@ -94,20 +94,38 @@ form:has(#aviso:not(:empty)) .campo{border-color:#b3261e;box-shadow:inset 0 0 0 
   #clave{scroll-margin-bottom:84px}
 }
 {{TEMA_CSS}}
+/* Algunos teclados tapan parte de la página sin reducir su altura. */
+main[data-teclado],main.withCover[data-teclado]{
+  position:fixed;inset:var(--teclado-y) 0 auto;min-height:0;height:var(--teclado-alto);
+  overflow:auto;overscroll-behavior:contain;padding-block:4px;row-gap:6px;
+}
+main[data-teclado] form:has(.loginMark){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center}
+main[data-teclado] form>:not(.loginMark,h1){grid-column:1/-1}
+main[data-teclado] form .loginMark{max-width:56px;max-height:36px;margin-bottom:0}
+main[data-teclado] form h1.longName{font-size:clamp(19px,5.6vw,23px)}
+main[data-teclado] form{padding:16px 18px}
+main[data-teclado] form>p:first-of-type{line-height:1.3;margin-bottom:8px}
+main[data-teclado] form button[type=submit]{margin-top:12px}
+main[data-teclado].illustrated #loginBackground{height:100%;container:ilustracion / size}
+main[data-teclado].illustrated #loginBackground img{height:100%;max-height:100%}
+@container ilustracion (max-height:40px){#loginBackground img{visibility:hidden}}
 /* Con el teclado abierto deben caber el campo, el botón y el aviso juntos. */
-@media(max-height:320px){
-  main form{padding:8px 14px}
-  main form h1,main form:has(.loginMark) h1{font-size:22px;line-height:1.15;margin-bottom:3px}
-  main form h1.longName{font-size:clamp(17px,5vw,19px)}
-  main form .loginMark{max-height:30px;max-width:42px}
-  main form>p:first-of-type{line-height:1.25;margin:2px 0 4px}
-  main form label{line-height:1.25;margin:4px 0}
-  main form button[type=submit]{margin-top:8px}
-  main form #aviso:not(:empty){line-height:1.25;margin-top:5px}
-}
-@media(max-height:255px){
-  form:has(#aviso:not(:empty))>p:first-of-type{display:none}
-}
+main[data-teclado][data-bajo]{padding-block:2px;row-gap:2px}
+main[data-bajo] form{padding:8px 14px}
+main[data-bajo] form h1{font-size:22px;line-height:1.15;margin-bottom:3px}
+main[data-bajo] form h1.longName{font-size:clamp(17px,5vw,19px)}
+main[data-bajo] form .loginMark{max-height:30px;max-width:42px}
+main[data-bajo] form>p:first-of-type{font-size:13px;line-height:1.25;margin:2px 0 4px}
+main[data-bajo] form label{font-size:13px;line-height:1.25;margin:4px 0}
+main[data-bajo] form :is(input,#ver){padding:8px 10px}
+main[data-bajo] form button[type=submit]{margin-top:8px;min-height:44px}
+main[data-bajo] form #aviso:not(:empty){font-size:13px;line-height:1.25;margin-top:5px}
+main[data-bajo=mini] form{padding-block:4px}
+main[data-bajo=mini] form h1.longName{font-size:17px}
+main[data-bajo=mini] form label{margin:2px 0}
+main[data-bajo=mini] form button[type=submit]{margin-top:5px}
+main[data-bajo=mini] form:has(#aviso:not(:empty))>p:first-of-type,
+main[data-bajo=mini][data-teclado] form>p:first-of-type{display:none}
 </style>
 </head>
 <body><div id="resuming" role="status">Recuperando sesión…</div>
@@ -137,6 +155,33 @@ form:has(#aviso:not(:empty)) .campo{border-color:#b3261e;box-shadow:inset 0 0 0 
   const ver = document.querySelector('#ver');
   const boton = document.querySelector('[type=submit]');
   const aviso = document.querySelector('#aviso');
+  const area=clave.closest('main'),viewport=window.visualViewport;
+  function fitLogin(){
+    // Al ampliar la página se mantiene la distribución elegida por el usuario.
+    const covered=viewport?.scale===1&&viewport.height>0&&innerHeight-viewport.height>96;
+    const h=covered?Math.floor(viewport.height):innerHeight;
+    area.toggleAttribute('data-teclado',covered);
+    if(covered){
+      area.style.setProperty('--teclado-alto',h+'px');
+      area.style.setProperty('--teclado-y',viewport.offsetTop+'px');
+    }
+    const limite=covered?400:320;
+    if(h>limite)area.removeAttribute('data-bajo');
+    else area.dataset.bajo=h<256?'mini':'si';
+  }
+  function releaseLogin(){
+    window.removeEventListener('resize',fitLogin);
+    viewport?.removeEventListener('resize',fitLogin);
+    viewport?.removeEventListener('scroll',fitLogin);
+    delete area.dataset.teclado;
+    delete area.dataset.bajo;
+    area.style.removeProperty('--teclado-alto');
+    area.style.removeProperty('--teclado-y');
+  }
+  window.addEventListener('resize',fitLogin);
+  viewport?.addEventListener('resize',fitLogin);
+  viewport?.addEventListener('scroll',fitLogin);
+  fitLogin();
   function mostrarClave(mostrar) {
     clave.type = mostrar ? 'text' : 'password';
     ver.setAttribute('aria-label', mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña');
@@ -238,6 +283,7 @@ form:has(#aviso:not(:empty)) .campo{border-color:#b3261e;box-shadow:inset 0 0 0 
       script.textContent=source.textContent;
       source.remove();
       if(salida)await salida.finished.catch(()=>{});
+      releaseLogin();
       const appearance=clearLogin?.(true);
       document.removeEventListener('visibilitychange',alCambiar);
       window.removeEventListener('pagehide',ocultar);
