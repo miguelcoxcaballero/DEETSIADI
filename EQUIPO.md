@@ -238,6 +238,12 @@ Paellas, dos móviles con la misma hoja simulada. Pruebas en `entradas-simultane
 
 - PA-47 (baja, `dd2c24a`). Entre 320 y 360 px el tercer logo quedaba aislado debajo de los colores. Ahora los tres huecos aprovechan el ancho disponible. Revisadas 36 vistas con y sin logos hasta 3840 px. En `bf84f79` la prueba de cambio de foto espera al cierre de la imagen, ya que el segundo lector de PA-43 se puede cargar después del primer fotograma.
 
+- PA-48 (media, `84e939c`). Pulsar Probar al elegir un logo o mientras se lee el diseño compartido descargaba la entrada anterior. La prueba espera a las imágenes vigentes y se cancela al cambiar de evento. Ocho casos de `entradas-preparacion.js` pasan en Chromium, Firefox y WebKit.
+
+- PA-49 (alta, `c9cc1c1`). Mover la hoja o la carpeta de entradas durante el envío podía dejar un PDF o un aviso en el destino equivocado. Se comprueba la ubicación antes de emitir, subir y compartir. Doce casos de `entradas-carpetas.js` pasan en los tres motores. Con cinco entradas se añaden quince lecturas de metadatos y ninguna escritura.
+
+- PA-50 (alta, `48e08d0`). Cambiar el correo, el código o la carpeta mientras Drive tarda en confirmar la retirada de un permiso. La espera repetía la consulta del PDF pero mantenía el destinatario anterior. Ahora se revisan juntos en cada intento. Seis casos nuevos de `entradas-revision.js` pasan en los tres motores, tanto en Mi unidad como en unidades compartidas.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
