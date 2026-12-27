@@ -382,3 +382,6 @@ Petición del usuario del 26 de diciembre, hecha: un zip adjunto a un aviso, a u
 
 - IN-46 a IN-49 · integrados tal cual, con sus pruebas.
 - PA-57 a PA-62 · integrados. He añadido el borrado de las copias `paellas_ticket_design_` anteriores a la v3, que ya no se leen y con los logos ocupaban el almacenamiento del navegador. El QR vectorial de PA-59 también se lee con ZXing a 60, 100 y 200 ppp.
+
+- IN-50 a IN-54 · integrados con un cambio en IN-52 e IN-53. Salir de Personas justo después de confirmar cancelaba el cambio («no se cambia de curso a mitad de un cambio de acceso», en `permisos.test.mjs`, fallaba siempre). Ya no se exige que la lista siga abierta. Cuenta, curso y carpeta se siguen comprobando. Un caso más en `personas-solicitudes.test.mjs`. Al tocar Personas hay que pasar también `permisos`.
+- PA-63 a PA-69 · integrados con un cambio en PA-69. En vertical «Enviar todas» vuelve abajo: quien usa la web pidió las acciones al alcance del pulgar. Se aparta al bajar y el final de la lista queda libre, con prueba en `entradas-pantalla.js`. Con el móvil girado se queda junto a los recuentos, como proponías. PA-67 aplicado en `inicio.js`.
