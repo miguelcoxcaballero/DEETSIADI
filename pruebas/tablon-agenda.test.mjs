@@ -95,3 +95,56 @@ for (const evento of [false, true]) {
     sinErrores(p);
   });
 }
+
+for (const seccion of ['Áreas', 'Tareas', 'Ficha', 'Calendario']) {
+  test('el reloj actualiza ' + seccion + ' sin tocar los archivos', { skip: !hayFuente }, async t => {
+    const { m, d, admin, quien } = await iniciar(t);
+    const fin = new Date();
+    if (fin.getUTCDate() === 1) fin.setUTCDate(0); // Dos días del mismo mes.
+    const fecha = new Date(+fin - 86400000).toISOString().slice(0, 10);
+    const hoy = fin.toISOString().slice(0, 10);
+    d.crear(admin, 'Jornada.txt', d.ids.comuTareas, { mimeType: 'text/plain', appProperties: { deleItem: '1' },
+      contenido: Buffer.from(['Tarea: Jornada de puertas abiertas', 'Creación: ' + fecha, 'Fecha: ' + fecha,
+        'Hora: 10:00', 'Responsable: ', 'Enlace: ', '', 'Acompañar al grupo'].join('\n')) });
+    const p = await m.entrar(quien);
+    const instante = await p.evaluate(dia => new Date(dia + 'T10:00:30').getTime(), fecha);
+    await p.clock.setFixedTime(instante);
+    await abrirArea(p, 'comu');
+    const aviso = p.locator('#soon [data-task]').filter({ hasText: 'Jornada de puertas abiertas' });
+    await aviso.waitFor({ state: 'attached' });
+    // Dejar que llegue el primer recuento: su repintado podría ocultar el fallo del reloj.
+    await p.waitForResponse(r => new URL(r.url()).searchParams.get('q')?.includes('deleCurso'));
+    let selector;
+    if (seccion === 'Calendario') {
+      await p.click('#classHead [data-tab=Calendario]');
+      const dia = p.locator('.grid [data-day="' + fecha + '"]');
+      if (!await dia.count()) await p.click('[data-month="-1"]');
+      await dia.click();
+      assert.equal(await dia.getAttribute('aria-current'), 'date');
+      await p.clock.setFixedTime(await p.evaluate(d => new Date(d + 'T00:01:00').getTime(), hoy));
+      await p.locator('.grid [data-day="' + hoy + '"][aria-current=date]').waitFor({ timeout: 9000 });
+      assert.equal(await dia.getAttribute('aria-pressed'), 'true');
+      await p.click('.agenda [data-day="' + hoy + '"]');
+      assert.equal(await p.locator('.grid [aria-current=date]').getAttribute('aria-pressed'), 'true');
+    } else {
+      if (seccion === 'Áreas') {
+        await p.goBack();
+        selector = '.tile[data-area=comu] .caption b';
+      } else if (seccion === 'Tareas') {
+        await p.click('#classHead [data-tab=Tareas]');
+        selector = '#content .row-card .when';
+      } else {
+        await aviso.click();
+        selector = '#task .dueLine';
+      }
+      const etiqueta = p.locator(selector).first();
+      await etiqueta.waitFor({ state: 'attached' });
+      assert.match(await etiqueta.textContent(), /10:00/);
+      assert.equal(await etiqueta.evaluate(b => b.classList.contains('late')), false);
+      await p.clock.setFixedTime(instante + 60000);
+      await p.locator(selector + '.late').first().waitFor({ state: 'attached', timeout: 9000 });
+      assert.match(await etiqueta.textContent(), /10:00/);
+    }
+    sinErrores(p);
+  });
+}

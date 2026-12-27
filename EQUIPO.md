@@ -518,6 +518,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-113 (alta, `1ec4d27`). Al perder edición entre la entrada y el recibo, se podía quedar sin actualizar la fila o constar el acceso de otro titular. Conservar la marca mientras solo se pueda leer. Al recuperar edición, revisar la persona y la última entrada antes de escribir. Cinco casos en `lector-confirmacion`, incluidos el cambio de orden y una anulación desde otra puerta.
 
+- IN-119 (media, parche `actualizar-fechas-y-vencimientos` tras IN-118). Dejar abiertas Áreas o Tareas hasta vencer una entrega, o mantener Calendario al cambiar de día. La fecha y el estado quedaban desfasados sin cambios en Drive. Actualizar con la comprobación habitual al vencer el siguiente plazo o cambiar el día, sin consultas adicionales ni mover la fecha seleccionada. Casos en `tablon-agenda`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
