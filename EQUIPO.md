@@ -540,6 +540,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-118 (media, `6c81751`). Personalizar el título, el pie y un logo. Al volver a Inicio o salir de la cuenta se conservaban en el editor oculto junto con la vista previa. Se vacía la vista y se suelta la acción de reintento. En `entradas-logotipos` se comprueba que al volver se carga el diseño de Drive sin cambios.
 
+- PA-119 (media, `5379190`). Tras escanear una entrada ya usada, «Cancelar» recibía el foco fuera de la vista, por ejemplo a 390 × 396 o 460 × 521. La regla de los tres botones respeta el modo compacto y también cubre las ventanas anchas de poca altura. Diez tamaños en `lector-ficha`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
