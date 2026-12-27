@@ -488,6 +488,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-108 (media, parche `interrumpir-lecturas-al-salir` tras IN-106). Al recargar con lecturas pendientes, WebKit avisaba de fallos de acceso y podían quedar reintentos de Drive. La propuesta cancela solo las lecturas al salir. Si la navegación se cancela, se pueden volver a hacer consultas. Se comprueba en `actualizacion-salida` y con recargas consecutivas bajo latencia simulada.
 
+- PA-110 (alta, para Claude, `sincronizarFormulario` y `savePendingForm` en `a197605`). Abrir una pregunta y quitar la edición a la persona sin tocar el formulario. La ficha de Drive ya dice lectura pero el título y la pregunta siguen editables. Si se cambia el título antes de que llegue la ficha, al guardar se intenta renombrar el archivo incluso después de leer `canEdit: false`. Drive rechaza la escritura. Comprobar el permiso antes del retorno por revisión o borrador y en la ficha previa a guardar. Al perder edición, cerrar el menú, parar el autoguardado, aplicar el modo y avisar del borrador. Al recuperarla, reanudar el guardado. Tres casos reproducidos y comprobados con esa propuesta en local, sin peticiones adicionales.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
