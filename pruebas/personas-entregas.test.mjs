@@ -2,9 +2,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { montar, hayFuente } from './montaje.mjs';
-import { abrirArea, aviso, nuevaTarea, personales, sinErrores } from './ayuda.mjs';
+import { abrirArea, aceptarGestion, aviso, nuevaTarea, personales, sinErrores } from './ayuda.mjs';
 
-async function promocion(t, general) {
+async function promocion(t, general, invitar = false) {
   const m = await montar();
   t.after(() => m.cerrar());
   const d = m.drive, raiz = d.archivos.get(d.ids.raiz), area = d.archivos.get(d.ids.comu);
@@ -22,8 +22,14 @@ async function promocion(t, general) {
   entrega.app.add(admin);
   if (general) await p.click('#membersLink');
   else await p.click('#classHead [data-tab=Personas]');
-  await p.click('[data-person="' + email + '"]');
-  await p.click('#popMenu button:has-text("' + (general ? 'Hacer administrador' : 'Hacer coordinador') + '")');
+  if (invitar) {
+    await p.click('[data-people=invite][data-leader="1"]');
+    await p.fill('#invitePanel .chips input', email);
+    await p.press('#invitePanel .chips input', 'Enter');
+  } else {
+    await p.click('[data-person="' + email + '"]');
+    await p.click('#popMenu button:has-text("' + (general ? 'Hacer administrador' : 'Hacer coordinador') + '")');
+  }
   return { p, d, carpeta, entrega, email, titular, admin };
 }
 
@@ -51,14 +57,13 @@ for (const general of [false, true]) {
         return respuesta;
       };
       await p.click('#ask .primary');
-      await p.waitForSelector('#people.working', { state: 'detached', timeout: 20000 });
+      await aviso(p, baja ? 'ha cambiado' : general ? 'ya administra' : 'ya coordina', 20000);
       assert.ok(activado && leidas);
       assert.equal(d.rol(carpeta, email), baja ? 'reader' : 'writer');
       assert.equal(compartidas, baja ? 0 : 1);
       assert.equal(d.rol(entrega, email), baja ? undefined : 'writer');
       assert.equal(d.rol(entrega, titular), 'writer');
       assert.equal(d.correos.length, 0);
-      await aviso(p, baja ? 'ha cambiado' : general ? 'ya administra' : 'ya coordina');
       sinErrores(p);
     });
   }
@@ -93,13 +98,129 @@ test('al perder la coordinación durante un reparto no se vuelven a abrir las en
       return respuesta;
     };
     await p.click('#ask .primary');
-    await p.waitForSelector('#people.working', { state: 'detached', timeout: 20000 });
+    await aviso(p, 'ha cambiado', 20000);
     assert.ok(retirada);
     assert.equal(d.rol(carpeta, email), 'reader');
     for (const f of entregas) {
       assert.equal(d.rol(f, email), undefined);
       assert.equal(d.rol(f, titular), 'writer');
     }
-    await aviso(p, 'ha cambiado');
+    sinErrores(p);
+  });
+
+for (const general of [false, true]) {
+  for (const baja of [true, false]) {
+    test((general ? 'Invitar a administrar' : 'Invitar a coordinar') + (baja
+      ? ' respeta el rol que se retiró al autorizar las entregas'
+      : ' reanuda las entregas sin repetir la invitación'),
+    { skip: !hayFuente }, async t => {
+      const { p, d, carpeta, entrega, email, titular, admin } = await promocion(t, general, true);
+      entrega.app.delete(admin);
+      const atender = d.atender.bind(d);
+      let permisos = 0;
+      d.atender = pet => {
+        if (pet.method === 'POST' && new URL(pet.url).pathname.endsWith('/' + carpeta.id + '/permissions')) permisos++;
+        return atender(pet);
+      };
+      await p.click('#invitePanel [type=submit]');
+      await p.waitForSelector('#manageAccess[open]', { timeout: 15000 });
+      assert.equal(d.rol(carpeta, email), 'writer');
+      assert.equal(d.rol(entrega, email), undefined);
+      const avisos = d.correos.length;
+      if (baja) {
+        d.dar(carpeta.id, email, 'reader');
+        d.tocar(carpeta);
+      }
+      await aceptarGestion(p);
+      await aviso(p, baja ? 'ha cambiado' : 'ya está dentro', 20000);
+      assert.equal(d.rol(carpeta, email), baja ? 'reader' : 'writer');
+      assert.equal(d.rol(entrega, email), baja ? undefined : 'writer');
+      assert.equal(d.rol(entrega, titular), 'writer');
+      assert.equal(permisos, 1);
+      assert.equal(d.correos.length, avisos);
+      sinErrores(p);
+    });
+  }
+}
+
+for (const baja of [true, false]) {
+  test('al autorizar el área ' + (baja ? 'no se repone un acceso retirado de la intranet' : 'se respeta la primera alta de la intranet'),
+    { skip: !hayFuente }, async t => {
+      const m = await montar();
+      t.after(() => m.cerrar());
+      const d = m.drive, raiz = d.archivos.get(d.ids.raiz), area = d.archivos.get(d.ids.comu);
+      const admin = raiz.permisos.find(r => r.role === 'owner').email;
+      const email = [...d.cuentas.keys()].find(e => !d.rol(raiz, e));
+      raiz.app.add(admin);
+      area.app.delete(admin);
+      const p = await m.entrar(admin);
+      await abrirArea(p, 'comu', 'Personas');
+      await p.click('[data-people=invite][data-leader="1"]');
+      await p.fill('#invitePanel .chips input', email);
+      await p.press('#invitePanel .chips input', 'Enter');
+      const atender = d.atender.bind(d);
+      let permisos = 0;
+      d.atender = pet => {
+        if (pet.method === 'POST' && new URL(pet.url).pathname.endsWith('/' + raiz.id + '/permissions')) permisos++;
+        return atender(pet);
+      };
+      await p.click('#invitePanel [type=submit]');
+      await p.waitForSelector('#manageAccess[open]', { timeout: 15000 });
+      assert.equal(d.rol(raiz, email), 'reader');
+      assert.equal(d.rol(area, email), 'reader');
+      if (baja) {
+        raiz.permisos = raiz.permisos.filter(r => r.email !== email);
+        d.tocar(raiz);
+      }
+      await aceptarGestion(p);
+      await aviso(p, baja ? 'ha cambiado' : 'ya está dentro', 20000);
+      assert.equal(d.rol(raiz, email), baja ? undefined : 'reader');
+      assert.equal(d.rol(area, email), baja ? undefined : 'writer');
+      assert.equal(permisos, 1);
+      assert.equal(d.correos.length, baja ? 0 : 1);
+      sinErrores(p);
+    });
+}
+
+test('al invitar a coordinar a dos personas solo se continúa con la que conserva el rol',
+  { skip: !hayFuente }, async t => {
+    const { p, d, carpeta, entrega, email, titular, admin } = await promocion(t, false, true);
+    const otra = [...d.cuentas.keys()].find(e => e !== email && e !== titular && d.rol(carpeta, e) === 'reader');
+    assert.ok(otra);
+    entrega.app.delete(admin);
+    await p.fill('#invitePanel .chips input', otra);
+    await p.press('#invitePanel .chips input', 'Enter');
+    await p.click('#invitePanel [type=submit]');
+    await p.waitForSelector('#manageAccess[open]', { timeout: 15000 });
+    assert.equal(d.rol(carpeta, email), 'writer');
+    assert.equal(d.rol(carpeta, otra), 'writer');
+    const avisos = d.correos.length;
+    d.dar(carpeta.id, email, 'reader');
+    d.tocar(carpeta);
+    await aceptarGestion(p);
+    await aviso(p, 'ha cambiado', 20000);
+    assert.equal(d.rol(carpeta, email), 'reader');
+    assert.equal(d.rol(entrega, email), undefined);
+    assert.equal(d.rol(carpeta, otra), 'writer');
+    assert.equal(d.rol(entrega, otra), 'writer');
+    assert.equal(d.correos.length, avisos);
+    sinErrores(p);
+  });
+
+test('un cambio de cuenta con el mismo correo durante la invitación no da acceso a las entregas',
+  { skip: !hayFuente }, async t => {
+    const { p, d, carpeta, entrega, email, admin } = await promocion(t, true, true);
+    entrega.app.delete(admin);
+    await p.click('#invitePanel [type=submit]');
+    await p.waitForSelector('#manageAccess[open]', { timeout: 15000 });
+    assert.equal(d.rol(carpeta, email), 'writer');
+    const ver = d.permisoVista.bind(d);
+    d.permisoVista = (e, rol) => {
+      const dato = ver(e, rol);
+      return e === email ? { ...dato, id: dato.id + 'otra' } : dato;
+    };
+    await aceptarGestion(p);
+    await aviso(p, 'ha cambiado', 20000);
+    assert.equal(d.rol(entrega, email), undefined);
     sinErrores(p);
   });

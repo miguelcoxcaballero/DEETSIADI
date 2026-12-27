@@ -322,6 +322,10 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-58 (alta, parche `comprobar-reparto` tras IN-56). Al promover a coordinación o administración se buscan las entregas privadas. Si desde otra sesión se retira el rol durante esa búsqueda, se vuelven a compartir carpetas. El parche comprueba el rol antes de cada tanda de tres, también si se retira durante el reparto. `personas-entregas.test.mjs` reproduce las dos bajas y un reparto interrumpido en siete carpetas. Pasan los cinco casos en los tres motores y los 36 de la revisión conjunta con `permisos`, `personas-roles` y `personas-destino` en Chromium. Una escritura que ya esté en vuelo sigue dependiendo de Drive.
 
+- IN-59 (alta, parche `continuar-invitacion` tras IN-58). Invitar a coordinar o administrar desde el botón de añadir y retirar el permiso desde otra sesión mientras Google pide autorización para las entregas. Al volver se volvía a invitar a la persona. Se comprueba cada permiso ya confirmado y solo se continúa con las cuentas vigentes, sin repetir correos. Ocho casos más en `personas-entregas.test.mjs`. En IN-58 la prueba ya espera al resultado de la operación antes de revisar las carpetas.
+
+- PA-73 (media, 25498be). En Puerta con teclado superpuesto el primer resultado y Parar podían quedar tapados. Reajustada la altura de la cámara, la búsqueda y la lista al espacio disponible. Dos casos táctiles en `lector-pantallas.js` y revisión en 26 combinaciones con la cámara activa y apagada.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
