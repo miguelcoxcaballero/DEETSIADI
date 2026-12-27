@@ -13,7 +13,7 @@ async function preparar(t) {
   const [titular, otra] = raiz.permisos.filter(r => r.role === 'reader' && d.rol(area, r.email) === 'reader').map(r => r.email);
   const p = await m.entrar(admin);
   await abrirArea(p, 'comu', 'Tareas');
-  return { p, d, raiz, area, coordinacion, titular, otra };
+  return { p, d, raiz, area, coordinacion, titular, otra, admin };
 }
 
 function duranteLaEntrega(d, titular, limitada, cambiar) {
@@ -99,6 +99,78 @@ for (const limitada of [false, true]) {
       assert.equal(d.rol(propia, otra), 'writer');
       assert.equal(d.rol(propia, titular), 'writer');
       assert.deepEqual(d.correos.map(c => c.para), [titular]);
+      sinErrores(p);
+    });
+}
+
+for (const [nivel, privada, limitada] of [
+  ['entrega', false, false], ['tarea', true, true], ['sección', true, false],
+  ['área', true, true], ['curso', true, false], ['papelera', true, true]
+]) {
+  test('el reparto de una tarea se detiene si cambia el destino en Drive al tocar la carpeta de ' + nivel,
+    { skip: !hayFuente }, async t => {
+      const { p, d, admin, titular } = await preparar(t);
+      const externa = d.crear(admin, 'Otra carpeta', null);
+      let entrega, version;
+      const permisos = duranteLaEntrega(d, titular, limitada, propia => {
+        entrega = propia;
+        if (nivel === 'papelera') {
+          propia.trashed = true;
+          d.tocar(propia);
+        } else {
+          let destino = propia;
+          for (const paso of ['entrega', 'tarea', 'sección', 'área', 'curso']) {
+            if (nivel === paso) break;
+            destino = d.archivos.get(destino.parents[0]);
+          }
+          destino.parents = [externa];
+          d.tocar(destino);
+        }
+        version = propia.version;
+      });
+      await nuevaTarea(p, { titulo: 'Plano', gente: [titular], privada });
+      await p.waitForFunction(() => /Tarea asignada|acceso al área|Falta la carpeta|ha cambiado|ha movido/.test(document.querySelector('#toast').textContent));
+      assert.deepEqual(permisos(), [], 'Se compartió una carpeta después de moverla');
+      assert.equal(entrega.version, version);
+      assert.notEqual(entrega.appProperties.lista, '1');
+      assert.equal(d.correos.length, 0);
+      assert.match(await p.locator('#toast').textContent(), /ha cambiado|ha movido/);
+      sinErrores(p);
+    });
+}
+
+for (const quitar of [false, true]) {
+  test('editar la tarea no altera una entrega trasladada al ' + (quitar ? 'retirar a su titular' : 'hacerla visible'),
+    { skip: !hayFuente }, async t => {
+      const { p, d, admin, titular, otra } = await preparar(t);
+      await nuevaTarea(p, { titulo: 'Plano', gente: [titular, otra], avisar: false });
+      await aviso(p, 'Tarea asignada');
+      const externa = d.crear(admin, 'Carpeta compartida', null);
+      d.dar(externa, otra, 'reader');
+      await p.click('#task [data-options]');
+      await p.click('#commands [data-edit]');
+      if (quitar) {
+        await p.click('#assignOpen');
+        await p.uncheck('.pickList input[value="' + titular + '"]');
+        await p.click('#assignPanel .primary');
+      } else await p.uncheck('[name=private]');
+      await p.waitForFunction(() => !document.querySelector('#toast').matches(':popover-open'));
+      let entrega, version;
+      const permisos = duranteLaEntrega(d, titular, true, propia => {
+        entrega = propia;
+        entrega.parents = [externa];
+        d.tocar(entrega);
+        version = entrega.version;
+      });
+      await p.click('#entry [type=submit]');
+      await p.waitForFunction(() => document.querySelector('#toast').matches(':popover-open') &&
+        /Tarea asignada|acceso al área|Falta la carpeta|ha cambiado|ha movido/.test(document.querySelector('#toast').textContent));
+      assert.deepEqual(permisos(), []);
+      assert.equal(entrega.version, version);
+      assert.ok(entrega.limitada);
+      assert.equal(d.rol(entrega, titular), 'writer');
+      assert.equal(d.rol(entrega, otra), undefined);
+      assert.match(await p.locator('#toast').textContent(), /ha cambiado|ha movido/);
       sinErrores(p);
     });
 }

@@ -376,6 +376,10 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-73 (alta, parche `revisar-asignaciones` tras IN-71). Dar de baja a alguien o cambiar la coordinación durante el reparto de una tarea seguía compartiendo la entrega con quien había salido. Ahora se comprueban los permisos antes de compartir, se respeta el relevo de coordinación y se evita el correo a quien perdió el acceso. Las entregas en paralelo comparten solo la lectura en curso. Siete casos en `tareas-permisos.test.mjs`, 61 más con permisos, tareas y entregas.
 
+- IN-74 (alta, parche `asignar-en-su-carpeta` tras IN-73). Si alguien movía una tarea, su entrega o una carpeta superior al consultar los permisos, se podía compartir o abrir la entrega en su nueva ubicación. Comprobar la ruta hasta la raíz antes de asignar, hacer visible o retirar el acceso. Ocho casos reproducidos antes del cambio. Después pasan los 15 de `tareas-permisos` en los tres motores y 80 más en Chromium. Aplicación comprobada también sobre `afff290`.
+
+- PA-85 (media, `10052b8`). Al marcar una entrada se recalculaba el estilo de toda la lista por una regla del diálogo de diseño. Se acota la regla a la cabecera y las acciones. Con 1802 personas en la prueba local, la mediana al marcar una casilla bajó de 445 a 100 ms. Las 40 capturas del diálogo coinciden y pasan los diez casos de conflictos en los tres motores.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
