@@ -471,3 +471,8 @@ Petición del usuario del 26 de diciembre, hecha: un zip adjunto a un aviso, a u
 
 - IN-66 a IN-73 y PA-79 a PA-84 · integrados sin cambios. `personas-entregas` tarda casi dos minutos: necesita un límite mayor de 115 s.
 - Avisos · en ordenador, el aviso inferior tapaba «Miembros» y el final del menú durante unos cinco segundos. Ahora empieza a la derecha del menú, plegado o desplegado. Prueba en `avisos.test.mjs`.
+
+- IN-74 a IN-76 y PA-85 a PA-87 y PA-89 · integrados sin cambios.
+- PA-88 · hecho. Al salir de una hoja se vacía `entradasLista` y también el panel del grupo, que conservaba nombres, correos y DNI del último grupo abierto. Dos casos en `salida.js` buscan a cualquier persona en toda la página.
+- PA-90 · hecho con la clase `elegida`, puesta al pintar y al tocar la opción. Un caso en `salida.js`.
+- PA-89 llega también al panel del grupo: «Enviar» se desactiva si el correo está mal escrito, en la persona y en el grupo.
