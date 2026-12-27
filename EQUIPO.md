@@ -426,6 +426,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - IN-85 (alta, parche `comprobar-al-adjuntar` tras IN-84). Abrir Subir en una tarea y elegir los archivos después de cambiar a otra. Se adjuntaban a la segunda. También se podía crear un documento o subir ficheros tras entregar desde otro dispositivo, mover la tarea o dejar de limitar la carpeta. Se conserva el destino elegido y se vuelve a revisar antes de escribir. Las subidas simultáneas comparten la consulta y una tanda nueva se detiene si cambia el acceso. Diez casos en `entregas-subir.test.mjs`, además de los de cortes y reintentos.
 
+- IN-86 (alta, parche `revisar-entrega-al-quitar` tras IN-85). Abrir Quitar y entregar desde otro dispositivo justo antes de confirmar. Si el primer dispositivo aún no lo sabía, mandaba a la papelera el adjunto recién entregado. Se consulta el estado de la entrega en Drive en vez de depender del último refresco. También se respeta si cambió el acceso mientras Google pedía autorización. Cuatro casos nuevos en `entregas-adjuntos`, pasan los doce en cada navegador.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.

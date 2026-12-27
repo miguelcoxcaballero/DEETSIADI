@@ -38,9 +38,9 @@ async function abrir(t, autorizar = false) {
   return { a, fichero: d.archivos.get(id) };
 }
 
-for (const cambio of ['archivo', 'tarea', 'nombre', 'versión', 'entregada', 'autorización']) {
+for (const cambio of ['archivo', 'tarea', 'nombre', 'versión', 'entregada', 'acaba de entregarse', 'entregada y anulada', 'carpeta abierta', 'autorización', 'acceso cambiado al autorizar']) {
   test('quitar un adjunto comprueba su destino después de confirmar: ' + cambio, { skip: !hayFuente }, async t => {
-    const permiso = cambio === 'autorización';
+    const permiso = cambio === 'autorización' || cambio === 'acceso cambiado al autorizar';
     const { a, fichero } = await abrir(t, permiso);
     if (permiso) {
       await a.click('#ask .primary');
@@ -48,13 +48,18 @@ for (const cambio of ['archivo', 'tarea', 'nombre', 'versión', 'entregada', 'au
     }
     if (cambio === 'nombre') fichero.name = 'Otro plano.txt';
     else if (cambio === 'versión') d.tocar(fichero);
-    else if (cambio === 'entregada') {
-      const id = d.crear(titular, 'Estado de la entrega.json', carpeta.id, {
-        mimeType: 'application/json', contenido: Buffer.from('{"estado":"entregada"}'),
-        appProperties: { deleTipo: 'estado', deleCurso: d.ids.curso, persona: titular, estado: 'entregada', post: carpeta.appProperties.post }
-      });
-      t.after(() => { d.archivos.delete(id); });
-      await a.waitForSelector('.panel .state.done');
+    else if (cambio === 'carpeta abierta' || cambio === 'acceso cambiado al autorizar') {
+      carpeta.limitada = false;
+      t.after(() => { carpeta.limitada = true; });
+    } else if (['entregada', 'acaba de entregarse', 'entregada y anulada'].includes(cambio)) {
+      for (const estado of cambio === 'entregada y anulada' ? ['entregada', 'anulada'] : ['entregada']) {
+        const id = d.crear(titular, 'Estado de la entrega.json', carpeta.id, {
+          mimeType: 'application/json', contenido: Buffer.from(JSON.stringify({ estado })),
+          appProperties: { deleTipo: 'estado', deleCurso: d.ids.curso, persona: titular, estado, post: carpeta.appProperties.post }
+        });
+        t.after(() => { d.archivos.delete(id); });
+      }
+      if (cambio === 'entregada') await a.waitForSelector('.panel .state.done');
     } else {
       const destino = cambio === 'tarea' ? tarea : fichero, anterior = destino.parents;
       const nueva = d.crear(titular, 'Archivo', null);
