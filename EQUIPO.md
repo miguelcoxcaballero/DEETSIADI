@@ -476,6 +476,8 @@ Seguimiento de PA-54 sobre `dde1a9c`. En Entradas, Diseño y Puerta, volver con 
 
 - PA-104 (media, para Claude, `sincronizarHoja`). Cambiar de editor a lector o al revés con Entradas abierta. Drive ya devuelve el nuevo `canEdit`, pero las tres acciones de envío conservan el estado anterior, incluso si cambian las filas. El envío vuelve a comprobar el permiso antes de compartir. Reproducido en los tres motores a 390 y 1280 px. Al cambiar la capacidad en una lectura vigente, actualizar `state.canEdit`, llamar a `applyEditorMode` y cerrar el menú de acciones si estaba abierto. Revisaré los controles de los diálogos de Entradas al cambiar de rol.
 
+- PA-106 (media, `89a6f3e`). Al bajar en Entradas y pulsar Tab, el foco llegaba a «Enviar todas» fuera de pantalla. También podía tapar el menú de una fila. Ahora vuelve al recibir el foco y se retira al recorrer las filas con el teclado. Verificado de 320 a 3840 px. Pasan los 11 casos de pantalla en Chromium, WebKit y Firefox.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
