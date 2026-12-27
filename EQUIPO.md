@@ -550,6 +550,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - IN-122 (media, pruebas de acceso). WebKit bloqueaba en las pruebas las imágenes locales de la portada y no conservaba su apariencia al recargar. Usar un perfil temporal por página en ese motor y dejar pasar los objetos locales del mismo origen. Las seis pruebas de Python pasan en Chromium, Firefox y WebKit. Selección de motor en `pruebas/README.md`.
 
+- PA-123 (alta, `f34c18b`). En Puerta, marcar una entrada, registrar otro paso con la misma entrada en un segundo puesto y pulsar Deshacer en el primero. Se anulaban los dos accesos. Revisar la última marca antes de anular, también al reintentar tras un corte. Se puede anular después de ver el último paso. Tres casos en `lector-confirmacion`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
