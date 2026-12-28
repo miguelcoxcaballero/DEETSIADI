@@ -608,6 +608,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-137 (alta, `d19fc3d`). Al preparar entradas o registrar un paso, reordenar la hoja durante un 401 o 429. Se podían asignar códigos a otra persona, sobrescribir una columna nueva o marcar la fila equivocada. Recalcular las celdas desde la hoja actual manteniendo los códigos impresos. Casos en `entradas-esperas`.
 
+- IN-136 (alta, parche `confirmar-el-destino-del-ultimo-bloque` tras IN-135). Empezar una subida de más de 8 MiB en Archivos, en el material de una publicación o en una entrega. Tras el primer bloque, mover la carpeta o el área, o corregir el enunciado antes de terminar. Se completaba el archivo en el destino anterior. Volver a validar el destino antes del último bloque, también al reanudar tras un corte. Casos en `subidas-destino`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
