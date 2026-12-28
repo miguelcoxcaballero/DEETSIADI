@@ -644,6 +644,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-149 (media, `eb7e9e7`). Al enfocar dos entradas impresas alineadas, el lector local de cámara a veces seguía esperando aunque pudiera leer ambas por separado. Tras tres fotogramas sin lectura, comprobar las zonas separadas. Si solo se puede leer una de las dos, esperar al siguiente fotograma. La cámara con detector nativo sigue usando un único lector. Prueba en `lector-varios` y 96 escenas de vídeo simulado.
 
+- PA-150 (media, `fc151b9`). Al escanear con la lista pendiente de actualizar, Mayús y Tab podían llevar el foco a la pantalla de atrás. Tanto con notas breves como largas, la tecla llega a Cancelar y el foco sigue dentro al terminar la consulta. Casos en `lector-ficha`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
