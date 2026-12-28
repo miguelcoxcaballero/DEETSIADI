@@ -610,6 +610,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - IN-136 (alta, parche `confirmar-el-destino-del-ultimo-bloque` tras IN-135). Empezar una subida de más de 8 MiB en Archivos, en el material de una publicación o en una entrega. Tras el primer bloque, mover la carpeta o el área, o corregir el enunciado antes de terminar. Se completaba el archivo en el destino anterior. Volver a validar el destino antes del último bloque, también al reanudar tras un corte. Casos en `subidas-destino`.
 
+- IN-137 (alta, parche `comprobar-archivos-antes-de-editar` tras IN-136). Dejar abierto el menú de Archivos o el cambio de nombre y mover o editar el archivo desde otro equipo. Aún se podía renombrar o retirar el original, incluso tras volver a autorizar. Deshacer también podía restaurarlo en otra carpeta. Comprobar la ubicación, la versión, el permiso y el nombre disponible al confirmar cada cambio. Casos en `archivos-destino`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
