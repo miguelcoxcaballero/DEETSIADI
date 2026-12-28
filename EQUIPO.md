@@ -618,6 +618,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-140 (alta, `95b8ebb`). Al preparar dos copias a la vez, Drive podía reintentar el traslado de la segunda a la papelera con los datos anteriores a un 401 o 429. Si ya era la única copia o alguien le había dado acceso, cambiado el nombre o actualizado el contenido, se retiraba igualmente. Volver a comprobar las copias, el acceso, la revisión y la sesión antes de cada intento y respetar Parar. Casos en `entradas-simultaneas`.
 
+- IN-138 (alta, parche `confirmar-la-ruta-en-archivos-y-material` tras IN-137). Mover una carpeta o su carpeta superior dentro del área con Archivos o el selector de material abiertos. Se seguía viendo otra ubicación bajo la ruta anterior y se podía crear o subir allí. Validar los tramos visibles en paralelo sin volver a pedir el curso y el área. Al recargar, si la lista llega antes que las publicaciones, proteger Material y las secciones sin perder las filas. Casos en `archivos-acceso`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
