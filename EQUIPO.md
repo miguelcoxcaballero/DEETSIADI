@@ -630,6 +630,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - IN-141 (media, acceso). Con la letra al doble, abrir el teclado en el móvil y enviar una contraseña incorrecta. El aviso e incluso el campo podían quedar fuera de la zona visible. Ajustar el desplazamiento al enfocar, al cambiar la altura y al fallar, sin impedir la lectura manual ni mover la página al hacer zoom. Con el teléfono girado y muy poco alto, el campo aprovecha el ancho de la ilustración mientras está abierto el teclado. Prueba en `acceso_pantallas.py`.
 
+- PA-143 (alta, `f19bf89`). En Puerta, cargar una foto de dos entradas alineadas o de cuatro con tres copias de una. Las franjas de color unían los recortes y se podía mostrar solo una persona. Separar los bordes de cada eje e incluir el cuarto código si el primero se leyó al recortar. Leer cada recorte de foto a tamaño original antes de ampliarlo. Se mantiene la resolución de la cámara. Prueba en `lector-fotos` y ensayo con 2000 fotografías simuladas de entradas en PDF.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
