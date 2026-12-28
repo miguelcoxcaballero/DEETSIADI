@@ -648,6 +648,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-151 (media, para Claude, Grupos). En Firefox a 1280 × 860, tras confirmar Pagado en la ficha, el cierre del aviso Deshacer tapa el centro de Eliminar durante ocho segundos. Reproducido dos veces en `grupos`, caso «un toque suelto no da por pagado». Desde 761 px, con `#grupoPanel` visible, centrar `.avisos` en la lista con `left: calc((100% - 440px) / 2)` y `width: min(560px, calc(100% - 464px))`. Probado a 768 y 1280 px, los nueve puntos del botón quedaron libres.
 
+- PA-152 (alta, `bb654da`). En Puerta, leer dos entradas con un lector de teclado sin cerrar la primera ficha. El Intro del segundo código podía confirmar el paso anterior, incluso una anulación. Si se estaba recorriendo la lista, marcaba a la persona de la fila enfocada. Conservar la ficha hasta que se elija una acción y, en la lista, dirigir la lectura al buscador. Casos en `lector-interaccion`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
