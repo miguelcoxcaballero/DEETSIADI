@@ -632,6 +632,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-143 (alta, `f19bf89`). En Puerta, cargar una foto de dos entradas alineadas o de cuatro con tres copias de una. Las franjas de color unían los recortes y se podía mostrar solo una persona. Separar los bordes de cada eje e incluir el cuarto código si el primero se leyó al recortar. Leer cada recorte de foto a tamaño original antes de ampliarlo. Se mantiene la resolución de la cámara. Prueba en `lector-fotos` y ensayo con 2000 fotografías simuladas de entradas en PDF.
 
+- PA-144 (media, `dc27820`). En Puerta un arranque lento del altavoz podía dejar la primera lectura sin sonido. Al ocultar la página se podía oír una aprobación pendiente al volver. Activar el audio durante el toque en Escanear o Foto y cancelar las señales pendientes si la página se oculta. La cámara sigue abriéndose aunque el audio tarde o se rechace. Casos en `lector-otra-vez`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
