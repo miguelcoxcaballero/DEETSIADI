@@ -256,3 +256,71 @@ for (const motivo of ['permiso', 'traslado']) {
     sinErrores(p);
   });
 }
+
+async function revisarEdicion(p, width, height, todos) {
+  await p.setViewportSize({ width, height });
+  const revisar = await p.locator('#settings').evaluate(async (dialogo, todos) => {
+    await document.fonts.ready;
+    await Promise.all(dialogo.getAnimations().map(anim => anim.finished.catch(() => {})));
+    const contenido = dialogo.querySelector('#customise');
+    dialogo.scrollTop = contenido.scrollTop = 0;
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const errores = [];
+    for (const el of dialogo.querySelectorAll('#customise, .brandFields, .photo, .glyphs, label')) {
+      if (el.scrollWidth > el.clientWidth + 1) errores.push('desborda: ' + (el.id || el.className || el.tagName));
+    }
+    const caja = dialogo.getBoundingClientRect();
+    if (caja.left < -1 || caja.right > innerWidth + 1 || dialogo.scrollWidth > dialogo.clientWidth + 1) errores.push('ancho');
+    const acciones = todos ? '.close,.picker,#resetMascot,#groupColor,.glyphs button,#saveSettings' : '.close,#saveSettings';
+    for (const el of dialogo.querySelectorAll(acciones)) {
+      if (!el.getClientRects().length) continue;
+      const r = el.getBoundingClientRect();
+      const objetivo = el.id || el.className || el.tagName;
+      if (Math.min(r.width, r.height) < 43.99) errores.push('tamaño: ' + objetivo);
+      for (const y of [r.top + 4, r.bottom - 4]) {
+        if (!el.contains(document.elementFromPoint(r.left + r.width / 2, y))) errores.push('tapado: ' + objetivo);
+      }
+    }
+    return errores;
+  }, todos);
+  assert.deepEqual(revisar, [], width + ' × ' + height + ': ' + revisar.join(', '));
+}
+
+test('al girar el móvil se puede tocar la última fila de iconos del subgrupo y guardar', { skip: !hayFuente }, async t => {
+  const { p, versiones } = await escenario(t, { sinArchivo: true, movil: true });
+  await cambiarIcono(p);
+  assert.ok(await p.locator('#settings .glyphs button').count() > 0);
+  for (const [w, h] of [[568, 320], [320, 568], [375, 812], [667, 375], [844, 390], [1280, 720]]) {
+    await revisarEdicion(p, w, h, true);
+  }
+  await revisarEdicion(p, 568, 320, true);
+  const previo = await p.getAttribute('#preview img', 'src');
+  await p.locator('#settings .glyphs button').last().tap();
+  const elegido = await p.getAttribute('#preview img', 'src');
+  assert.ok(elegido && elegido !== previo);
+  await p.fill('#groupColor', cambio);
+  assert.equal(await guardar(p), '');
+  const estilo = JSON.parse(versiones()[0].contenido);
+  assert.equal(estilo.color, cambio);
+  assert.ok(estilo.photo === elegido);
+  sinErrores(p);
+});
+
+test('ampliar el texto al editar el icono del subgrupo deja el color y los botones al alcance', { skip: !hayFuente }, async t => {
+  const { p } = await escenario(t, { movil: true });
+  await cambiarIcono(p);
+  await p.addStyleTag({ content: '#settings :is(label,button,input,h2,strong){font-size:30px!important}' });
+  for (const [w, h] of [[320, 568], [375, 812], [568, 320], [844, 390]]) {
+    await revisarEdicion(p, w, h, false);
+    for (const selector of ['#resetMascot', '#groupColor', '.glyphs button:last-child', '#saveSettings']) {
+      const visible = await p.locator('#settings ' + selector).evaluate(async el => {
+        el.focus();
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        const r = el.getBoundingClientRect();
+        return document.activeElement === el && el.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+      });
+      assert.ok(visible, w + ' × ' + h + ' ' + selector);
+    }
+  }
+  sinErrores(p);
+});
