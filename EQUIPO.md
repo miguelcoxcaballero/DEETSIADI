@@ -628,6 +628,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - IN-140 (media, pruebas de acceso). Cambiar a movimiento reducido en un móvil de 375 px mientras se lee la ilustración. WebKit podía dar por visible el espacio de la imagen antes de que terminara la lectura y la prueba contaba cero recursos. Esperar al SVG decodificado y comprobar que la única dirección activa pertenece al dibujo mostrado, tanto en el acceso como al elegir cuenta. Reproducido también con una demora local de 300 ms.
 
+- IN-141 (media, acceso). Con la letra al doble, abrir el teclado en el móvil y enviar una contraseña incorrecta. El aviso e incluso el campo podían quedar fuera de la zona visible. Ajustar el desplazamiento al enfocar, al cambiar la altura y al fallar, sin impedir la lectura manual ni mover la página al hacer zoom. Con el teléfono girado y muy poco alto, el campo aprovecha el ancho de la ilustración mientras está abierto el teclado. Prueba en `acceso_pantallas.py`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.

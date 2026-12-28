@@ -128,6 +128,12 @@ main[data-bajo] form :is(input,#ver){padding:8px 10px}
 main[data-bajo] form button[type=submit]{margin-top:8px;min-height:44px}
 main[data-bajo] form #aviso:not(:empty){font-size:13px;line-height:1.25;margin-top:5px}
 main[data-bajo=mini] form{padding-block:4px}
+/* Si el teclado deja una franja apaisada, dar todo el ancho al aviso y al campo. */
+@media(min-width:520px) and (max-height:480px){
+  main[data-teclado][data-bajo=mini]{grid-template-columns:minmax(0,1fr);align-content:safe center}
+  main.illustrated[data-teclado][data-bajo=mini] #loginBackground{display:none}
+  main[data-teclado][data-bajo=mini] section{width:min(100%,576px);justify-self:center}
+}
 main[data-bajo=mini] form h1.longName{font-size:17px}
 main[data-bajo=mini] form label{margin:2px 0}
 main[data-bajo=mini] form button[type=submit]{margin-top:5px}
@@ -164,7 +170,24 @@ main[data-bajo=mini][data-teclado] form>p:first-of-type{display:none}
   const boton = document.querySelector('[type=submit]');
   const aviso = document.querySelector('#aviso');
   const area=clave.closest('main'),viewport=window.visualViewport;
-  function fitLogin(){
+  // Con la letra ampliada, el teclado puede dejar el campo y el aviso fuera de vista.
+  // Desplazar solo lo necesario al escribir o recibir un error, nunca al arrastrar.
+  function showField(){
+    if(document.activeElement!==clave||(viewport&&viewport.scale!==1))return;
+    const overlay=area.hasAttribute('data-teclado');
+    const panel=overlay?area:document.scrollingElement;
+    const offset=overlay?viewport.offsetTop:0;
+    const start=clave.parentElement.getBoundingClientRect().top - offset;
+    const end=(aviso.textContent?aviso:boton).getBoundingClientRect().bottom - offset;
+    const height=panel.clientHeight;
+    const spare=height-(end-start);
+    const gap=spare<0?6:Math.min(8,spare/2);
+    // Si no cabe todo, mantener a la vista el campo que tiene el foco.
+    const delta=Math.min(Math.floor(start-gap),Math.max(0,Math.ceil(end+gap-height)));
+    if(delta)panel.scrollTop+=delta;
+  }
+  clave.addEventListener('focus',()=>requestAnimationFrame(showField));
+  function fitLogin(event){
     // Al ampliar la página se mantiene la distribución elegida por el usuario.
     const covered=viewport?.scale===1&&viewport.height>0&&innerHeight-viewport.height>96;
     const h=covered?Math.floor(viewport.height):innerHeight;
@@ -176,6 +199,7 @@ main[data-bajo=mini][data-teclado] form>p:first-of-type{display:none}
     const limite=covered?400:320;
     if(h>limite)area.removeAttribute('data-bajo');
     else area.dataset.bajo=h<256?'mini':'si';
+    if(event?.type==='resize'&&document.activeElement===clave)requestAnimationFrame(showField);
   }
   function releaseLogin(){
     window.removeEventListener('resize',fitLogin);
@@ -326,6 +350,7 @@ main[data-bajo=mini][data-teclado] form>p:first-of-type{display:none}
       boton.removeAttribute('aria-busy');
       clave.focus();
       clave.select();
+      requestAnimationFrame(showField);
     }
   }
   if(previous)unlock(previous);

@@ -245,6 +245,35 @@ def check_overlay(page):
         assert page.locator('form').bounding_box() == normal, ('zoom', w, h)
         visual()
         assert page.locator('form').bounding_box() == normal, ('cerrar', w, h)
+    # Con texto al doble, la cabecera puede ocupar por sí sola el alto visible.
+    field = page.locator('#clave')
+    texts = page.locator('form :is(h1, p, label, input, button)')
+
+    def check_controls(*selectors):
+        visual(visible, top)
+        expect(field).to_be_focused()
+        for selector in selectors:
+            box = page.locator(selector).bounding_box()
+            assert box['y'] >= top - 1 and box['y'] + box['height'] <= top + visible + 1, (selector, box)
+
+    for w, h, visible, top in [(390, 844, 288, 32), (568, 320, 186, 14)]:
+        page.set_viewport_size(dict(width=w, height=h))
+        visual()
+        texts.evaluate_all("""els => {
+            const sizes = els.map(el => parseFloat(getComputedStyle(el).fontSize));
+            els.forEach((el, i) => el.style.fontSize = 2 * sizes[i] + 'px');
+        }""")
+        field.fill('prueba')
+        check_controls('.campo', 'button[type=submit]')
+        page.keyboard.press('Enter')
+        expect(page.locator('#aviso')).not_to_be_empty()
+        check_controls('.campo', 'button[type=submit]', '#aviso')
+        # Quien vuelve a leer la cabecera debe poder desplazarse sin saltos.
+        page.locator('main').evaluate('el => el.scrollTop = 0')
+        visual(visible, top + 6)
+        assert page.locator('main').evaluate('el => el.scrollTop') == 0
+        texts.evaluate_all("els => els.forEach(el => el.style.removeProperty('font-size'))")
+        visual()
     print('Teclado superpuesto, desplazamiento y zoom OK')
 
 
