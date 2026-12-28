@@ -606,6 +606,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-136 (alta, `7adb778`). Al renovar sesión durante una invitación, corregir el correo en la hoja o sustituir el PDF en Drive. Se podía enviar al correo anterior o compartir la nueva revisión. También ocurría al reintentar una subida o retirada de permiso por cuota. Verificar de nuevo el destino antes del siguiente intento y conservar los cambios ajenos. Casos en `entradas-destino`.
 
+- PA-137 (alta, `d19fc3d`). Al preparar entradas o registrar un paso, reordenar la hoja durante un 401 o 429. Se podían asignar códigos a otra persona, sobrescribir una columna nueva o marcar la fila equivocada. Recalcular las celdas desde la hoja actual manteniendo los códigos impresos. Casos en `entradas-esperas`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
