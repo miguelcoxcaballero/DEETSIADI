@@ -642,6 +642,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-148 (alta, `f8232ee`). En Puerta, duplicar el registro con otro espaciado y colocar la copia delante. Se anotaba el acceso en una pestaña y se comprobaba en otra. Con la cabecera vacía se perdía el primer acceso al leer. Usar el mismo registro, comprobar la cabecera y detener la lectura si se retira, cambia de identidad o queda ambiguo. Al restaurar la pestaña se puede continuar. Casos en `puerta-registro`.
 
+- PA-149 (media, `eb7e9e7`). Al enfocar dos entradas impresas alineadas, el lector local de cámara a veces seguía esperando aunque pudiera leer ambas por separado. Tras tres fotogramas sin lectura, comprobar las zonas separadas. Si solo se puede leer una de las dos, esperar al siguiente fotograma. La cámara con detector nativo sigue usando un único lector. Prueba en `lector-varios` y 96 escenas de vídeo simulado.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
