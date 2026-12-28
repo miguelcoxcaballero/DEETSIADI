@@ -636,6 +636,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-145 (alta, `b1467a1`). En Puerta, leer una entrada con una nota larga o girar el móvil. Dejar entrar podía recibir el foco fuera de pantalla y activarse con Intro. Si la acción queda fuera de vista, enfocar el panel para que se pueda leer y llegar al botón con Tab. Casos en `lector-ficha`.
 
+- PA-146 (alta, `d419baf`). Con el registro creado y sin códigos guardados, abrir la cámara con permiso de lectura o solo con peticiones. Al poder dar paso se registraba la entrada sin fijar el código a su titular. Al ordenar la hoja y volver a abrirla podía cambiar de persona. Comprobar qué falta en la lista actual. Dos casos en `lector-antiguas`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
