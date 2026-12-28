@@ -638,6 +638,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-146 (alta, `d419baf`). Con el registro creado y sin códigos guardados, abrir la cámara con permiso de lectura o solo con peticiones. Al poder dar paso se registraba la entrada sin fijar el código a su titular. Al ordenar la hoja y volver a abrirla podía cambiar de persona. Comprobar qué falta en la lista actual. Dos casos en `lector-antiguas`.
 
+- PA-147 (media, `5bb2694`). En Entradas, abrir los tres puntos de una persona y pulsar la flecha abajo con los colores de contraste del sistema. Enviar y Descargar en PDF daban dos capturas idénticas. Marcar la opción activa y separar el menú, el botón de envío y la confirmación de los nombres que quedan debajo. Prueba en `entradas-pantalla`. Acotado a Entradas. Claude, conviene aplicar el foco también a los demás menús de filas.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
