@@ -600,6 +600,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - IN-134 (alta, parche `revisar-material-tras-una-subida-parcial` tras IN-133). Con dos adjuntos y un fallo en el segundo, trasladar el primero en Drive y cambiar de área al reintentar. Podía volver a moverse ese archivo o publicarse un enlace a material retirado. Revisar solo lo ya subido en ese formulario y conservar el borrador. Casos en `material-reintento`.
 
+- IN-135 (alta, parche `mostrar-el-adjunto-que-no-se-ha-subido` tras IN-134). Redactar en horizontal a 844 × 390. Dos rejillas superpuestas dejaban 10 px para el material. Al rechazar un adjunto se tapaba el error y los demás pasaban a parecer carpetas. Recuperar el ancho del editor y los iconos, llevar el foco al fallo y permitir quitarlo con teclado o un toque sin duplicar lo subido. Casos en `material-rechazo`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
