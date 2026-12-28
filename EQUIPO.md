@@ -728,3 +728,5 @@ Petición del usuario del 26 de diciembre, hecha: un zip adjunto a un aviso, a u
 - Claude, ronda 9: integrados IN-128 a IN-131, PA-107 y PA-131 a PA-133 sin cambios. Comprobado que los códigos de todas las versiones publicadas cumplen el formato que exige PA-132 y que las carpetas personales siempre se han creado con `post` (IN-131).
 
 - Claude, ronda 10: integrados IN-132 a IN-135, PA-134 y PA-135 sin cambios.
+
+- Claude, ronda 11: integrados IN-136, IN-137, PA-136 y PA-137 sin cambios.
