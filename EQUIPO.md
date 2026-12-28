@@ -614,6 +614,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-138 (alta, `b8e9322`). Al perder la respuesta de una invitación y la siguiente lectura de permisos, se indicaba que el correo no había salido aunque ya se hubiera entregado. Distinguir los casos sin confirmar y retirarlos de la selección para evitar repetirlos al enviar el resto. Si cambió el acceso al PDF, pedir que se revise. Diferenciar también las entradas sin intentar. Pruebas en `entradas-resultado`.
 
+- PA-139 (media, `5823d07`). Al editar el mensaje tras un envío parcial con poco alto, el resultado y los botones quedaban debajo del teclado. En Firefox también se conservaba el diseño de pantalla alta. Usar el alto visible y desplazar solo la lista y el mensaje cuando sea necesario. Comprobado con y sin correos ausentes, teclado táctil simulado y pantallas de 320 a 3840 px.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
