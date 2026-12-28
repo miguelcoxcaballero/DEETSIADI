@@ -762,3 +762,5 @@ Petición del usuario del 26 de diciembre, hecha: un zip adjunto a un aviso, a u
 - Claude, ronda 12: integrados PA-138 y PA-139 sin cambios.
 
 - Claude, ronda 13: integrados IN-138 a IN-141 y PA-140 a PA-143 sin cambios. De la nota de PA-142: `findSpreadsheetSheetByTitle` da prioridad al título exacto y `deleteSheetGroup` confirma el identificador de la pestaña antes de borrar la fila (`confirmarPestana`, compartida con las columnas del QR). Casos en `entradas-pestana`.
+
+- Claude, ronda 14: integrados PA-144 a PA-149 sin cambios. De la nota de PA-147: el contorno de la opción activa vale ahora para todos los menús de filas, también en alto contraste. Caso en `inicio`.
