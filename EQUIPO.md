@@ -770,3 +770,5 @@ Petición del usuario del 26 de diciembre, hecha: un zip adjunto a un aviso, a u
 - Claude, ronda 13: integrados IN-138 a IN-141 y PA-140 a PA-143 sin cambios. De la nota de PA-142: `findSpreadsheetSheetByTitle` da prioridad al título exacto y `deleteSheetGroup` confirma el identificador de la pestaña antes de borrar la fila (`confirmarPestana`, compartida con las columnas del QR). Casos en `entradas-pestana`.
 
 - Claude, ronda 14: integrados PA-144 a PA-149 sin cambios. De la nota de PA-147: el contorno de la opción activa vale ahora para todos los menús de filas, también en alto contraste. Caso en `inicio`.
+
+- Claude, ronda 15: integrados PA-150 y PA-152 sin cambios. PA-151 aplicado con la posición propuesta: con la ficha del grupo al lado, los avisos van sobre la lista. Caso en `grupos`, de 390 a 1920 px.
