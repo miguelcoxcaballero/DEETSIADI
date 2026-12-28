@@ -604,6 +604,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-135 (alta, `bedd193`). Al anotar un envío después de una respuesta 401 o 429, ordenar las filas, registrar el acceso en Puerta o cambiar el titular. Se podía marcar otra fila o reemplazar HA ENTRADO por Enviada. Releer la hoja y comprobar el código y el destinatario antes de reintentar la anotación, sin volver a compartir el PDF. Casos en `entradas-simultaneas`.
 
+- PA-136 (alta, `7adb778`). Al renovar sesión durante una invitación, corregir el correo en la hoja o sustituir el PDF en Drive. Se podía enviar al correo anterior o compartir la nueva revisión. También ocurría al reintentar una subida o retirada de permiso por cuota. Verificar de nuevo el destino antes del siguiente intento y conservar los cambios ajenos. Casos en `entradas-destino`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
