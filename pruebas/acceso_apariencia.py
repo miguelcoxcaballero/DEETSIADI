@@ -61,6 +61,13 @@ def check_contrast(page, accent, ink):
         assert styles[2] != '0px', (accent, styles)
 
 
+def check_loaded(frame):
+    assert frame.evaluate("""async img => {
+        await img.decode();
+        return mediaURLs.size === 1 && mediaURLs.has(img.src);
+    }""")
+
+
 def check_motion(page, password):
     shapes = [
         '<circle cx="170" cy="245" r="95"><animate attributeName="cx" values="170;470;170" '
@@ -80,7 +87,8 @@ def check_motion(page, password):
                 page.fill('#clave', password)
                 page.press('#clave', 'Enter')
                 expect(page.locator('#googleLogin')).to_be_enabled()
-            frame = page.locator('#loginBackground img')
+            # El fondo ya puede ocupar su sitio mientras se está leyendo el SVG.
+            frame = page.locator('#loginBackground img[src^="blob:"]')
             expect(frame).to_be_visible()
             assert frame.evaluate("""async img => {
                 await img.decode();
@@ -97,12 +105,12 @@ def check_motion(page, password):
             page.emulate_media(reduced_motion='no-preference')
             expect(frame).not_to_have_attribute('src', url)
             expect(frame).to_be_visible()
-            assert page.evaluate('mediaURLs.size') == 1
+            check_loaded(frame)
             url = frame.get_attribute('src')
             page.emulate_media(reduced_motion='reduce')
             expect(frame).not_to_have_attribute('src', url)
             expect(frame).to_be_visible()
-            assert page.evaluate('mediaURLs.size') == 1
+            check_loaded(frame)
             assert snapshot == frame.screenshot()
     print('SVG con movimiento reducido y cambio de preferencia en ambos pasos OK')
 
@@ -169,8 +177,9 @@ with instalacion() as (browser, build, password):
     page.evaluate(STORE, dict(brand=dict(name=None, subtitle=42, accent='transparent'),
                               type='image/svg+xml', content=drawing))
     page.reload()
-    expect(page.locator('#loginBackground img')).to_be_visible()
-    assert page.evaluate('mediaURLs.size') == 1
+    frame = page.locator('#loginBackground img[src^="blob:"]')
+    expect(frame).to_be_visible()
+    check_loaded(frame)
     expect(page.locator('form h1')).to_have_text('Intranet')
     expect(page.locator('form > p').first).to_have_text('Espacio de prueba')
     assert page.locator('[type=submit]').evaluate('b => getComputedStyle(b).backgroundColor') == 'rgb(11, 87, 208)'

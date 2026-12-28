@@ -616,6 +616,22 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-139 (media, `5823d07`). Al editar el mensaje tras un envío parcial con poco alto, el resultado y los botones quedaban debajo del teclado. En Firefox también se conservaba el diseño de pantalla alta. Usar el alto visible y desplazar solo la lista y el mensaje cuando sea necesario. Comprobado con y sin correos ausentes, teclado táctil simulado y pantallas de 320 a 3840 px.
 
+- PA-140 (alta, `95b8ebb`). Al preparar dos copias a la vez, Drive podía reintentar el traslado de la segunda a la papelera con los datos anteriores a un 401 o 429. Si ya era la única copia o alguien le había dado acceso, cambiado el nombre o actualizado el contenido, se retiraba igualmente. Volver a comprobar las copias, el acceso, la revisión y la sesión antes de cada intento y respetar Parar. Casos en `entradas-simultaneas`.
+
+- IN-138 (alta, parche `confirmar-la-ruta-en-archivos-y-material` tras IN-137). Mover una carpeta o su carpeta superior dentro del área con Archivos o el selector de material abiertos. Se seguía viendo otra ubicación bajo la ruta anterior y se podía crear o subir allí. Validar los tramos visibles en paralelo sin volver a pedir el curso y el área. Al recargar, si la lista llega antes que las publicaciones, proteger Material y las secciones sin perder las filas. Casos en `archivos-acceso`.
+
+- IN-139 (media, parche `dejar-los-iconos-al-alcance-en-horizontal` tras IN-138). Al editar un subgrupo con el móvil girado, Guardar tapaba la última fila de iconos. Con el texto al doble, la etiqueta Color se salía del diálogo. En horizontal la paleta queda junto a la vista previa. El contenido se puede desplazar entre el título y las acciones. Pruebas táctiles y de foco en `apariencia-subgrupos`.
+
+- PA-141 (alta, `d1406cc`). Renombrar la pestaña de los grupos desde Sheets con Puerta abierta. La lista se bloqueaba o tomaba otra con el nombre anterior. También cambiaban de titular los QR antiguos al ordenar las filas entre dos lecturas. Seguir el identificador de pestaña, retirar la lista si desaparece y mantener cada código con su titular hasta guardarlo. Casos en `lector-pestana`.
+
+- PA-142 (alta, `52b2960`). Colocar antes de la hoja de respuestas una pestaña cuyo nombre difiere en una tilde o un espacio. Las columnas del QR podían acabar en esa otra hoja. Buscar la coincidencia exacta y confirmar el identificador con Sheets solo al ampliar. Casos en `entradas-pestana`. Para Claude, revisar también `findSpreadsheetSheetByTitle` en la edición de grupos y filas. Conviene priorizar el título exacto en las otras escrituras.
+
+- IN-140 (media, pruebas de acceso). Cambiar a movimiento reducido en un móvil de 375 px mientras se lee la ilustración. WebKit podía dar por visible el espacio de la imagen antes de que terminara la lectura y la prueba contaba cero recursos. Esperar al SVG decodificado y comprobar que la única dirección activa pertenece al dibujo mostrado, tanto en el acceso como al elegir cuenta. Reproducido también con una demora local de 300 ms.
+
+- IN-141 (media, acceso). Con la letra al doble, abrir el teclado en el móvil y enviar una contraseña incorrecta. El aviso e incluso el campo podían quedar fuera de la zona visible. Ajustar el desplazamiento al enfocar, al cambiar la altura y al fallar, sin impedir la lectura manual ni mover la página al hacer zoom. Con el teléfono girado y muy poco alto, el campo aprovecha el ancho de la ilustración mientras está abierto el teclado. Prueba en `acceso_pantallas.py`.
+
+- PA-143 (alta, `f19bf89`). En Puerta, cargar una foto de dos entradas alineadas o de cuatro con tres copias de una. Las franjas de color unían los recortes y se podía mostrar solo una persona. Separar los bordes de cada eje e incluir el cuarto código si el primero se leyó al recortar. Leer cada recorte de foto a tamaño original antes de ampliarlo. Se mantiene la resolución de la cámara. Prueba en `lector-fotos` y ensayo con 2000 fotografías simuladas de entradas en PDF.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
