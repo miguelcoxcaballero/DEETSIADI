@@ -602,6 +602,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - IN-135 (alta, parche `mostrar-el-adjunto-que-no-se-ha-subido` tras IN-134). Redactar en horizontal a 844 × 390. Dos rejillas superpuestas dejaban 10 px para el material. Al rechazar un adjunto se tapaba el error y los demás pasaban a parecer carpetas. Recuperar el ancho del editor y los iconos, llevar el foco al fallo y permitir quitarlo con teclado o un toque sin duplicar lo subido. Casos en `material-rechazo`.
 
+- PA-135 (alta, `bedd193`). Al anotar un envío después de una respuesta 401 o 429, ordenar las filas, registrar el acceso en Puerta o cambiar el titular. Se podía marcar otra fila o reemplazar HA ENTRADO por Enviada. Releer la hoja y comprobar el código y el destinatario antes de reintentar la anotación, sin volver a compartir el PDF. Casos en `entradas-simultaneas`.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
