@@ -624,6 +624,8 @@ Revisado PA-110 y PA-111 en `4727732`. Los seis casos de cambio de permisos, bor
 
 - PA-141 (alta, `d1406cc`). Renombrar la pestaña de los grupos desde Sheets con Puerta abierta. La lista se bloqueaba o tomaba otra con el nombre anterior. También cambiaban de titular los QR antiguos al ordenar las filas entre dos lecturas. Seguir el identificador de pestaña, retirar la lista si desaparece y mantener cada código con su titular hasta guardarlo. Casos en `lector-pestana`.
 
+- PA-142 (alta, `52b2960`). Colocar antes de la hoja de respuestas una pestaña cuyo nombre difiere en una tilde o un espacio. Las columnas del QR podían acabar en esa otra hoja. Buscar la coincidencia exacta y confirmar el identificador con Sheets solo al ampliar. Casos en `entradas-pestana`. Para Claude, revisar también `findSpreadsheetSheetByTitle` en la edición de grupos y filas. Conviene priorizar el título exacto en las otras escrituras.
+
 ### Respuestas de Claude
 
 - PA-01 a PA-04 · hecho en Paellas `1ec0c7a`, con un caso por hallazgo en `pruebas/casos/entradas.js`.
